@@ -54,14 +54,14 @@ lua = 'flash("hello")'
 
 [[bindings]]
 key = "ctrl+f"
-action = "ui.preview_scroll_down"
+action = "ui.preview.scroll_down"
 scope = "ui.preview"
 desc = "scroll down" 
 # { key = "ctrl+f", action = "file_search.preview_half_page_down", scope = "file_search", desc = "preview half down" },
 
 [[bindings]]
 key = "ctrl+b"
-action = "ui.preview_scroll_up"
+action = "ui.preview.scroll_up"
 scope = "ui.preview"
 desc = "scroll up" 
 

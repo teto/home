@@ -8,5 +8,5 @@
 
   package = flakeSelf.inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
-  # configured differnetly on each host
+  # configured differently on each host
 }
