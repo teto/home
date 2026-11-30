@@ -4,9 +4,9 @@
 # , then use them to update your Nix config for a permanent change.
 { flakeSelf, pkgs, ... }:
 {
-  enable = true;
+    enable = true;
 
-  package = flakeSelf.inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    package = flakeSelf.inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
-  # configured differently on each host
+    # configured differently on each host
 }

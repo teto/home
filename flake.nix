@@ -116,6 +116,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    dbdelve = {
+      url = "github:ShayanAbbas1/dbdelve";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     jujutsu = {
       url = "github:jj-vcs/jj";
       inputs.nixpkgs.follows = "nixpkgs";

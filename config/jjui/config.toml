@@ -50,7 +50,30 @@ lua = 'flash("hello")'
 # key = "H"
 # scope = "revisions"
 
+[[actions]]
+name = "copy-object"
+lua = """
+local obj = context.object()
+if not obj or not obj.value or obj.value == "" then
+  flash({ text = "nothing to copy", error = true })
+  return
+end
+local ok, err = copy_to_clipboard(obj.value)
+if ok then
+  flash("copied " .. obj.kind .. ": " .. obj.value)
+else
+  flash({ text = "copy failed: " .. tostring(err), error = true })
+end
+"""
+seq = [",", "y"]
+scope = "revisions"
+desc = "copy the highlighted object (change id, commit, bookmark, ...)"
 
+[[bindings]]
+action = "copy-object"
+seq = [",", "y"]
+scope = "revisions.details"
+desc = "copy the path of the highlighted file relative to the repo"
 
 [[bindings]]
 key = "ctrl+f"

@@ -1,8 +1,13 @@
-#
+/*
+List keys:
+   flyline key list 
+
+  edit-and-execute-command - like
+https://github.com/HalFrgrd/flyline/issues/906
+*/
 {
   config,
   lib,
-  pkgs,
   osConfig ? null,
   ...
 }:

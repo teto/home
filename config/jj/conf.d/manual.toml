@@ -214,7 +214,7 @@ commit_id = "green"
 # Prevent pushing work in progress or anything explicitly labeled "private"
 private-commits = "description('wip:*') | description('private:*')"
 colocate = true
-
+push = "gh"
 
 [fsmonitor]
 # watchman

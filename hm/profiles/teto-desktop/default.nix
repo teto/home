@@ -98,6 +98,8 @@ in
     # flakeSelf.homeProfiles.teto-zsh
     # flakeSelf.homeProfiles.yt-dlp
 
+    # ./programs/noctalia.nix
+
   ];
 
   # TODO restore this
@@ -134,6 +136,11 @@ in
       flakeSelf.inputs.deploy-rs.packages.${stdenv.hostPlatform.system}.deploy-rs
       flakeSelf.inputs.nix-cache-beacon.packages.${stdenv.hostPlatform.system}.default
       flakeSelf.inputs.rikai-nvim.packages.${stdenv.hostPlatform.system}.kokoro # tts
+      flakeSelf.inputs.dbdelve.packages.${stdenv.hostPlatform.system}.default # DB browser
+      flakeSelf.inputs.luciole.packages.${stdenv.hostPlatform.system}.default # file browser
+
+      pkgs.antigravity-acp
+      pkgs.codex-acp
 
       pkgs.herdr  # rust tmux-like for llms
       pkgs.polkit_gnome

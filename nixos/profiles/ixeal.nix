@@ -1,8 +1,9 @@
-{ pkgs, ... }:
+{ pkgs, flakeSelf, ... }:
 {
 
   imports = [
     # flakeSelf.nixosProfiles.docling-serve
+    flakeSelf.nixosProfiles.mysql
   ];
 
   environment.systemPackages = [
@@ -15,6 +16,10 @@
     mariadb-shell -- mcp setup --show --json
     */
     pkgs.mariadb-shell
+
+    pkgs.mcp-hub
+    # to get autocompletion https://wiki.nixos.org/wiki/Mysql ?
+    # pkgs.mycli #  - pycryptodomex~=3.23.0 not satisfied by version 3.24.1
   ];
 
   # temporary hack
@@ -23,12 +28,5 @@
     '';
 
 
-    # invalid documentation value: vim.NIL
-    services.mysql  = {
-      enable = true;
-      package = pkgs.mariadb;
-      # see https://github.com/mariadb-corporation/mariadb-shell-plugins/blob/main/mcp_plugin/README.md#configuration-mcpsetup for mcp configuration
-      # mariadb-shell -- mcp setup
-    };
 
 }
