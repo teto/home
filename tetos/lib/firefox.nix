@@ -157,6 +157,13 @@ in
         private_browsing = false;
       };
 
+      # ctrl+shift+space to open tab in new window
+      "claymont@mail.com_detach-tab" = {
+        # default_area = "menupanel";
+        installation_mode = "force_installed";
+        private_browsing = false;
+      };
+
       "browserpass@maximbaz.com" = {
         default_area = "menupanel";
         installation_mode = "force_installed";
