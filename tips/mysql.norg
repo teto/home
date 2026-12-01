@@ -1,0 +1,7 @@
+
+See  nixos/profiles/mysql.nix
+
+One can also run:
+mariadb-shell mysql@localhost
+
+SHOW DATABASES;

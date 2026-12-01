@@ -7,6 +7,10 @@ mysql -u root
 ALTER USER 'root'@'localhost' IDENTIFIED BY 'toto';
 FLUSH PRIVILEGES;
 EXIT;
+
+One can also run:
+mariadb-shell mysql@localhost
+
 */
 { pkgs, ... }:
 {

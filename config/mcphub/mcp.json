@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "mariadb-shell": {
+      "args": [
+        "--",
+        "mcp",
+        "start-server",
+        "--transport=stdio"
+      ],
+      "command": "/nix/store/gnkx1110j1brmk9sc0d01l4xbcq9jk67-mariadb-shell-26.11.0/bin/mariadb-shell",
+      "type": "stdio"
+    },
+    "nixos": {
+      "command": "/nix/store/dysa5b0cg9jqyg8fdbdzdg17z0xrmyq6-mcp-nixos-3.0.2/bin/mcp-nixos",
+      "type": "stdio"
+    }
+  }
+}
