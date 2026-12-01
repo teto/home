@@ -426,7 +426,7 @@
 
           loadDevShells
           // {
-            default = unstablePkgs.callPackage ./devShells/devShell.nix {
+            default = tetosPkgs.callPackage ./devShells/devShell.nix {
               inherit secrets self;
             };
 

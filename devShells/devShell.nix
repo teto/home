@@ -61,7 +61,9 @@ pkgs.mkShell {
       openssl # to inspect certificates
 
       # TODO restore comes from the overlay
-      toml-cli # to filter out noctalia sections
+      # to filter out noctalia sections
+      # the python version (not the rust one with same name)
+      toml-cli-python 
       treefmt-home # use formatter instead ?
       # pkgs.git-branch-monitor
 
@@ -116,7 +118,7 @@ pkgs.mkShell {
     # ln -sf ${generatedJustfile} justfile.generated
 
     ''
-      SOPS_NIX_FOLDER="${XDG_CONFIG_HOME:-~/.config}/sops-nix"
+      SOPS_NIX_FOLDER="''${XDG_CONFIG_HOME:-~/.config}/sops-nix"
       export SOPS_AGE_KEY_FILE=$PWD/secrets/age.key
       # TODO rely on scripts/load-restic.sh now ?
       export RESTIC_REPOSITORY_FILE=''${SOPS_NIX_FOLDER}/restic/teto-bucket

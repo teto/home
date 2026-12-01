@@ -1,9 +1,10 @@
 # home-manager specific config from
 {
-  config,
+  # config,
   lib,
   pkgs,
-  withSecrets,
+  dotfilesPath,
+  # withSecrets,
   flakeSelf,
   ...
 }:
@@ -43,6 +44,9 @@ in
     flakeSelf.homeProfiles.remarkable
     flakeSelf.homeProfiles.wezterm
   ];
+
+  xdg.configHome = "${dotfilesPath}/config";
+
 
   # programs.memento.enable = true;
   home.stateVersion = "26.05";
