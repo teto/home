@@ -32,7 +32,10 @@
 
     server = {
       use-ipv6 = false; # bug with multiple hostnames
-      allow-interfaces = ["enp1s0f0" "wlp2s0" ];
+      allow-interfaces = [
+        "enp1s0f0"
+        "wlp2s0"
+      ];
       #   # Set the host name avahi-daemon tries to register on the LAN. If omited defaults to the system host name as set with the sethostname() system call.
       #   # secrets.jedha.hostname;
       #   # host-name = "jedha";

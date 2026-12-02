@@ -116,7 +116,7 @@ in
     debug = true;
     # one of “api”, “boot”, “quick”
 
-    # 
+    #
     package = pkgs.pixiecore-arm64;
     mode = "boot";
     # dhcpNoBind = true; # Use existing DHCP server.
@@ -124,7 +124,6 @@ in
     # extraArguments = ;
     # listen
     # cmdLine = ;
-
 
     quick = "ubuntu";
     openFirewall = true;

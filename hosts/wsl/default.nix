@@ -32,6 +32,17 @@
 
   ];
 
+  users.users.teto = {
+
+    # erase my default ssh key
+    openssh.authorizedKeys.keyFiles = lib.mkForce [
+      ./ixeal.pub
+      # cant read if not in repo so
+      # "${secretsFolder}/ssh/id_rsa.pub"
+    ];
+
+  };
+
   nix.settings = {
     # we limit because of the VM status
     max-jobs = 1;

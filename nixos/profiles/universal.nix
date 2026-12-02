@@ -25,11 +25,11 @@
   boot.tmp.cleanOnBoot = true; # to clean /tmp on reboot
 
   nix.settings = {
-      preallocate-contents = true;
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
+    preallocate-contents = true;
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
   };
 
   networking.modemmanager.enable = false;

@@ -51,7 +51,6 @@ in
     flakeSelf.homeProfiles.wezterm
     # flakeSelf.homeModules.gnome-shell
 
-
     ./calendars.nix
     ./sway.nix
     ./systemd.nix

@@ -168,8 +168,8 @@ local res = mk_llama_provider('llamacpp.jedha.home', jedha_default_model, {
 })
 
 -- blocks AvanteModels
-opts.providers['jedha'] = vim.tbl_extend('force', res, { 
-  disable_tools = true
+opts.providers['jedha'] = vim.tbl_extend('force', res, {
+    disable_tools = true,
 })
 
 -- we can switch jakku_hostname

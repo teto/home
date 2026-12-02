@@ -1,5 +1,9 @@
-{ config
-, pkgs, flakeSelf, ... }:
+{
+  config,
+  pkgs,
+  flakeSelf,
+  ...
+}:
 {
   _imports = [
     flakeSelf.homeProfiles.mpd

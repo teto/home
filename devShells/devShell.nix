@@ -63,7 +63,7 @@ pkgs.mkShell {
       # TODO restore comes from the overlay
       # to filter out noctalia sections
       # the python version (not the rust one with same name)
-      toml-cli-python 
+      toml-cli-python
       treefmt-home # use formatter instead ?
       # pkgs.git-branch-monitor
 

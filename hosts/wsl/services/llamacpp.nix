@@ -1,5 +1,25 @@
 # Started as system service
 {
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  presetsFile = pkgs.writeText "spark-presets.ini" (
+    lib.llms.toPresetsIni {
+      inherit (lib.llms.presets)
+        qwen3-35b-a3b-mtp-moe
+        "qwen3.8-27b-dense"
+        # gpt-oss-120b-hf # not enough memory
+        qwen3-14b-dense
+        qwen3-35b-a3b-thinking
+        gemma4-12b
+        ;
+    }
+  );
+in
+{
 
   # https://github.com/ggml-org/llama.cpp/blob/master/docs/preset.md:
   # only global section is read from it so we still need models-preset

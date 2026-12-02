@@ -29,19 +29,20 @@ let
   };
 
   # TETOS_BUILDER_<HOSTNAME> for every nixos host with tetos.remoteBuilder enabled
-  remoteBuilderVars = lib.mapAttrs' (
-    name: nixosConf:
-    lib.nameValuePair "TETOS_BUILDER_${lib.toUpper (lib.replaceStrings [ "-" ] [ "_" ] name)}" (
-      mkRemoteBuilderDesc "3.0" (
-        lib.nixosConfToBuilderAttr (builderOverrides.${name} or { }) nixosConf
+  remoteBuilderVars =
+    lib.mapAttrs'
+      (
+        name: nixosConf:
+        lib.nameValuePair "TETOS_BUILDER_${lib.toUpper (lib.replaceStrings [ "-" ] [ "_" ] name)}" (
+          mkRemoteBuilderDesc "3.0" (lib.nixosConfToBuilderAttr (builderOverrides.${name} or { }) nixosConf)
+        )
       )
-    )
-  ) (
-    lib.filterAttrs (
-      name: nixosConf:
-      !(lib.hasSuffix "-no-secrets" name) && (nixosConf.config.tetos.remoteBuilder or false)
-    ) flakeSelf.nixosConfigurations
-  );
+      (
+        lib.filterAttrs (
+          name: nixosConf:
+          !(lib.hasSuffix "-no-secrets" name) && (nixosConf.config.tetos.remoteBuilder or false)
+        ) flakeSelf.nixosConfigurations
+      );
 
   # TODO fix
   builder_nixcommunity = mkRemoteBuilderDesc "3.0" (
@@ -142,7 +143,7 @@ in
       pkgs.antigravity-acp
       pkgs.codex-acp
 
-      pkgs.herdr  # rust tmux-like for llms
+      pkgs.herdr # rust tmux-like for llms
       pkgs.polkit_gnome
       kodi-teto
       codex # openai agent
@@ -160,7 +161,7 @@ in
       # ffs this needs the daemon ?!
       pkgs.avahi # for avahi-browse
 
-      # compare with nix-sweep 
+      # compare with nix-sweep
       pkgs.gcan # replaces nix-stray-roots ! run "gcan tui"
 
       # for the noctalia OCR plugin

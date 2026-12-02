@@ -34,18 +34,18 @@
   #   };
   # };
 
-    # networks =
-      # lib.optionalAttrs withSecrets {
-      #   "10-disable-wlan1" = {
-      #     matchConfig.PermanentMACAddress = "${secrets.jedha.mediatekMacAddress}";
-      #     linkConfig.ActivationPolicy = "always-down";
-      #   };
-      # }
-      # //
-      #
-      # {
-      #   "50-wg0" = {
-      #     matchConfig.Name = "wg0";
-      #     networkConfig.MulticastDNS = false;
-      #   };
+  # networks =
+  # lib.optionalAttrs withSecrets {
+  #   "10-disable-wlan1" = {
+  #     matchConfig.PermanentMACAddress = "${secrets.jedha.mediatekMacAddress}";
+  #     linkConfig.ActivationPolicy = "always-down";
+  #   };
+  # }
+  # //
+  #
+  # {
+  #   "50-wg0" = {
+  #     matchConfig.Name = "wg0";
+  #     networkConfig.MulticastDNS = false;
+  #   };
 }

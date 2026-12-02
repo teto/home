@@ -2,7 +2,7 @@
   enable = false;
   enableMcpIntegration = true;
   settings = {
-    model_providers= {
+    model_providers = {
       spark-llama = {
         name = "llama.cpp (dev-ia)";
         base_url = "http://dev-ia:9931/v1";
@@ -23,10 +23,9 @@
   # CODEX_HOME/AGENTS.md.
   # context = "";
 
-
   skills = {
     # fetch it from the web or put it there
-    mariadb-ai-plugins-fork = /home/teto/ixeal/ai-plugins ;
+    mariadb-ai-plugins-fork = /home/teto/ixeal/ai-plugins;
 
   };
 

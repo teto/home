@@ -142,7 +142,7 @@ in
         installation_mode = "force_installed";
         private_browsing = true;
       };
-      "move-tab-to-another-window@vandragt.com"= {
+      "move-tab-to-another-window@vandragt.com" = {
         # default_area = "menupanel";
         # install_url = install_url;
         installation_mode = "force_installed";

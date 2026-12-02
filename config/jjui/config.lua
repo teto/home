@@ -6,10 +6,7 @@ function setup(config)
             return
         end
 
-        exec_shell(string.format(
-            "jj diff -r %q --git --color never | nvim -R -c 'set filetype=diff' -",
-            change_id
-        ))
+        exec_shell(string.format("jj diff -r %q --git --color never | nvim -R -c 'set filetype=diff' -", change_id))
     end, {
         desc = 'show diff in nvim',
         key = 'd',

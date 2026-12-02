@@ -1,5 +1,7 @@
-{ 
-dotfilesPath, ... }:
+{
+  dotfilesPath,
+  ...
+}:
 {
   # this triggers an haumea error
   # systemPackages = [ config.services.hickory-dns.package ];
@@ -16,7 +18,7 @@ dotfilesPath, ... }:
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
 
     # overriden by HM so we shall be careful ?
-     XDG_CONFIG_HOME = "${dotfilesPath}/config";
+    XDG_CONFIG_HOME = "${dotfilesPath}/config";
   };
 
   # TODO check how it interacts with less

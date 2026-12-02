@@ -1,9 +1,9 @@
 /*
-List keys:
-   flyline key list 
+  List keys:
+     flyline key list
 
-  edit-and-execute-command - like
-https://github.com/HalFrgrd/flyline/issues/906
+    edit-and-execute-command - like
+  https://github.com/HalFrgrd/flyline/issues/906
 */
 {
   config,

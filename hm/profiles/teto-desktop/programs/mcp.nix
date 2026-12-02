@@ -1,7 +1,4 @@
-/*
-
-add 
-*/
+# add
 { lib, pkgs, ... }:
 {
 
@@ -33,7 +30,12 @@ add
       # -- mcp start-server ?
       # Each server is either a local (stdio) server via command or a remote (HTTP/SSE) server via url.
       command = "${lib.getExe pkgs.mariadb-shell}";
-      args = [ "--" "mcp" "start-server" "--transport=stdio" ];
+      args = [
+        "--"
+        "mcp"
+        "start-server"
+        "--transport=stdio"
+      ];
     };
 
     # everything = {

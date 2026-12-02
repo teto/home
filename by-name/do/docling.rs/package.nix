@@ -31,7 +31,10 @@ rustPlatform.buildRustPackage rec {
     "-p"
     "docling-rag"
   ];
-  buildFeatures = [ "ort-load-dynamic" "serve" ];
+  buildFeatures = [
+    "ort-load-dynamic"
+    "serve"
+  ];
 
   nativeBuildInputs = [
     makeWrapper

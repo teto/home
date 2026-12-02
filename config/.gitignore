@@ -1,5 +1,6 @@
 # compare with git ls-files --others --ignored --exclude-standard config 
 astromenace/
+broot/
 terminfo/
 qcal/
 # noctalia generated
@@ -19,6 +20,7 @@ MuseScore/
 Nextcloud/
 OMaps/
 OpenLens/
+opencode/
 # config/OpenSCAD/OpenSCAD.conf
 PBE/
 Pinta/

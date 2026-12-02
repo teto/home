@@ -109,7 +109,7 @@ in
   #           };
   #         });
   #   in
-    # pkgs.sway.override { sway-unwrapped = sway-bell; };
+  # pkgs.sway.override { sway-unwrapped = sway-bell; };
 
   config = {
 

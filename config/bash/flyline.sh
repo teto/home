@@ -15,13 +15,13 @@ flyline key bind Ctrl+y tabCompletionAvailable=tabCompletionAcceptEntry
 # Open the current buffer in $EDITOR (readline's edit-and-execute-command does not
 # exist since flyline replaces readline). runBashCommand reloads READLINE_LINE/POINT.
 flyline_edit_in_editor() {
-    local tmp
-    tmp=$(mktemp --suffix=.sh) || return
-    printf '%s' "$READLINE_LINE" > "$tmp"
-    "${VISUAL:-${EDITOR:-nvim}}" "$tmp"
-    READLINE_LINE=$(<"$tmp")
-    READLINE_POINT=${#READLINE_LINE}
-    rm -f "$tmp"
+ local tmp
+ tmp=$(mktemp --suffix=.sh) || return
+ printf '%s' "$READLINE_LINE" >"$tmp"
+ "${VISUAL:-${EDITOR:-nvim}}" "$tmp"
+ READLINE_LINE=$(<"$tmp")
+ READLINE_POINT=${#READLINE_LINE}
+ rm -f "$tmp"
 }
 # Ctrl+x Ctrl+e like readline, via flyline's leader key
 flyline key bind Ctrl+x always=setLeaderKey

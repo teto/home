@@ -26,7 +26,7 @@
 
     ./services/llamacpp.nix
 
-    # does it need an enable ? 
+    # does it need an enable ?
     # ./services/vllm.nix
     ../wsl/services/open-webui.nix
     flakeSelf.nixosProfiles.docling-serve
@@ -41,9 +41,9 @@
 
   programs.flyline.enable = true;
 
-  boot.kernelParams = [ 
-	  "nomodeset"  # until we fix nvidia drivers
-	  ];
+  boot.kernelParams = [
+    "nomodeset" # until we fix nvidia drivers
+  ];
 
   # Enable graphics & NVIDIA driver
   hardware.graphics.enable = true;
@@ -112,7 +112,25 @@
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Enable networking
-  networking.networkmanager.enable = true;
+  networking.networkmanager.enable = false;
+
+  # static IP on eno2
+  networking.interfaces.eno2 = {
+    useDHCP = false;
+    ipv4.addresses = [
+      {
+        address = "192.168.6.70";
+        prefixLength = 24;
+      }
+    ];
+  };
+
+  networking.defaultGateway = {
+    address = "192.168.6.1";
+    interface = "eno2";
+  };
+
+  networking.nameservers = [ "192.168.6.60" ];
 
   # Set your time zone.
   time.timeZone = "Europe/Paris";
@@ -175,7 +193,6 @@
   # Install firefox.
   programs.firefox.enable = false;
 
-
   home-manager.users.teto = {
     imports = [
 
@@ -199,8 +216,6 @@
     # logDriver =
     # liveRestore
   };
-
-
 
   # Allow unfree packages
   # nixpkgs.config.allowUnfree = true;

@@ -69,7 +69,8 @@
     };
 
     avante-nvim = {
-      url = "github:avante-corp/avante.nvim";
+      # url = "github:avante-corp/avante.nvim";
+      url = "github:teto/avante.nvim?ref=teto/fold-thinking-block";
       # url = "path:/home/teto/plugins/avante2";
       # flake = false;
       inputs.nixpkgs.follows = "nixpkgs";
@@ -148,8 +149,9 @@
     # };
 
     llama-cpp = {
-      url = "github:ggml-org/llama.cpp";
+      # url = "github:ggml-org/llama.cpp";
       # url = "github:teto/llama.cpp?ref=teto/fish-completion";
+      url = "github:teto/llama.cpp?ref=teto/add-manpages";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -534,7 +536,8 @@
                   let
                     # or ixeal-spark
                     # hostname est le nom du dossier dans hosts/
-                    enableCuda = hostname == "jedha" || hostname == "wsl" || hostname == "ixeal-p7" || hostname == "ixeal-spark";
+                    enableCuda =
+                      hostname == "jedha" || hostname == "wsl" || hostname == "ixeal-p7" || hostname == "ixeal-spark";
                   in
                   pureLib.mkNixosSystem {
                     inherit lib;
@@ -605,13 +608,12 @@
                 modules = [
                   {
                     nixpkgs.hostPlatform = rawLib.mkForce "aarch64-linux";
-                    networking.hostName = rawLib.mkForce "dev-ia";
+                    networking.hostName = rawLib.mkForce "spark";
                     networking.domain = rawLib.mkForce "ixeal.local";
                   }
                 ];
               };
 
-              
               # laptop
               ixeal-matthieu = nixosConfigs.wsl.extendModules {
 
@@ -645,6 +647,8 @@
 
       nixosProfiles = pureLib.importFiles ./nixos/profiles // {
         teto = nixos/users/teto/teto.nix;
+        laptop = nixos/profiles/laptop/default.nix;
+
       };
 
       nixosModules = tetosLib.importFiles ./nixos/modules // {

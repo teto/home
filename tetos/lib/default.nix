@@ -16,12 +16,14 @@ let
   # email = import ./mail.nix { inherit pkgs; };
   firefox = import ./firefox.nix ;
   pure = import ./pure.nix { inherit lib; } ;
+  llms = import ./llamacpp.nix { inherit lib; } ;
 
 in
 {
   inherit
     nix-builders
     firefox
+    llms
     neovim
     sway
     wireguard

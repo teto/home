@@ -1,7 +1,7 @@
 * have caps lock send control
 
 winget install Microsoft.PowerToy
-
+winget install --source winget --id Mozilla.firefox.fr firefox
 
 * 
 

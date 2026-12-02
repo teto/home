@@ -1,6 +1,4 @@
-/*
-Depends on https://github.com/NixOS/nixpkgs/pull/578206/commits
-*/
+# Depends on https://github.com/NixOS/nixpkgs/pull/578206/commits
 { lib, pkgs, ... }:
 {
   system.services.vllm = {

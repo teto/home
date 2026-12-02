@@ -20,8 +20,8 @@ in
       # };
     };
 
-    # TODO create a home 
-    # enableMcpHubIntegration = 
+    # TODO create a home
+    # enableMcpHubIntegration =
   };
   config = lib.mkIf cfg.enable {
 
