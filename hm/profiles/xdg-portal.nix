@@ -18,6 +18,8 @@
 
     # config.hyprland.default = [ "wlr" "gtk" ];
     config = {
+        #         # Use xdg-desktop-portal-gtk for every portal interface...
+        # default=gtk
       common.default = "*";
       sway = {
         default = [
@@ -25,6 +27,9 @@
           "gtk"
         ];
         "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+        # ... except for the ScreenCast interface
+        "org.freedesktop.impl.portal.ScreenCast"= [ "wlr" ]; # gnome
+        "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" "gnome-keyring"];
       };
     };
   };

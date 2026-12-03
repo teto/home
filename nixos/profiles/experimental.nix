@@ -4,6 +4,23 @@
 
 {
 
+  # password
+  services.rosec.enable = true;
+  # services.oo7
+
+  # solaar does that as well
+  programs.openlogi.enable = true;
+
+  # check it doesnt conflict with home-manager variables
+  xdg.directories.enable = true;
+  # xdg.directories.config-home = ...
+
+  # better output at start !
+  services.bootvine.enable = true;
+
+  services.ghostfolio.enable = true;
+  services.gradient.enable = true;
+
   # experimental
   services.voxinput = {
     enable = true;
