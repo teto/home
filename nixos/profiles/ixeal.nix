@@ -24,7 +24,7 @@
 
   security.pki.certificateFiles = [
     # ./root_ca.crt
-    ../../profiles/desktop/root_ca.crt
+    ./.crt
 
   ];
 

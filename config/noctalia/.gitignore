@@ -1,2 +1,7 @@
 # generated
 config.toml
+# not sure what it is ?
+current.toml
+colors.json
+# maybe not
+plugins/
