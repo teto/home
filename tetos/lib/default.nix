@@ -45,7 +45,8 @@ in
     ;
 
   inherit (pure)
-      importFiles 
+      importFiles
+      importFilesAndDirs
       importDirectories
       ;
 

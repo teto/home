@@ -645,10 +645,10 @@
         nixpkgs-monitor = import ./hm/modules/services/nixpkgs-monitor.nix;
       };
 
-      nixosProfiles = pureLib.importFiles ./nixos/profiles // {
+      # nixos/profiles/foo.nix and nixos/profiles/foo/ both map to nixosProfiles.foo
+      # (having both throws)
+      nixosProfiles = pureLib.importFilesAndDirs ./nixos/profiles // {
         teto = nixos/users/teto/teto.nix;
-        laptop = nixos/profiles/laptop/default.nix;
-
       };
 
       nixosModules = tetosLib.importFiles ./nixos/modules // {

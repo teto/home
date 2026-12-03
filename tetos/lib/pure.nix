@@ -36,6 +36,46 @@
     listOfModules;
 
   /**
+    Like importFiles, but subdirectories are exposed as well:
+    - `folder/foo.nix`  => foo = folder/foo.nix
+    - `folder/foo/`     => foo = folder/foo           (if foo/default.nix exists)
+                           foo = { imports = [ folder/foo/*.nix ]; }   (otherwise)
+    Having both `foo.nix` and `foo/` is ambiguous and aborts evaluation.
+  */
+  importFilesAndDirs =
+    folder:
+    let
+      entries = builtins.readDir folder;
+      isNixFile = name: type: type != "directory" && lib.hasSuffix ".nix" name;
+      isDir = _name: type: type == "directory";
+
+      files = lib.mapAttrs' (
+        name: _: lib.nameValuePair (lib.removeSuffix ".nix" name) (folder + "/${name}")
+      ) (lib.filterAttrs isNixFile entries);
+
+      dirs = lib.mapAttrs (
+        name: _:
+        let
+          dir = folder + "/${name}";
+          dirEntries = builtins.readDir dir;
+        in
+        if dirEntries ? "default.nix" then
+          dir
+        else
+          {
+            _file = toString dir;
+            imports = map (f: dir + "/${f}") (builtins.attrNames (lib.filterAttrs isNixFile dirEntries));
+          }
+      ) (lib.filterAttrs isDir entries);
+
+      conflicts = builtins.attrNames (builtins.intersectAttrs files dirs);
+    in
+    if conflicts != [ ] then
+      throw "importFilesAndDirs ${toString folder}: ambiguous entries, both '<name>.nix' and '<name>/' exist for: ${lib.concatStringsSep ", " conflicts}"
+    else
+      files // dirs;
+
+  /**
     default system
     modules: List
   */

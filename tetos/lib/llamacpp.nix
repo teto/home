@@ -41,6 +41,13 @@ let
       ctx-size = 40000;
     };
 
+    # https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
+    "qwen3.8-flash-next" = {
+      # hf = "unsloth/Qwen3.8-Flash-Next-GGUF";
+      hf = "unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf";
+      # hf download hf://unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf
+    };
+
     # doesnt work well
     # ministral3-3b-q4 = {
     #   m = "mistralai_Ministral-3-3B-Instruct-2512-GGUF_Ministral-3-3B-Instruct-2512-Q4_K_M.gguf";
@@ -86,13 +93,13 @@ let
       # n-cpu-moe = 4;
       alias = "qwen3.8-dense";
       # either an exact number, 'auto', or 'all' (default: auto)
-      n-gpu-layers = 20;
+      # n-gpu-layers = 20;
       ctx-size = 60000;
       # keeps the KV cache in RAM. It will be slower, but saves VRAM
       kv-offload = false;
       # spec-type = "draft-mtp";
     };
-
+      # Mistral Medium 3.5 128B
     gpt-oss-120b-hf = {
       # ggml-org one seems broken/weird
       # hf = "ggml-org/gpt-oss-120b-GGUF";
