@@ -48,6 +48,10 @@ let
       # hf download hf://unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf
     };
 
+    "Mistral-Medium-3.5-128B" = {
+      hf = "unsloth/Mistral-Medium-3.5-128B-GGUF/UD-Q5_K_XL/Mistral-Medium-3.5-128B-UD-Q5_K_XL-00001-of-00003.gguf";
+    };
+
     # doesnt work well
     # ministral3-3b-q4 = {
     #   m = "mistralai_Ministral-3-3B-Instruct-2512-GGUF_Ministral-3-3B-Instruct-2512-Q4_K_M.gguf";

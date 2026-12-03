@@ -11,7 +11,8 @@ let
       inherit (lib.llms.presets)
         qwen3-35b-a3b-mtp-moe
         "qwen3.8-27b-dense"
-        # gpt-oss-120b-hf # not enough memory
+        gpt-oss-120b-hf
+        "Mistral-Medium-3.5-128B"
         qwen3-14b-dense
         qwen3-35b-a3b-thinking
         gemma4-12b
