@@ -3,7 +3,17 @@
 winget install Microsoft.PowerToy
 winget install --source winget --id Mozilla.firefox.fr firefox
 
-* 
+
+* handle self-signed certificates distributed over RDP
+~/.config/freerdp/server/srv-intranet-t_3389.pem.
+That's why you got the warning: the certificate is self-signed. Its subject and issuer are the same, and no CA you trust signed it. Windows creates this kind of RDP certificate by itself and renews it about every 6 months, which fits the Nov 2026 → May 2027 dates. The certificate also has no SAN, so it only matches the full name SRV-INTRANET-T.ixeal.local, not the short srv-intranet-t.
+interroger le service systeme:
+sc qc MariaDB
+
+* on the machine 
+
+Get-ChildItem Cert:\LocalMachine\CA
+certml.msc is easier
 
 winget configure --file .\contrib\winget.json
 

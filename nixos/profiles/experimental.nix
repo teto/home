@@ -19,7 +19,10 @@
   services.bootvine.enable = true;
 
   services.ghostfolio.enable = true;
-  services.gradient.enable = true;
+
+
+  # needs to set domain as well
+  # services.gradient.enable = true;
 
   # experimental
   services.voxinput = {

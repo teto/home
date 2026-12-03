@@ -22,6 +22,12 @@
     # pkgs.mycli #  - pycryptodomex~=3.23.0 not satisfied by version 3.24.1
   ];
 
+  security.pki.certificateFiles = [
+    # ./root_ca.crt
+    ../../profiles/desktop/root_ca.crt
+
+  ];
+
   # temporary hack
   # networking.extraHosts = ''
   #   192.168.6.184 p7

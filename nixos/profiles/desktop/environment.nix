@@ -16,6 +16,7 @@
       pkgs.noto-fonts-cjk-sans
       pkgs.montray.ui
 
+      pkgs.libsecret # for openvpn3 plugins ?
     ]
   # ++ lib.optional withSecrets resticWrapper
   ;
