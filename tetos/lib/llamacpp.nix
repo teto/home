@@ -18,29 +18,6 @@ let
 
   presets = {
 
-    # mistral-7b = {
-    #   # we need v 3
-    #   m = "${modelsDir}/mistral-7b-v0.1.Q8_0.gguf";
-    # };
-
-    # Custom local model with absolute path
-    # ministral3-14b = {
-    #   # m = "Ministral-3-14B-Base-2512.Q6_K.gguf";
-    #   m = "${modelsDir}/Ministral-3-14B-Base-2512.Q6_K-weird-prompt-doesntwork.gguf";
-    #   # mmproj = "Ministral-3-14B-Base-2512.Q6_K.gguf";
-    #   ctx-size = 8192;
-    #   # temp = 0.7;
-    #   # top-p = 0.8;
-    #   # chat-template-kwargs = builtins.toJSON { reasoning_effort = "high"; };
-    # };
-
-    ministral3-8b = {
-      # m = "${modelsDir}/Ministral-3-8B-Instruct-2512-UD-Q6_K_XL.gguf";
-      # supports a 256k context window: https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF
-      hf = "mistralai/Ministral-3-8B-Instruct-2512-GGUF";
-      ctx-size = 40000;
-    };
-
     # https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
     "qwen3.8-flash-next" = {
       # hf = "unsloth/Qwen3.8-Flash-Next-GGUF";
@@ -49,7 +26,7 @@ let
     };
 
     "Mistral-Medium-3.5-128B" = {
-      hf = "unsloth/Mistral-Medium-3.5-128B-GGUF/UD-Q5_K_XL/Mistral-Medium-3.5-128B-UD-Q5_K_XL-00001-of-00003.gguf";
+      hf = "unsloth/Mistral-Medium-3.5-128B-GGUF:UD-Q5_K_XL";
     };
 
     # doesnt work well
@@ -103,7 +80,7 @@ let
       kv-offload = false;
       # spec-type = "draft-mtp";
     };
-      # Mistral Medium 3.5 128B
+
     gpt-oss-120b-hf = {
       # ggml-org one seems broken/weird
       # hf = "ggml-org/gpt-oss-120b-GGUF";

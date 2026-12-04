@@ -6,14 +6,17 @@
     flakeSelf.nixosProfiles.mysql
   ];
   home-manager.users.teto = {
+    imports = [
+      ../../wsl/hm-teto.nix
+    ];
     # ~/.my.cnf
     # we have to disable ssl checking because the certificate concerns another host
-    home.file.".my.cnf".text = ''
-    [client-preprod]
-    host=srv-intranet-t.ixeal.local
-    user=nutrixeal
-    disable-ssl-verify-server-cert
-    '';
+    # home.file.".my.cnf".text = ''
+    # [client-preprod]
+    # host=srv-intranet-t.ixeal.local
+    # user=nutrixeal
+    # disable-ssl-verify-server-cert
+    # '';
   };
 
   environment.systemPackages = [

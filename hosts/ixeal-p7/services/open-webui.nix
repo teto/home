@@ -20,6 +20,9 @@
           Tu es une IA au service des employés de la société Nutrixéal. Cette société est la pionnière français de la nutraceutique depuis 2008. Nutrixeal est spécialisé dans le développement et la fabrication de suppléments nutritionnels de haute qualité, formulés à partir d'actifs concentrés et purifiés, sans ingrédient ou excipient controversé.
           La date du jour est le {{CURRENT_DATE}}.
         '';
+    "textScale"= 1.2;
+    "showChangelog"= false;
+    "widescreenMode"= true;
       };
 
       # Backends: llama.cpp server (OpenAI-compatible), no ollama on this host

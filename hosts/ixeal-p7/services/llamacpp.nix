@@ -54,6 +54,7 @@ let
 
 
   gemma4-12b-with-mcp = lib.llms.presets.gemma4-12b // {
+    alias = "gemna-with-mcp";
     "mcp-servers-config" = "${mcpJson}";
   };
     # is it per-provider ?
@@ -73,11 +74,13 @@ let
           inherit (lib.llms.presets)
             qwen3-35b-a3b-mtp-moe
             "qwen3.8-27b-dense"
-            "Mistral-Medium-3.5-128B"
-            # gpt-oss-120b-hf # not enough memory
             qwen3-14b-dense
             qwen3-35b-a3b-thinking
             gemma4-12b
+
+            # too big for the p7
+            # "Mistral-Medium-3.5-128B"
+            # gpt-oss-120b-hf # not enough memory
             ;
 
           inherit gemma4-12b-with-mcp;
@@ -102,8 +105,12 @@ in
       # ; only keep  '--models-max' loaded in memory
       # models-max = 1;
       models-preset = presetsFile;
-    "mcp-servers-config" = "${mcpJson}";
 
+    # enabling MCP without these options triggers an issue:
+    # E srv  server_setup: set --api-key, bind to 127.0.0.1, or pass --allow-unauthenticated-tools on a trusted network
+    # E srv  server_setup: security: server tools, MCP servers or MCP proxy are enabled on a non-loopback address without an API key
+      allow-unauthenticated-tools = true;
+      "mcp-servers-config" = "${mcpJson}";
       ui-mcp-proxy  = true;
       host = "0.0.0.0";
       port = 9931;
