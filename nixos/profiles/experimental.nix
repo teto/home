@@ -16,9 +16,10 @@
   # xdg.directories.config-home = ...
 
   # better output at start !
-  services.bootvine.enable = true;
+  # services.bootvine.enable = true;
 
-  services.ghostfolio.enable = true;
+  # conflicts with postgresql
+  # services.ghostfolio.enable = true;
 
 
   # needs to set domain as well

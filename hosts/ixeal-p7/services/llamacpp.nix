@@ -30,9 +30,18 @@ let
       ];
     };
 
+    # 
+    # - excel-mcp-server by haris-musa (Python, built on openpyxl): reads and writes workbooks, sheets, ranges, formulas and charts. No Excel installation needed.
+    # claude mcp add excel -- uvx excel-mcp-server stdio
+    # - @negokaz/excel-mcp-server (Go, distributed through npm): reads and writes ranges and pages through large sheets. Formula and screenshot features only work on Windows.
+    # claude mcp add excel -- npx -y @negokaz/excel-mcp-server
+    # - markitdown-mcp (Microsoft): converts .xlsx, .docx, .pdf and other formats to Markdown. Good when you only need to read the contents.
+    markitdown-mcp = {
+      command = "${lib.getExe pkgs.markitdown-mcp}";
+    };
   };
 
-  jsonFile = jsonFormat.generate "mcp.json" {
+  mcpJson = jsonFormat.generate "mcp.json" {
     mcpServers = lib.mapAttrs (
       _: server:
       lib.hm.mcp.transformMcpServer {
@@ -43,22 +52,35 @@ let
     ) mcpServers;
   };
 
+
+  gemma4-12b-with-mcp = lib.llms.presets.gemma4-12b // {
+    "mcp-servers-config" = "${mcpJson}";
+  };
+    # is it per-provider ?
+
+
   presetsFile =
     pkgs.writeText "p7-presets.ini"
       # "TOTO";
       (
         lib.llms.toPresetsIni {
+          "*" = {
+              c = 200000;
+          };
 
           # override the chat-template ?
           # chat-template-kwargs={"reasoning_effort":"high"}
           inherit (lib.llms.presets)
             qwen3-35b-a3b-mtp-moe
             "qwen3.8-27b-dense"
+            "Mistral-Medium-3.5-128B"
             # gpt-oss-120b-hf # not enough memory
             qwen3-14b-dense
             qwen3-35b-a3b-thinking
             gemma4-12b
             ;
+
+          inherit gemma4-12b-with-mcp;
         }
       );
 
@@ -80,7 +102,9 @@ in
       # ; only keep  '--models-max' loaded in memory
       # models-max = 1;
       models-preset = presetsFile;
+    "mcp-servers-config" = "${mcpJson}";
 
+      ui-mcp-proxy  = true;
       host = "0.0.0.0";
       port = 9931;
     };

@@ -25,10 +25,11 @@
     ../wsl/nix.nix
 
     ./services/llamacpp.nix
+    ./services/open-webui.nix
 
     # does it need an enable ?
     # ./services/vllm.nix
-    ../wsl/services/open-webui.nix
+    # ../wsl/services/open-webui.nix
     flakeSelf.nixosProfiles.docling-serve
     ../wsl/services/openssh.nix
 
@@ -88,7 +89,8 @@
       pkgs.claude-code
 
       # to be able to talk to the db
-      pkgs.mariadb-ai-plugins
+      # pkgs.mariadb-ai-plugins
+      pkgs.mariadb-shell
       myNeovim
       systemctl-tui
       wget

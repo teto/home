@@ -119,6 +119,7 @@ rncbc.org/
 QElectroTech/
 kopia/
 RadareOrg/
+lazygit/
 lact/
 gpupad/
 gh-dash.backup/config.yml
@@ -126,8 +127,7 @@ gthumb/
 gh/
 github-copilot/hosts.json
 gitlab-ssh-keys/
-gitui/key_config.ron
-gitui/theme.ron
+gitui/
 glab-cli/config.yml
 glib-2.0/settings/keyfile
 gnome-initial-setup-done
@@ -136,8 +136,8 @@ google-chrome/
 hakuneko-desktop/
 harbor/telemetry_id
 # generated
-herdr-app/AGENTS.md
-herdr-app/*
+herdr-app/
+heidisql/
 httpie/
 # secrets !
 hub

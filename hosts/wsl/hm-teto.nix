@@ -84,8 +84,9 @@
     enableFzfLua = true;
     # enableBlink = true;
 
-    initLua = ''
-      require('init-manual')
-    '';
+    # seulement pour le spark
+    # initLua = ''
+    #   require('init-manual')
+    # '';
   };
 }

@@ -27,6 +27,8 @@
     */
     pkgs.mariadb-shell
 
+    pkgs.heidisql
+
     pkgs.mcp-hub
     # to get autocompletion https://wiki.nixos.org/wiki/Mysql ?
     # pkgs.mycli #  - pycryptodomex~=3.23.0 not satisfied by version 3.24.1

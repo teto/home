@@ -311,6 +311,9 @@ vim.filetype.add({
         env = 'env',
         kbd = 'kbd',
         v = 'coq',
+        -- MariaDB/MySQL option files (my.cnf, ~/.my.cnf, conf.d/*.cnf) and openssl.cnf:
+        -- INI syntax; commentstring is set in after/ftplugin/dosini.lua
+        cnf = 'dosini',
         -- ignore some big files from nixpkgs like all-packages.nix ? seems to already be done somewhere else
         -- nix = function(path, bufnr)
         --     return true

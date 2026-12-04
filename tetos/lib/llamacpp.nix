@@ -126,6 +126,7 @@ let
     qwen3-35b-a3b-thinking = {
       # mtp version => need latest server
       hf = "unsloth/Qwen3.6-35B-A3B-MTP-GGUF";
+      # c = 120000;
       # n-cpu-moe = 30;
       # temp = 0.6;
       # top-p = 0.95;
@@ -136,7 +137,7 @@ let
       # hf = "unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_X";
       hf = "unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q8_K_XL";
       ngl = 99;
-      c = 30000;
+      c = 120000;
       # fa = "on";
       np = 1;
       spec-type = "draft-mtp";

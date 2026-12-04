@@ -4,7 +4,21 @@ See  nixos/profiles/mysql.nix
 One can also run:
 mariadb-shell mysql@localhost
 
+CREATE USER 'llm-reader'@'%' IDENTIFIED BY 'llm-secret';
+
+
+See mcp setup:
+> mariadb-shell -- mcp setup --show --json
+
+
 SHOW DATABASES;
 
+* see where the log gets created
+SELECT @@log_error;
 
-mariadb-secret-store-secret-service
+
+
+  mariadb-secret-store-secret-service is intented for internal tooling rather 
+
+
+mysqldump (also called mariadb-dump) is the backup tool, and it reads [mysqldump], [mariadb-dump] and the [client*] groups.

@@ -1,3 +1,11 @@
+
+* get uptime
+
+# PowerShell 7+
+Get-Uptime
+winget install --id Microsoft.PowerShell --source winget
+To upgrade later, run winget upgrade Microsoft.PowerShell.
+
 * have caps lock send control
 
 winget install Microsoft.PowerToy
