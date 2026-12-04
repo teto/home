@@ -9,16 +9,21 @@
 
   imports = [
     flakeSelf.homeModules.neovim
-    flakeSelf.homeModules.neovim
 
     flakeSelf.homeProfiles.teto-aliases
     flakeSelf.homeProfiles.common
     flakeSelf.homeProfiles.neovim
     flakeSelf.homeProfiles.tmux
-    # flakeSelf.homeProfiles.teto-zsh
   ];
 
+  programs.fzf = {
+    enableFzfGit = true;
+  };
+
   home.packages = [
+    pkgs.systemctl-tui
+
+    pkgs.lazydocker
     pkgs.ripgrep
     pkgs.just
   ];
@@ -35,7 +40,7 @@
         # name = "tetos-sw";
         setCursor = true;
         expansion = ''
-          nh os switch ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs \
+          nh os switch --continue-on-activation-failure ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs \
             --override-input hm ~/hm #% --option builders "$TETOS_BUILDER_JEDHA" -j0 '';
 
       };
@@ -79,8 +84,9 @@
     enableFzfLua = true;
     # enableBlink = true;
 
-    initLua = ''
-      require('init-manual')
-    '';
+    # seulement pour le spark
+    # initLua = ''
+    #   require('init-manual')
+    # '';
   };
 }

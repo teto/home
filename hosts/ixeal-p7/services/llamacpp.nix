@@ -1,0 +1,120 @@
+# Started as system service
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+
+  mcpServerModule = lib.types.submodule [
+    lib.hm.mcp.serverModule
+    { freeformType = pkgs.jsonFormat.type; }
+  ];
+
+  jsonFormat = pkgs.formats.json { };
+
+  mcpServers = {
+    # mariadb-shell
+
+    mariadb-shell = {
+      # https://mariadb.com/docs/tools/community/mariadb-shell/mcp-server/configuring-access
+      # -- mcp start-server ?
+      # Each server is either a local (stdio) server via command or a remote (HTTP/SSE) server via url.
+      command = "${lib.getExe pkgs.mariadb-shell}";
+      args = [
+        "--"
+        "mcp"
+        "start-server"
+        "--transport=stdio"
+      ];
+    };
+
+    # 
+    # - excel-mcp-server by haris-musa (Python, built on openpyxl): reads and writes workbooks, sheets, ranges, formulas and charts. No Excel installation needed.
+    # claude mcp add excel -- uvx excel-mcp-server stdio
+    # - @negokaz/excel-mcp-server (Go, distributed through npm): reads and writes ranges and pages through large sheets. Formula and screenshot features only work on Windows.
+    # claude mcp add excel -- npx -y @negokaz/excel-mcp-server
+    # - markitdown-mcp (Microsoft): converts .xlsx, .docx, .pdf and other formats to Markdown. Good when you only need to read the contents.
+    markitdown-mcp = {
+      command = "${lib.getExe pkgs.markitdown-mcp}";
+    };
+  };
+
+  mcpJson = jsonFormat.generate "mcp.json" {
+    mcpServers = lib.mapAttrs (
+      _: server:
+      lib.hm.mcp.transformMcpServer {
+        inherit server;
+        extraTransforms = [ lib.hm.mcp.addType ];
+        exclude = [ "serverUrl" ];
+      }
+    ) mcpServers;
+  };
+
+
+  gemma4-12b-with-mcp = lib.llms.presets.gemma4-12b // {
+    alias = "gemna-with-mcp";
+    "mcp-servers-config" = "${mcpJson}";
+  };
+    # is it per-provider ?
+
+
+  presetsFile =
+    pkgs.writeText "p7-presets.ini"
+      # "TOTO";
+      (
+        lib.llms.toPresetsIni {
+          "*" = {
+              c = 200000;
+          };
+
+          # override the chat-template ?
+          # chat-template-kwargs={"reasoning_effort":"high"}
+          inherit (lib.llms.presets)
+            qwen3-35b-a3b-mtp-moe
+            "qwen3.8-27b-dense"
+            qwen3-14b-dense
+            qwen3-35b-a3b-thinking
+            gemma4-12b
+
+            # too big for the p7
+            # "Mistral-Medium-3.5-128B"
+            # gpt-oss-120b-hf # not enough memory
+            ;
+
+          inherit gemma4-12b-with-mcp;
+        }
+      );
+
+in
+{
+  # https://github.com/ggml-org/llama.cpp/blob/master/docs/preset.md:
+  # only global section is read from it so we still need models-preset
+  # environment.etc."llama.cpp/config.ini.template".source = ../spark-presets.ini;
+
+  services.llama-cpp = {
+    enable = true;
+    openFirewall = true;
+
+    # can I tweak start ? or put commands into preset ?
+
+    # make sure we have the cuda version
+    settings = {
+      # models-dir = "/home/teto/llama-models";
+      # ; only keep  '--models-max' loaded in memory
+      # models-max = 1;
+      models-preset = presetsFile;
+
+    # enabling MCP without these options triggers an issue:
+    # E srv  server_setup: set --api-key, bind to 127.0.0.1, or pass --allow-unauthenticated-tools on a trusted network
+    # E srv  server_setup: security: server tools, MCP servers or MCP proxy are enabled on a non-loopback address without an API key
+      allow-unauthenticated-tools = true;
+      "mcp-servers-config" = "${mcpJson}";
+      ui-mcp-proxy  = true;
+      host = "0.0.0.0";
+      port = 9931;
+    };
+  };
+
+}

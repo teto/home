@@ -2,6 +2,7 @@
 
   programs.noctalia = {
     enable = true;
-    settings = builtins.fromJSON (builtins.readFile ./noctalia-settings.toml);
+    # it is toml
+    settings = fromTOML (builtins.readFile ./noctalia-settings.toml);
   };
 }
