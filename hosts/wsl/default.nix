@@ -52,7 +52,8 @@
   networking.hostName = lib.mkDefault "wsl";
   networking.domain = null;
 
-  time.timeZone = "Europe/Paris";
+  # triggers a "WSL 2 init-systemd(NIXOS) WARNING usr/share/zoneinfo/Europe/ not found"
+  # time.timeZone = "Europe/Paris";
 
   programs.flyline.enable = true;
 

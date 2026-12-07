@@ -38,10 +38,13 @@
   security.pki.certificates = [ secrets.ixeal.caCert ];
 
   # temporary hack
-  # networking.extraHosts = ''
-  #   192.168.6.184 p7
-  #   '';
-  #
+
+  # now fixed ips
+  networking.extraHosts = ''
+    192.168.6.70 p7
+    192.168.6.71 spark
+    '';
+
   # declarative config of mariadb-shell MCP
   # what are those paths ?
   # ~/.mariadb-shell/plugin_data/mcp_plugin/settings.json

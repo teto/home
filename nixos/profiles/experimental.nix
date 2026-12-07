@@ -9,6 +9,7 @@
   # services.oo7
 
   # solaar does that as well
+  # logitech mx3 mouse handler
   programs.openlogi.enable = true;
 
   programs.dux-calendar = {

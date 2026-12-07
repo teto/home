@@ -1,6 +1,8 @@
 
 Doc officielle https://learn.microsoft.com/fr-fr/windows/wsl/wsl-config
 
+https://helloacm.com/enabling-the-debug-console-for-wsl2-windows-subsystem-for-linux/
+
 * in nixos-wsl
 
   TODO:
@@ -20,10 +22,6 @@ wsl --install --from-file nixos.wsl
   # default is 50% of host                                                                                                                                                                    
   memory=24GB                                                                                                                                                                                 
   gpuSupport = true                                                                                                                                                                           
-                                                                                                                                                                                               
-                                                                                                                                                                                               
-                                  
-
   ```
 
 * /proc/meminfo voit une valeur erronee de la memoire:
