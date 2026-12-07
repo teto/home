@@ -1,9 +1,11 @@
 {
-  pkgs,
-  flakeSelf,
+  # pkgs,
+  # flakeSelf,
   ...
 }:
 {
+
+  programs.oyui.enable = true;
 
   # wayland.windowManager.niri = {
   #   enable = true;

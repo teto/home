@@ -9,7 +9,7 @@
     environment = {
       # Re-read these variables on every start instead of only seeding the DB on
       # first boot. Settings changed in the admin UI are reset on restart.
-      ENABLE_PERSISTENT_CONFIG = "False";
+      ENABLE_PERSISTENT_CONFIG = "True";
 
       # Accounts
       ENABLE_SIGNUP = "True";

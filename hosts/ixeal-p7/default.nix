@@ -197,10 +197,9 @@
 
   home-manager.users.teto = {
     imports = [
-
-      ../wsl/hm-teto.nix
+      flakeSelf.homeProfiles.ixeal-teto
     ];
-    home.stateVersion = "26.05";
+    home.stateVersion = "26.11";
 
   };
 

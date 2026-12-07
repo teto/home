@@ -167,7 +167,7 @@ in
     music-processing = false;
   };
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   home.sessionVariables = {
     # TODO create symlink ?

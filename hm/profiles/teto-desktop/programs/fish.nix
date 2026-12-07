@@ -157,8 +157,7 @@ in
       # name = "tetos-sw";
       setCursor = true;
       expansion = ''
-        nh os switch ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs \
-          --override-input hm ~/hm #% --option builders "$TETOS_BUILDER_JEDHA" -j0 '';
+        nh os switch ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs --override-input hm ~/hm \ #% --option builders "$TETOS_BUILDER_JEDHA" -j0 '';
 
     };
     # tetos-sw-remote = {

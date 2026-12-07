@@ -221,7 +221,7 @@
     };
 
     nixos-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixos-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixos-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     nix-update = {
       url = "github:Mic92/nix-update";

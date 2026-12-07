@@ -11,12 +11,15 @@
   # solaar does that as well
   programs.openlogi.enable = true;
 
+  programs.dux-calendar = {
+    enable = true;
+    systemd.enable = true;
+  };
+
+
   # check it doesnt conflict with home-manager variables
   xdg.directories.enable = true;
   # xdg.directories.config-home = ...
-
-  # better output at start !
-  # services.bootvine.enable = true;
 
   # conflicts with postgresql
   # services.ghostfolio.enable = true;
