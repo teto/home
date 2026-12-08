@@ -17,16 +17,33 @@ let
   mcpServers = {
     # mariadb-shell
 
-    mariadb-shell = {
-      # https://mariadb.com/docs/tools/community/mariadb-shell/mcp-server/configuring-access
-      # -- mcp start-server ?
-      # Each server is either a local (stdio) server via command or a remote (HTTP/SSE) server via url.
-      command = "${lib.getExe pkgs.mariadb-shell}";
+    # mariadb-shell = {
+    #   # https://mariadb.com/docs/tools/community/mariadb-shell/mcp-server/configuring-access
+    #   # -- mcp start-server ?
+    #   # Each server is either a local (stdio) server via command or a remote (HTTP/SSE) server via url.
+    #   command = "${lib.getExe pkgs.mariadb-shell}";
+    #   args = [
+    #     "--"
+    #     "mcp"
+    #     "start-server"
+    #     "--transport=stdio"
+    #   ];
+    # };
+
+    mariadb = {
+
+
+      # --config ./dbhub-config.toml  --transport http --port 8083
+      command = "${lib.getExe pkgs.dbhub}";
       args = [
-        "--"
-        "mcp"
-        "start-server"
-        "--transport=stdio"
+        "--config" 
+        # move to secrets / writeFile 
+        "/home/teto/dbhub-config.toml"
+        "--transport" 
+        "stdio"
+        # only with http mode, not accepted by llama
+        # "--port"
+        # "8083"
       ];
     };
 
@@ -52,6 +69,9 @@ let
     ) mcpServers;
   };
 
+  qwen-vl-30b-a3b-Q4 = {
+    hf = "unsloth/Qwen3-VL-30B-A3B-Thinking-GGUF:UD-Q4_K_XL";
+  };
 
   gemma4-12b-with-mcp = lib.llms.presets.gemma4-12b // {
     alias = "gemna-with-mcp";
@@ -66,7 +86,6 @@ let
       (
         lib.llms.toPresetsIni {
           "*" = {
-              c = 200000;
               fit = "on";
 
               # minimal size accepted (default to 4096)
@@ -77,17 +96,21 @@ let
           # chat-template-kwargs={"reasoning_effort":"high"}
           inherit (lib.llms.presets)
             qwen3-35b-a3b-mtp-moe
-            "qwen3.8-27b-dense"
+            # "qwen3.8-27b-dense" # too big it seems
             qwen3-14b-dense
             qwen3-35b-a3b-thinking
             gemma4-12b
+            pixtral-12b
 
             # too big for the p7
             # "Mistral-Medium-3.5-128B"
             # gpt-oss-120b-hf # not enough memory
             ;
 
-          inherit gemma4-12b-with-mcp;
+            inherit
+              gemma4-12b-with-mcp             
+              qwen-vl-30b-a3b-Q4
+              ;
         }
       );
 

@@ -18,7 +18,22 @@ let
 
   reasoningBudgetMessage = ''"Exceeded reasoning budget"'';
 
+  # split into vision / ocr models
+  # spark-level / ocr
   presets = {
+# SmolDoclingsmoldocling
+#
+# Lightweight DocTags model optimized for document conversion (256M parameters)
+# Granite-Doclinggranite_docling
+
+    # TODO add gguf for
+    # SmolVLM-256M
+            # Granite-Vision-3.3-2B
+
+
+    pixtral-12b = {
+      hf = "ggml-org/pixtral-12b-GGUF:Q4_K_M";
+    };
 
     # https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
     "qwen3.8-flash-next" = {

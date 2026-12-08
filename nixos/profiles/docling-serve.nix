@@ -6,6 +6,7 @@
 }:
 let
   DOCLING_SERVE_CONFIG_FILE = toString (
+    # TODO need to expose this
     pkgs.writeText "docling-serve.json" (
       builtins.toJSON {
         default_vlm_preset = "local_llm";

@@ -31,8 +31,7 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
 
       ENABLE_TOOL_SERVERS = "True";
 
-      OPENAI_API_BASE_URLS = "127.0.0.1:9931;spark.ixeal.local:9931";
-
+      OPENAI_API_BASE_URLS = "127.0.0.1:9931/v1;spark.ixeal.local:9931/v1";
 
       # 
       # Source map error: No sources are declared in this source map.
@@ -105,6 +104,7 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
           config.enable = true;
           info = { id = "dbhub"; name = "DBHub"; description = "MariaDB via dbhub"; };
         }
+
       ];
       # TOOL_SERVER_CONNECTIONS = toJSON 
         # [
@@ -140,6 +140,11 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
 
       # Backends: llama.cpp server (OpenAI-compatible), no ollama on this host
       ENABLE_OLLAMA_API = "False";
+
+      ENABLE_IMAGE_GENERATION = "True";
+      ENABLE_IMAGE_EDIT = "True";
+      ENABLE_VIDEO_GENERATION = "True";
+
       OPENAI_API_BASE_URL = "http://127.0.0.1:${toString config.services.llama-cpp.settings.port}/v1";
       # DEFAULT_MODELS = "";
 
