@@ -2,8 +2,8 @@
   # extra_args = []
 # show_at_bottom = true
 show_at_start = true
-width_percentage = 50.0
-width_increment_percentage = 5.0
+size = 50.0
+size_step = 5.0
 # experimental_log_batching_enabled = true
 
 [keys]

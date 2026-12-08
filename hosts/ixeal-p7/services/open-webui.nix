@@ -3,8 +3,12 @@ https://docs.openwebui.com/reference/env-configuration/
 When launching Open WebUI for the first time, all environment variables are treated equally and can be used to configure the application. However, for environment variables marked as ConfigVar, their values are persisted and stored internally.
 To disable this behavior and force Open WebUI to always use your environment variables (ignoring the database), set ENABLE_PERSISTENT_CONFIG to False.
 
+=> il faut backup la config
 
-oenwebui also has pyodide to run code
+openwebui also has pyodide to run code
+
+Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
+
 */ 
 { config, ... }:
 {
@@ -23,7 +27,11 @@ oenwebui also has pyodide to run code
 
       # Re-read these variables on every start instead of only seeding the DB on
       # first boot. Settings changed in the admin UI are reset on restart.
-      ENABLE_PERSISTENT_CONFIG = "False";
+      ENABLE_PERSISTENT_CONFIG = "True";
+
+      ENABLE_TOOL_SERVERS = "True";
+
+      OPENAI_API_BASE_URLS = "127.0.0.1:9931;spark.ixeal.local:9931";
 
 
       # 
@@ -49,6 +57,10 @@ oenwebui also has pyodide to run code
 #   }
 # ]
 
+
+    # Clears saved settings from the application database at startup. Open WebUI then imports DATA_DIR/config.json if present, renames it to old_config.json, and fills in missing settings from defaults, including environment variables. A legacy file can therefore supply settings after the reset. Set this flag only for the startup on which you want to discard saved settings.
+    RESET_CONFIG_ON_START = "False";
+
       ENABLE_CALENDAR = "False";
 
       ENABLE_FOLDERS = "True";
@@ -57,12 +69,58 @@ oenwebui also has pyodide to run code
 
       ENABLE_MEMORIES = "False";
 
+      # 
+#       # ROUTER_MODELS = 
+# [
+#   {
+#     "id": "smart-router",
+#     "name": "Smart Router",
+#     "meta": {
+#       "routes": [
+#         { "model_id": "code-model", "pattern": "```|def |function " },
+#         { "model_id": "legal-model", "condition": "The user asks about contracts or legal questions" },
+#         { "model_id": "general-model" }
+#       ],
+#       "strategy": "first"
+#     },
+#     "config": {
+#       "decisions": {
+#         "api_base_url": "https://decisions.example.com/v1",
+#         "api_key": "<your key>",
+#         "model": "example-decisions-model",
+#         "threshold": 0.5,
+#         "prompt": ""
+#       }
+#     }
+#   }
+# ]
       # MCP_INITIALIZE_TIMEOUT = "10";
 
       # TODO export from manual one
-      # TOOL_SERVER_CONNECTIONS =
+      TOOL_SERVER_CONNECTIONS = builtins.toJSON [
+        {
+          type = "mcp";                       # native MCP (Streamable HTTP); "openapi" for mcpo/OpenAPI servers
+          url = "http://127.0.0.1:8083/mcp";
+          auth_type = "none";                 # or "bearer" + key
+          config.enable = true;
+          info = { id = "dbhub"; name = "DBHub"; description = "MariaDB via dbhub"; };
+        }
+      ];
+      # TOOL_SERVER_CONNECTIONS = toJSON 
+        # [
+        #   {"url"= "http://localhost:8083"; 
+        #   "path"= "/some-server";
+        #   "auth_type"= "bearer";
+        #   "key"= "your-api-key"; "config": {"enable": true}, "info": {"name":
+        #   "Some Server", "description": "Some tool server"}}
+        # ]
+
+
+      # default is 100 000
+      TOOL_OUTPUT_MAX_CHARS = "100000";
+
       # - name: TOOL_SERVER_CONNECTIONS
-      #   value: '[{"url": "http://localhost:8081", "path": "/some-server", "auth_type":
+      #   value: '[{"url": "http://localhost:8083", "path": "/some-server", "auth_type":
       #     "bearer", "key": "your-api-key", "config": {"enable": true}, "info": {"name":
       #     "Some Server", "description": "Some tool server"}}]'
 
@@ -97,6 +155,19 @@ oenwebui also has pyodide to run code
       ANONYMIZED_TELEMETRY = "False";
       DO_NOT_TRACK = "True";
       SCARF_NO_ANALYTICS = "True";
+
+      JWT_EXPIRES_IN = "3m"; 
+
+      # disables downloading from HF
+      # OFFLINE_MODE 
+
+      ENABLE_API_KEYS = "True";
+      ENABLE_TOOL_PERMISSIONS = "True";
+      ENABLE_TOOL_CALL_LABELS = "True";
+      # ajouter un reverse proxy pour cacher le port ?
+      WEBUI_URL = "http://p7:8080";
+      WEBUI_SECRET_KEY = "toto";
+
     };
 
     # Secrets (WEBUI_SECRET_KEY, OPENAI_API_KEY…) belong in a file outside the store:

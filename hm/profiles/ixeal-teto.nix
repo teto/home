@@ -3,6 +3,7 @@
   lib,
   pkgs,
   flakeSelf,
+  secrets,
   ...
 }:
 {
@@ -30,6 +31,10 @@
 
   programs.tmux = {
     enable = true;
+  };
+
+  home.sessionVariables = {
+    IXEAL_OWI_TOKEN = secrets.ixeal.open-webui-matt-token;
   };
 
   programs.fish = {
