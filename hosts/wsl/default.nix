@@ -21,6 +21,7 @@
 
     flakeSelf.nixosModules.default-hm
 
+    flakeSelf.nixosProfiles.wsl
     flakeSelf.nixosProfiles.universal
     # flakeSelf.nixosProfiles.nix-daemon
     flakeSelf.nixosProfiles.teto

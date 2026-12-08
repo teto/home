@@ -228,6 +228,8 @@ in
     enable = true;
     powertop = {
       enable = false;
+#       modprobe cpufreq_stats failed
+# Cannot load from file /var/cache/powertop/saved_results.powertop
       postStart = ''
         echo 'on' > '/sys/bus/usb/devices/1-5.4/power/control';
         echo 'on' > '/sys/bus/usb/devices/1-6/power/control';

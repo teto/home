@@ -6,6 +6,15 @@ Get-Uptime
 winget install --id Microsoft.PowerShell --source winget
 To upgrade later, run winget upgrade Microsoft.PowerShell.
 
+* cant run 
+
+Install-Module Microsoft.WinGet.Client -Scope CurrentUser
+
+
+* test port 
+
+Test-NetConnection localhost -Port 4242
+
 * have caps lock send control
 
 winget install Microsoft.PowerToy

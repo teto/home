@@ -67,6 +67,7 @@ let
         lib.llms.toPresetsIni {
           "*" = {
               c = 200000;
+              fit = "on";
           };
 
           # override the chat-template ?

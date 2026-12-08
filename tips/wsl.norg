@@ -3,6 +3,14 @@ Doc officielle https://learn.microsoft.com/fr-fr/windows/wsl/wsl-config
 
 https://helloacm.com/enabling-the-debug-console-for-wsl2-windows-subsystem-for-linux/
 
+
+* known issue:
+
+   systemd-user-runtime-dir[896]: Failed to remove runtime directory /run/user/1000 (after unmounting): Operation not permitted
+   systemd-user-runtime-dir[896]: Attempted to remove disk file system under "/run/user/1000", and we can't allow that.
+
+  users.users.teto.linger = true;
+
 * in nixos-wsl
 
   TODO:

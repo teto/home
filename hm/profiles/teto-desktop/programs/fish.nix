@@ -62,6 +62,9 @@ in
     lla = "lsd -lA";
     llt = "lsd -l --tree";
 
+    # test with https://github.com/nix-community/home-manager/pull/10275/changes
+    jjlr = "jj log -r 'all()'";
+
   };
 
   # interactiveShellInit
@@ -204,7 +207,7 @@ in
     ndh = {
 
       body = ''
-        nix develop ~/home#$(basename $PWD)"
+        nix develop ~/home#(basename "$PWD")
       '';
 
     };

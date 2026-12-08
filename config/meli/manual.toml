@@ -28,6 +28,7 @@ index_style = "compact"
 
 
 [terminal]
+quit_confirmation = false
 draw_hyperlinks = true
 use_color = true
 # would be cool to display number of unread but not possible

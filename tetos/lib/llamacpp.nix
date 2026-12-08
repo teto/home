@@ -8,7 +8,9 @@
   # --no-webui
   # --tools-runtime to run code in podman for instance
 
-
+    -fitt, --fit-target MiB0,MiB1,MiB2,...
+            target margin per device for --fit, comma-separated list of values, single value is broadcast across all  devices,
+            default: 1024
 */
 { lib }:
 let
@@ -114,12 +116,12 @@ let
       # hf = "unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_X";
       hf = "unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q8_K_XL";
       ngl = 99;
-      c = 120000;
+      # c = 120000;
       # fa = "on";
       np = 1;
       spec-type = "draft-mtp";
       spec-draft-n-max = 2;
-      fit = "off";
+      # fit = "off";
     };
   };
 in
