@@ -35,6 +35,10 @@
 
   users.users.teto = {
 
+    extraGroups = [
+      "wireshark"
+    ];
+
     # erase my default ssh key
     openssh.authorizedKeys.keyFiles = lib.mkForce [
       ./ixeal.pub
@@ -60,9 +64,6 @@
 
   wsl = {
     enable = true;
-    defaultUser = "teto";
-    startMenuLaunchers = true;
-    useWindowsDriver = true; # else "mkWslLib" use would complain
     wslConf = {
       network.hostname = "hal";
       gpu = {
@@ -74,7 +75,6 @@
         # bash echo "hello " ?
         # command="service docker start";
       };
-
     };
   };
 
@@ -119,6 +119,8 @@
     environment.LD_LIBRARY_PATH = "/usr/lib/wsl/lib";
     serviceConfig.ProcSubset = lib.mkForce "all";
   };
+
+  programs.wireshark.enable = true;
 
   home-manager.users.teto = {
     imports = [

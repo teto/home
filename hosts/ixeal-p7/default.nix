@@ -91,6 +91,7 @@
       # to be able to talk to the db
       # pkgs.mariadb-ai-plugins
       pkgs.mariadb-shell
+      pkgs.dbhub
       myNeovim
       systemctl-tui
       wget
@@ -182,11 +183,16 @@
   # services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users."teto" = {
+  users.users.teto = {
     isNormalUser = true;
     description = "ixeal";
-    extraGroups = [ "wheel" ];
+    extraGroups = [
+      "wheel" 
+      "wireshark"
+    ];
   };
+
+  programs.wireshark.enable = true;
 
   # to speed up deployments. Can be removed afterwards
   security.sudo.wheelNeedsPassword = false;

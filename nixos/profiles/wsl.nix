@@ -13,6 +13,10 @@
     "L+ /usr/share/zoneinfo - - - - ${pkgs.tzdata}/share/zoneinfo"
   ];
 
+  environment.sessionVariables = {
+    LD_LIBRARY_PATH = [ "/usr/lib/wsl/lib" ];
+  };
+
   wsl = {
     enable = true;
     defaultUser = "teto";

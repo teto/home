@@ -63,6 +63,8 @@ cabal/
 cables_electron/
 cachix/
 calcure
+# seems like there is a dbus remnant written here ?
+fcitx/
 QtProject.conf
 cef_user_data/
 # config/chess-tui/config.toml
