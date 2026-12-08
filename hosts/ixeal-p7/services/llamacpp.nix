@@ -68,6 +68,9 @@ let
           "*" = {
               c = 200000;
               fit = "on";
+
+              # minimal size accepted (default to 4096)
+              fit-ctx = 30000;
           };
 
           # override the chat-template ?

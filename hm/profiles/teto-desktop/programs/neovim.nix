@@ -250,6 +250,7 @@ let
 
   extraPackages = with pkgs; [
     bash-language-server
+    fish-lsp
     # black
     editorconfig-checker # used in null-ls
     fswatch # better file watching starting with 0.10

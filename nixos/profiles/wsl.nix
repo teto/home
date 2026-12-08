@@ -1,4 +1,4 @@
-{ pkgs }:
+{ pkgs, ... }:
 {
 
   /* remove the warnings:
