@@ -193,7 +193,7 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
       # ENABLE_SKILL_LAZY_LOADING
       ENABLE_TOOL_CALL_LABELS = "True";
       # ajouter un reverse proxy pour cacher le port ?
-      WEBUI_URL = "http://p7:8080";
+      WEBUI_URL = "http://open-webui.p7.ixeal.local";
       WEBUI_SECRET_KEY = "toto";
 
     };
