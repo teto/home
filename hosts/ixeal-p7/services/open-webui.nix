@@ -121,7 +121,7 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
           auth_type = "bearer";                 # or "bearer" + key
 
           # better: keep it out of the Nix store via environmentFile on shared machines
-          key = secrets.ixeal.open-webui-mariadb-mcp-api-key;   
+          key = secrets.accounts.ixeal.open-webui-mariadb-mcp-api-key;   
           config.enable = true;
           info = { id = "mariadb-shell"; name = "mariadb-shell"; description = "MariaDB via mariadb-shell"; };
         }

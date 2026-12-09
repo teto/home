@@ -26,6 +26,7 @@
 
     ./services/llamacpp.nix
     ./services/open-webui.nix
+    ./services/nginx.nix
 
     # does it need an enable ?
     # ./services/vllm.nix
