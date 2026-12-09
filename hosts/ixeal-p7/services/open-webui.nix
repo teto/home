@@ -34,6 +34,16 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
 
       OPENAI_API_BASE_URLS = "127.0.0.1:9931/v1;spark.ixeal.local:9931/v1";
 
+      # needs a specific dependency
+      ENABLE_OTEL="True";
+      ENABLE_OTEL_TRACES="True";
+      ENABLE_OTEL_METRICS="True";
+      ENABLE_OTEL_LOGS="True";
+      OTEL_EXPORTER_OTLP_INSECURE="True"; # Use insecure connection for OTLP, you may want to remove this in production
+      # OTEL_EXPORTER_OTLP_ENDPOINT=http://lgtm:4317
+      # OTEL_METRICS_EXPORTER_OTLP_ENDPOINT=http://lgtm:4317
+      # OTEL_LOGS_EXPORTER_OTLP_ENDPOINT=http://lgtm:4317
+      # OTEL_SERVICE_NAME="open-webui";
       # 
       # Source map error: No sources are declared in this source map.
       # Resource URL: http://p7:8080/_app/immutable/entry/start.Bj6K3h-j.js
@@ -179,6 +189,8 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
 
       ENABLE_API_KEYS = "True";
       ENABLE_TOOL_PERMISSIONS = "True";
+
+      # ENABLE_SKILL_LAZY_LOADING
       ENABLE_TOOL_CALL_LABELS = "True";
       # ajouter un reverse proxy pour cacher le port ?
       WEBUI_URL = "http://p7:8080";
