@@ -28,6 +28,7 @@
     ./services/open-webui.nix
     ./services/nginx.nix
     ./services/mariadb-mcp.nix
+    ./services/grafana.nix
 
     # does it need an enable ?
     # ./services/vllm.nix
@@ -110,6 +111,7 @@
 
   # networking.hostName = "p7"; # Define your hostname.
   networking.hostName = "p7"; # Define your hostname.
+  networking.domain = "ixeal.local"; # used by nginx server names: grafana.p7.ixeal.local, ...
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary

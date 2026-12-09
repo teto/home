@@ -40,10 +40,9 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
       ENABLE_OTEL_METRICS="True";
       ENABLE_OTEL_LOGS="True";
       OTEL_EXPORTER_OTLP_INSECURE="True"; # Use insecure connection for OTLP, you may want to remove this in production
-      # OTEL_EXPORTER_OTLP_ENDPOINT=http://lgtm:4317
-      # OTEL_METRICS_EXPORTER_OTLP_ENDPOINT=http://lgtm:4317
-      # OTEL_LOGS_EXPORTER_OTLP_ENDPOINT=http://lgtm:4317
-      # OTEL_SERVICE_NAME="open-webui";
+      # otel collector from ./grafana.nix (OTLP/gRPC); traces, metrics and logs all go there
+      OTEL_EXPORTER_OTLP_ENDPOINT = "http://127.0.0.1:4317";
+      OTEL_SERVICE_NAME = "open-webui";
       # 
       # Source map error: No sources are declared in this source map.
       # Resource URL: http://p7:8080/_app/immutable/entry/start.Bj6K3h-j.js
@@ -136,6 +135,8 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
         #   "Some Server", "description": "Some tool server"}}
         # ]
 
+
+      # ENABLE_AUTOCOMPLETE_GENERATION = "False";
 
       # default is 100 000
       TOOL_OUTPUT_MAX_CHARS = "100000";

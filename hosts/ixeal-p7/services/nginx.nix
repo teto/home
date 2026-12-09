@@ -12,6 +12,14 @@ let
     proxy_read_timeout 1h;
     proxy_send_timeout 1h;
   '';
+
+  fqdn = config.networking.fqdnOrHostName;
+
+  mkServerAliases = prefix: [
+    "${prefix}"
+    "${prefix}.${fqdn}"
+  ];
+
 in
 {
   services.nginx = {
@@ -23,7 +31,8 @@ in
     # uploads of models/documents through open-webui and big prompts to llama
     clientMaxBodySize = "512m";
 
-    virtualHosts."llama.p7.ixeal.local" = {
+    virtualHosts.llamacpp = {
+      serverAliases = mkServerAliases "llama";
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString llamaPort}";
         proxyWebsockets = true;
@@ -31,12 +40,24 @@ in
       };
     };
 
-    virtualHosts."open-webui.p7.ixeal.local" = {
+    virtualHosts.open-webui = {
+
+      serverAliases = mkServerAliases "open-webui";
+
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString openWebuiPort}";
         # open-webui uses websockets (socket.io) for chat events
         proxyWebsockets = true;
         extraConfig = streamingConfig;
+      };
+    };
+
+    virtualHosts.grafana = {
+      serverAliases = mkServerAliases "grafana";
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:${toString config.services.grafana.settings.server.http_port}";
+        # Grafana Live
+        proxyWebsockets = true;
       };
     };
   };
