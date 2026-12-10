@@ -1,5 +1,15 @@
 {
   "mcpServers": {
+    "mariadb-dbhub": {
+     "command": "dbhub",
+     "args": [
+       "--config",
+       "./dbhub-config.toml",
+       "--transport", "http",
+       "--port", "8083"
+     ],
+     "type": "http"
+    },
     "mariadb-shell": {
       "args": [
         "--",

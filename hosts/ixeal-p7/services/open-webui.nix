@@ -10,7 +10,7 @@ openwebui also has pyodide to run code
 Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
 
 */ 
-{ config, ... }:
+{ config, secrets, ... }:
 {
   services.open-webui = {
     enable = true;
@@ -28,6 +28,7 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
       # Re-read these variables on every start instead of only seeding the DB on
       # first boot. Settings changed in the admin UI are reset on restart.
       ENABLE_PERSISTENT_CONFIG = "True";
+      ADMIN_EMAIL = secrets.accounts.mail.ixeal.username;
 
       ENABLE_TOOL_SERVERS = "True";
 
@@ -101,11 +102,21 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
           type = "mcp";                       # native MCP (Streamable HTTP); "openapi" for mcpo/OpenAPI servers
           url = "http://127.0.0.1:8083/mcp";
           auth_type = "none";                 # or "bearer" + key
-          config.enable = true;
+          config.enable = false;
           info = { id = "dbhub"; name = "DBHub"; description = "MariaDB via dbhub"; };
         }
+        {
+          type = "mcp";                       # native MCP (Streamable HTTP); "openapi" for mcpo/OpenAPI servers
+          url = "http://127.0.0.1:8084/mcp";
+          auth_type = "bearer";                 # or "bearer" + key
 
+          # better: keep it out of the Nix store via environmentFile on shared machines
+          key = secrets.ixeal.open-webui-mariadb-mcp-api-key;   
+          config.enable = true;
+          info = { id = "mariadb-shell"; name = "mariadb-shell"; description = "MariaDB via mariadb-shell"; };
+        }
       ];
+
       # TOOL_SERVER_CONNECTIONS = toJSON 
         # [
         #   {"url"= "http://localhost:8083"; 
