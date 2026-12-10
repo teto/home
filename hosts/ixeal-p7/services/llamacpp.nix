@@ -78,6 +78,36 @@ let
   };
   # is it per-provider ?
 
+  # llama-server has no --system-prompt: wrap the model's chat template so that it inserts
+  # `prompt` as system message when the client sends none (a client system message wins,
+  # e.g. open-webui's). `template` must be the model's own template (curl /props?model=...),
+  # re-extract it when changing the model/quant.
+  withDefaultSystemPrompt =
+    {
+      name,
+      template,
+      prompt,
+    }:
+    pkgs.writeText "${name}.jinja" (
+      ''
+        {#- default system prompt, used when the client sends none -#}
+        {%- set default_system = ${builtins.toJSON prompt} ~ strftime_now("%d/%m/%Y") ~ "." -%}
+        {%- if not messages or messages[0]['role'] not in ['system', 'developer'] -%}
+            {%- set messages = [{'role': 'system', 'content': default_system}] + messages -%}
+        {%- endif -%}
+      ''
+      + builtins.readFile template
+    );
+
+  gemma4-12b-nutrixeal = lib.llms.presets.gemma4-12b // {
+    chat-template-file = "${withDefaultSystemPrompt {
+      name = "gemma4-12b-nutrixeal";
+      # extracted from p7's llama-server (build b12774)
+      template = ./templates/gemma4-12b.jinja;
+      prompt = import ../nutrixeal-prompt.nix + "\nLa date du jour est le ";
+    }}";
+  };
+
   presetsFile =
     pkgs.writeText "p7-presets.ini"
       # "TOTO";
@@ -107,6 +137,7 @@ let
 
           inherit
             gemma4-12b-with-mcp
+            gemma4-12b-nutrixeal
             qwen-vl-30b-a3b-Q4
             ;
         }

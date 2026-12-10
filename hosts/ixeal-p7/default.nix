@@ -29,6 +29,7 @@
     ./services/nginx.nix
     ./services/mariadb-mcp.nix
     ./services/grafana.nix
+    ./services/sd-server.nix
 
     # does it need an enable ?
     # ./services/vllm.nix
@@ -100,6 +101,7 @@
       wget
       btop-cuda # for jedha
       config.services.llama-cpp.package
+      stable-diffusion-cpp # sd-cli; the server runs as a service, see services/sd-server.nix
       config.services.docling-serve.package
 
       # vllm  # le truc ne build jamais

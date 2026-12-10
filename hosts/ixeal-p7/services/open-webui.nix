@@ -152,12 +152,12 @@
       #     "Some Server", "description": "Some tool server"}}]'
 
       # Accounts
-      ENABLE_SIGNUP = "True";
+      ENABLE_SIGNUP = "False";
       DEFAULT_USER_ROLE = "user"; # upstream default: "pending" (admin approval)
 
       DEFAULT_INTERFACE_SETTINGS = builtins.toJSON {
         system = ''
-          Tu es une IA au service des employés de la société Nutrixéal. Cette société est la pionnière français de la nutraceutique depuis 2008. Nutrixeal est spécialisé dans le développement et la fabrication de suppléments nutritionnels de haute qualité, formulés à partir d'actifs concentrés et purifiés, sans ingrédient ou excipient controversé.
+          ${import ../nutrixeal-prompt.nix}
           La date du jour est le {{CURRENT_DATE}}.
         '';
         "textScale" = 1.2;
