@@ -1,7 +1,6 @@
 /*
   Utilities to deal with llama.cpp
 
-
   chat_template
   # --media-allow-private-urls
   # --mcp-servers-config
@@ -21,15 +20,14 @@ let
   # split into vision / ocr models
   # spark-level / ocr
   presets = {
-# SmolDoclingsmoldocling
-#
-# Lightweight DocTags model optimized for document conversion (256M parameters)
-# Granite-Doclinggranite_docling
+    # SmolDoclingsmoldocling
+    #
+    # Lightweight DocTags model optimized for document conversion (256M parameters)
+    # Granite-Doclinggranite_docling
 
     # TODO add gguf for
     # SmolVLM-256M
-            # Granite-Vision-3.3-2B
-
+    # Granite-Vision-3.3-2B
 
     pixtral-12b = {
       hf = "ggml-org/pixtral-12b-GGUF:Q4_K_M";

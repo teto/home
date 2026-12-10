@@ -10,6 +10,9 @@
 
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
+    noctalia-plugin-types.url = "https://raw.githubusercontent.com/noctalia-dev/official-plugins/main/noctalia.d.luau";
+    noctalia-plugin-types.flake = false;
+
     nixbot.url = "github:Mic92/nixbot";
     nixbot.inputs.nixpkgs.follows = "nixpkgs";
 

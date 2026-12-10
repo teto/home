@@ -1,15 +1,14 @@
 /*
-https://docs.openwebui.com/reference/env-configuration/
-When launching Open WebUI for the first time, all environment variables are treated equally and can be used to configure the application. However, for environment variables marked as ConfigVar, their values are persisted and stored internally.
-To disable this behavior and force Open WebUI to always use your environment variables (ignoring the database), set ENABLE_PERSISTENT_CONFIG to False.
+  https://docs.openwebui.com/reference/env-configuration/
+  When launching Open WebUI for the first time, all environment variables are treated equally and can be used to configure the application. However, for environment variables marked as ConfigVar, their values are persisted and stored internally.
+  To disable this behavior and force Open WebUI to always use your environment variables (ignoring the database), set ENABLE_PERSISTENT_CONFIG to False.
 
-=> il faut backup la config
+  => il faut backup la config
 
-openwebui also has pyodide to run code
+  openwebui also has pyodide to run code
 
-Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
-
-*/ 
+  Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
+*/
 { config, secrets, ... }:
 {
   services.open-webui = {
@@ -35,40 +34,39 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
       OPENAI_API_BASE_URLS = "127.0.0.1:9931/v1;spark.ixeal.local:9931/v1";
 
       # needs a specific dependency
-      ENABLE_OTEL="True";
-      ENABLE_OTEL_TRACES="True";
-      ENABLE_OTEL_METRICS="True";
-      ENABLE_OTEL_LOGS="True";
-      OTEL_EXPORTER_OTLP_INSECURE="True"; # Use insecure connection for OTLP, you may want to remove this in production
+      ENABLE_OTEL = "True";
+      ENABLE_OTEL_TRACES = "True";
+      ENABLE_OTEL_METRICS = "True";
+      ENABLE_OTEL_LOGS = "True";
+      OTEL_EXPORTER_OTLP_INSECURE = "True"; # Use insecure connection for OTLP, you may want to remove this in production
       # otel collector from ./grafana.nix (OTLP/gRPC); traces, metrics and logs all go there
       OTEL_EXPORTER_OTLP_ENDPOINT = "http://127.0.0.1:4317";
       OTEL_SERVICE_NAME = "open-webui";
-      # 
+      #
       # Source map error: No sources are declared in this source map.
       # Resource URL: http://p7:8080/_app/immutable/entry/start.Bj6K3h-j.js
       DEFAULT_LOCALE = "fr-FR";
 
       # Leave large tool definitions out of the request and let the model look them up on demand. Reduces prompt size when many tools are enabled.
-# warnings
-# [
-#   {
-#     "id": "59bac65d-053f-4b08-9a69-2119a88aab19",
-#     "type": "warning",
-#     "title": "",
-#     "content": "",
-#     "dismissible": true,
-#     "timestamp": 1796661080,
-#     "i18n": {
-#       "en-US": {
-#         "content": "test"
-#       }
-#     }
-#   }
-# ]
+      # warnings
+      # [
+      #   {
+      #     "id": "59bac65d-053f-4b08-9a69-2119a88aab19",
+      #     "type": "warning",
+      #     "title": "",
+      #     "content": "",
+      #     "dismissible": true,
+      #     "timestamp": 1796661080,
+      #     "i18n": {
+      #       "en-US": {
+      #         "content": "test"
+      #       }
+      #     }
+      #   }
+      # ]
 
-
-    # Clears saved settings from the application database at startup. Open WebUI then imports DATA_DIR/config.json if present, renames it to old_config.json, and fills in missing settings from defaults, including environment variables. A legacy file can therefore supply settings after the reset. Set this flag only for the startup on which you want to discard saved settings.
-    RESET_CONFIG_ON_START = "False";
+      # Clears saved settings from the application database at startup. Open WebUI then imports DATA_DIR/config.json if present, renames it to old_config.json, and fills in missing settings from defaults, including environment variables. A legacy file can therefore supply settings after the reset. Set this flag only for the startup on which you want to discard saved settings.
+      RESET_CONFIG_ON_START = "False";
 
       ENABLE_CALENDAR = "False";
 
@@ -78,63 +76,70 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
 
       ENABLE_MEMORIES = "False";
 
-      # 
-#       # ROUTER_MODELS = 
-# [
-#   {
-#     "id": "smart-router",
-#     "name": "Smart Router",
-#     "meta": {
-#       "routes": [
-#         { "model_id": "code-model", "pattern": "```|def |function " },
-#         { "model_id": "legal-model", "condition": "The user asks about contracts or legal questions" },
-#         { "model_id": "general-model" }
-#       ],
-#       "strategy": "first"
-#     },
-#     "config": {
-#       "decisions": {
-#         "api_base_url": "https://decisions.example.com/v1",
-#         "api_key": "<your key>",
-#         "model": "example-decisions-model",
-#         "threshold": 0.5,
-#         "prompt": ""
-#       }
-#     }
-#   }
-# ]
+      #
+      #       # ROUTER_MODELS =
+      # [
+      #   {
+      #     "id": "smart-router",
+      #     "name": "Smart Router",
+      #     "meta": {
+      #       "routes": [
+      #         { "model_id": "code-model", "pattern": "```|def |function " },
+      #         { "model_id": "legal-model", "condition": "The user asks about contracts or legal questions" },
+      #         { "model_id": "general-model" }
+      #       ],
+      #       "strategy": "first"
+      #     },
+      #     "config": {
+      #       "decisions": {
+      #         "api_base_url": "https://decisions.example.com/v1",
+      #         "api_key": "<your key>",
+      #         "model": "example-decisions-model",
+      #         "threshold": 0.5,
+      #         "prompt": ""
+      #       }
+      #     }
+      #   }
+      # ]
       # MCP_INITIALIZE_TIMEOUT = "10";
 
       # TODO export from manual one
       TOOL_SERVER_CONNECTIONS = builtins.toJSON [
         {
-          type = "mcp";                       # native MCP (Streamable HTTP); "openapi" for mcpo/OpenAPI servers
+          type = "mcp"; # native MCP (Streamable HTTP); "openapi" for mcpo/OpenAPI servers
           url = "http://127.0.0.1:8083/mcp";
-          auth_type = "none";                 # or "bearer" + key
+          auth_type = "none"; # or "bearer" + key
           config.enable = false;
-          info = { id = "dbhub"; name = "DBHub"; description = "MariaDB via dbhub"; };
+          info = {
+            id = "dbhub";
+            name = "DBHub";
+            description = "MariaDB via dbhub";
+          };
         }
         {
-          type = "mcp";                       # native MCP (Streamable HTTP); "openapi" for mcpo/OpenAPI servers
+          type = "mcp"; # native MCP (Streamable HTTP); "openapi" for mcpo/OpenAPI servers
           url = "http://127.0.0.1:8084/mcp";
-          auth_type = "bearer";                 # or "bearer" + key
+          auth_type = "bearer"; # or "bearer" + key
 
           # better: keep it out of the Nix store via environmentFile on shared machines
-          key = secrets.accounts.ixeal.open-webui-mariadb-mcp-api-key;   
+          key = secrets.accounts.ixeal.open-webui-mariadb-mcp-api-key;
           config.enable = true;
-          info = { id = "mariadb-shell"; name = "mariadb-shell"; description = "MariaDB via mariadb-shell"; };
+          info = {
+            id = "mariadb-shell";
+            name = "mariadb-shell";
+            description = "MariaDB via mariadb-shell";
+          };
         }
       ];
 
-      # TOOL_SERVER_CONNECTIONS = toJSON 
-        # [
-        #   {"url"= "http://localhost:8083"; 
-        #   "path"= "/some-server";
-        #   "auth_type"= "bearer";
-        #   "key"= "your-api-key"; "config": {"enable": true}, "info": {"name":
-        #   "Some Server", "description": "Some tool server"}}
-        # ]
-
+      # TOOL_SERVER_CONNECTIONS = toJSON
+      # [
+      #   {"url"= "http://localhost:8083";
+      #   "path"= "/some-server";
+      #   "auth_type"= "bearer";
+      #   "key"= "your-api-key"; "config": {"enable": true}, "info": {"name":
+      #   "Some Server", "description": "Some tool server"}}
+      # ]
 
       # ENABLE_AUTOCOMPLETE_GENERATION = "False";
 
@@ -155,9 +160,9 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
           Tu es une IA au service des employés de la société Nutrixéal. Cette société est la pionnière français de la nutraceutique depuis 2008. Nutrixeal est spécialisé dans le développement et la fabrication de suppléments nutritionnels de haute qualité, formulés à partir d'actifs concentrés et purifiés, sans ingrédient ou excipient controversé.
           La date du jour est le {{CURRENT_DATE}}.
         '';
-    "textScale"= 1.2;
-    "showChangelog"= false;
-    "widescreenMode"= true;
+        "textScale" = 1.2;
+        "showChangelog" = false;
+        "widescreenMode" = true;
       };
 
       # Backends: llama.cpp server (OpenAI-compatible), no ollama on this host
@@ -183,10 +188,10 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
       DO_NOT_TRACK = "True";
       SCARF_NO_ANALYTICS = "True";
 
-      JWT_EXPIRES_IN = "3m"; 
+      JWT_EXPIRES_IN = "3m";
 
       # disables downloading from HF
-      # OFFLINE_MODE 
+      # OFFLINE_MODE
 
       ENABLE_API_KEYS = "True";
       ENABLE_TOOL_PERMISSIONS = "True";
@@ -203,7 +208,6 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
     # environmentFile = "/run/secrets/open-webui.env";
   };
 
-
   # not merged in nixpkgs yet
   services.oikb = {
     # fails because lack of configFile
@@ -212,7 +216,7 @@ Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
     openWebUiUrl = "http://localhost:8080";
 
     # environment
-    # environmentFile = 
+    # environmentFile =
     # apiKeyFile
 
   };

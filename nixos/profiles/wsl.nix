@@ -1,10 +1,11 @@
 { pkgs, ... }:
 {
 
-  /* remove the warnings:
-     systemd-user-runtime-dir[896]: Failed to remove runtime directory /run/user/1000 (after unmounting): Operation not permitted
-   systemd-user-runtime-dir[896]: Attempted to remove disk file system under "/run/user/1000", and we can't allow that.
-   */
+  /*
+    remove the warnings:
+      systemd-user-runtime-dir[896]: Failed to remove runtime directory /run/user/1000 (after unmounting): Operation not permitted
+    systemd-user-runtime-dir[896]: Attempted to remove disk file system under "/run/user/1000", and we can't allow that.
+  */
   users.users.teto.linger = true;
 
   # TODO upstream to nixos-wsl ?
@@ -36,6 +37,5 @@
 
     };
   };
-
 
 }

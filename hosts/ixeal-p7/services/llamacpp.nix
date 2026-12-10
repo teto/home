@@ -32,14 +32,13 @@ let
 
     mariadb = {
 
-
       # --config ./dbhub-config.toml  --transport http --port 8083
       command = "${lib.getExe pkgs.dbhub}";
       args = [
-        "--config" 
-        # move to secrets / writeFile 
+        "--config"
+        # move to secrets / writeFile
         "/home/teto/dbhub-config.toml"
-        "--transport" 
+        "--transport"
         "stdio"
         # only with http mode, not accepted by llama
         # "--port"
@@ -47,7 +46,7 @@ let
       ];
     };
 
-    # 
+    #
     # - excel-mcp-server by haris-musa (Python, built on openpyxl): reads and writes workbooks, sheets, ranges, formulas and charts. No Excel installation needed.
     # claude mcp add excel -- uvx excel-mcp-server stdio
     # - @negokaz/excel-mcp-server (Go, distributed through npm): reads and writes ranges and pages through large sheets. Formula and screenshot features only work on Windows.
@@ -77,8 +76,7 @@ let
     alias = "gemna-with-mcp";
     "mcp-servers-config" = "${mcpJson}";
   };
-    # is it per-provider ?
-
+  # is it per-provider ?
 
   presetsFile =
     pkgs.writeText "p7-presets.ini"
@@ -86,10 +84,10 @@ let
       (
         lib.llms.toPresetsIni {
           "*" = {
-              fit = "on";
+            fit = "on";
 
-              # minimal size accepted (default to 4096)
-              fit-ctx = 30000;
+            # minimal size accepted (default to 4096)
+            fit-ctx = 30000;
           };
 
           # override the chat-template ?
@@ -107,10 +105,10 @@ let
             # gpt-oss-120b-hf # not enough memory
             ;
 
-            inherit
-              gemma4-12b-with-mcp             
-              qwen-vl-30b-a3b-Q4
-              ;
+          inherit
+            gemma4-12b-with-mcp
+            qwen-vl-30b-a3b-Q4
+            ;
         }
       );
 
@@ -133,12 +131,12 @@ in
       # models-max = 1;
       models-preset = presetsFile;
 
-    # enabling MCP without these options triggers an issue:
-    # E srv  server_setup: set --api-key, bind to 127.0.0.1, or pass --allow-unauthenticated-tools on a trusted network
-    # E srv  server_setup: security: server tools, MCP servers or MCP proxy are enabled on a non-loopback address without an API key
+      # enabling MCP without these options triggers an issue:
+      # E srv  server_setup: set --api-key, bind to 127.0.0.1, or pass --allow-unauthenticated-tools on a trusted network
+      # E srv  server_setup: security: server tools, MCP servers or MCP proxy are enabled on a non-loopback address without an API key
       allow-unauthenticated-tools = true;
       "mcp-servers-config" = "${mcpJson}";
-      ui-mcp-proxy  = true;
+      ui-mcp-proxy = true;
       host = "0.0.0.0";
       port = 9931;
     };

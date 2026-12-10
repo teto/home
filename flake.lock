@@ -2175,6 +2175,18 @@
         "type": "github"
       }
     },
+    "noctalia-plugin-types": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-l50+5BNtsQo7DcdwxuumutcqX3BNsnSPRPc7MD6jOV4=",
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/noctalia-dev/official-plugins/main/noctalia.d.luau"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/noctalia-dev/official-plugins/main/noctalia.d.luau"
+      }
+    },
     "numen": {
       "inputs": {
         "nixpkgs": [
@@ -2418,6 +2430,7 @@
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_6",
         "noctalia": "noctalia",
+        "noctalia-plugin-types": "noctalia-plugin-types",
         "nur": "nur",
         "pimsync-src": "pimsync-src",
         "rikai-nvim": "rikai-nvim",

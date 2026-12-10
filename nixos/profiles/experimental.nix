@@ -17,14 +17,12 @@
     systemd.enable = true;
   };
 
-
   # check it doesnt conflict with home-manager variables
   xdg.directories.enable = true;
   # xdg.directories.config-home = ...
 
   # conflicts with postgresql
   # services.ghostfolio.enable = true;
-
 
   # needs to set domain as well
   # services.gradient.enable = true;

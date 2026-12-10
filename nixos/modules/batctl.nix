@@ -80,7 +80,13 @@ in
 
       serviceConfig = {
         Type = "oneshot";
-        ExecStart = lib.escapeShellArgs ([ (lib.getExe cfg.package) "set" ] ++ setArgs);
+        ExecStart = lib.escapeShellArgs (
+          [
+            (lib.getExe cfg.package)
+            "set"
+          ]
+          ++ setArgs
+        );
       };
     };
   };

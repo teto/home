@@ -191,7 +191,7 @@
     isNormalUser = true;
     description = "ixeal";
     extraGroups = [
-      "wheel" 
+      "wheel"
       "wireshark"
     ];
   };

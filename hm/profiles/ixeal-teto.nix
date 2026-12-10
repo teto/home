@@ -10,6 +10,7 @@
 
   imports = [
     flakeSelf.homeModules.neovim
+    flakeSelf.homeModules.tmux
 
     flakeSelf.homeProfiles.teto-aliases
     flakeSelf.homeProfiles.common
@@ -31,6 +32,7 @@
 
   programs.tmux = {
     enable = true;
+    statuslineAtTop = true;
   };
 
   home.sessionVariables = {
