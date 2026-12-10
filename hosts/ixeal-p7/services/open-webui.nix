@@ -157,7 +157,7 @@
 
       DEFAULT_INTERFACE_SETTINGS = builtins.toJSON {
         system = ''
-          ${import ../nutrixeal-prompt.nix}
+          ${builtins.readFile ../nutrixeal-prompt.txt}
           La date du jour est le {{CURRENT_DATE}}.
         '';
         "textScale" = 1.2;

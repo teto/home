@@ -99,14 +99,26 @@ let
       + builtins.readFile template
     );
 
-  gemma4-12b-nutrixeal = lib.llms.presets.gemma4-12b // {
+  gemma4-12b-admin = lib.llms.presets.gemma4-12b // {
+    alias = "intranet-admin-default";
     chat-template-file = "${withDefaultSystemPrompt {
-      name = "gemma4-12b-nutrixeal";
+      name = "intranet-admin-default";
       # extracted from p7's llama-server (build b12774)
       template = ./templates/gemma4-12b.jinja;
-      prompt = import ../nutrixeal-prompt.nix + "\nLa date du jour est le ";
+      prompt = builtins.readFile ../nutrixeal-prompt.txt + "\nLa date du jour est le ";
     }}";
   };
+
+  gemma4-12b-adv = lib.llms.presets.gemma4-12b // {
+    alias = "intranet-admin-default";
+    chat-template-file = "${withDefaultSystemPrompt {
+      name = "adv-default";
+      # extracted from p7's llama-server (build b12774)
+      template = ./templates/gemma4-12b.jinja;
+      prompt = builtins.readFile ../nutrixeal-adv-prompt.txt;
+    }}";
+  };
+
 
   presetsFile =
     pkgs.writeText "p7-presets.ini"
@@ -137,7 +149,8 @@ let
 
           inherit
             gemma4-12b-with-mcp
-            gemma4-12b-nutrixeal
+            gemma4-12b-admin
+            gemma4-12b-adv
             qwen-vl-30b-a3b-Q4
             ;
         }

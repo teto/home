@@ -15,6 +15,9 @@ in
   services.stable-diffusion = {
     enable = true; # cuda build through config.cudaSupport
     port = 7860;
+    # reachable directly on the LAN at http://192.168.6.70:7860 (no auth, like llama-cpp)
+    host = "0.0.0.0";
+    openFirewall = true;
   };
 
   users.users.teto.extraGroups = [ cfg.group ];

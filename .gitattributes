@@ -15,3 +15,4 @@ config/lazyrsync/profiles.toml filter=git-crypt diff=git-crypt
 data/homepage.html filter=git-crypt diff=git-crypt
 hosts/router/home-assistant/automations/hue-dimmer1.yaml filter=git-crypt diff=git-crypt
 *.key filter=git-crypt diff=git-crypt
+hosts/ixeal-p7/*-prompt.txt filter=git-crypt diff=git-crypt
