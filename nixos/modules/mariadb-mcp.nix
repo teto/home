@@ -115,6 +115,7 @@ in
       inherit environment;
 
       serviceConfig = {
+        # Add --show --allUsers=true
         ExecStart = lib.escapeShellArgs (
           [
             (lib.getExe cfg.package)

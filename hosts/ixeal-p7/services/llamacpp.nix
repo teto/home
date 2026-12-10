@@ -99,24 +99,24 @@ let
       + builtins.readFile template
     );
 
-  gemma4-12b-admin = lib.llms.presets.gemma4-12b // {
-    alias = "intranet-admin-default";
-    chat-template-file = "${withDefaultSystemPrompt {
-      name = "intranet-admin-default";
-      # extracted from p7's llama-server (build b12774)
-      template = ./templates/gemma4-12b.jinja;
-      prompt = builtins.readFile ../nutrixeal-prompt.txt + "\nLa date du jour est le ";
-    }}";
+  intranet-admin-default = lib.llms.presets.gemma4-12b // {
+    # alias = "intranet-admin-default";
+  #   chat-template-file = "${withDefaultSystemPrompt {
+  #     name = "intranet-admin-default";
+  #     # extracted from p7's llama-server (build b12774)
+  #     template = ./templates/gemma4-12b.jinja;
+  #     prompt = builtins.readFile ../nutrixeal-prompt.txt + "\nLa date du jour est le ";
+  #   }}";
   };
 
-  gemma4-12b-adv = lib.llms.presets.gemma4-12b // {
-    alias = "intranet-admin-default";
-    chat-template-file = "${withDefaultSystemPrompt {
-      name = "adv-default";
-      # extracted from p7's llama-server (build b12774)
-      template = ./templates/gemma4-12b.jinja;
-      prompt = builtins.readFile ../nutrixeal-adv-prompt.txt;
-    }}";
+  adv-default = lib.llms.presets.gemma4-12b // {
+    # alias = "adv-default";
+    # chat-template-file = "${withDefaultSystemPrompt {
+    #   name = "adv-default";
+    #   # extracted from p7's llama-server (build b12774)
+    #   template = ./templates/gemma4-12b.jinja;
+    #   prompt = builtins.readFile ../nutrixeal-adv-prompt.txt;
+    # }}";
   };
 
 
@@ -149,8 +149,8 @@ let
 
           inherit
             gemma4-12b-with-mcp
-            gemma4-12b-admin
-            gemma4-12b-adv
+            intranet-admin-default
+            adv-default
             qwen-vl-30b-a3b-Q4
             ;
         }
