@@ -19,7 +19,13 @@ let
 
   # split into vision / ocr models
   # spark-level / ocr
-  presets = {
+  ocrModels = {
+
+    pixtral-12b = {
+      hf = "ggml-org/pixtral-12b-GGUF:Q4_K_M";
+    };
+
+
     # SmolDoclingsmoldocling
     #
     # Lightweight DocTags model optimized for document conversion (256M parameters)
@@ -28,6 +34,9 @@ let
     # TODO add gguf for
     # SmolVLM-256M
     # Granite-Vision-3.3-2B
+  };
+
+  presets = {
 
     pixtral-12b = {
       hf = "ggml-org/pixtral-12b-GGUF:Q4_K_M";
@@ -140,6 +149,7 @@ let
 in
 {
   inherit presets;
+  inherit ocrModels;
 
   # render presets (or a variant of them) back to the ini format llama-server expects
   toPresetsIni = lib.generators.toINI { };
