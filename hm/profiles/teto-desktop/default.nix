@@ -140,6 +140,8 @@ in
       flakeSelf.inputs.dbdelve.packages.${stdenv.hostPlatform.system}.default # DB browser
       flakeSelf.inputs.luciole.packages.${stdenv.hostPlatform.system}.default # file browser
 
+      pkgs.heroic # gog client
+
       pkgs.antigravity-acp
       pkgs.codex-acp
 

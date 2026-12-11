@@ -40,6 +40,10 @@ let
 
     pixtral-12b = {
       hf = "ggml-org/pixtral-12b-GGUF:Q4_K_M";
+      # The GGUF's Jinja template rejects non-alternating roles (raise_exception), which
+      # breaks llama.cpp's automatic chat-parser generation at load time. Use the
+      # built-in (non-Jinja) mistral formatter instead. Side effect: no tool calling.
+      jinja = "off";
     };
 
     # https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
