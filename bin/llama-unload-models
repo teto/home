@@ -1,11 +1,15 @@
 #!/bin/sh
 # for instance http://127.0.0.1:9931
-url="$1"
+url="${1:-http://127.0.0.1:9931}"
+
+echo "Calling unload route for host $1"
 KEY=""
+set -x
 curl -s -H "Authorization: Bearer $KEY" "$url"/models \
  | jq -r '.data[] | select(.status.value=="loaded") | .id' \
  | while read -r m; do
      curl -s -X POST "$url"/models/unload \
        -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
        -d "{\"model\":\"$m\"}"; echo
+
    done

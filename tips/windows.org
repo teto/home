@@ -19,6 +19,11 @@ The "Match administrator ..." changes where sshd looks for the public keys of ad
 Maj la version:
 winget install --id Microsoft.OpenSSH.Preview --exact
 
+
+* gestion de l'energie
+
+Onglet gestion de l'alimentation sur "concentrateur USB racine" depuis gestionnaire de peripherique
+
 * test port 
 
 Test-NetConnection localhost -Port 4242
