@@ -41,9 +41,8 @@ in
   #
 
   services.docling-serve = {
-    enable = true;
-    host = "0.0.0.0";
     package = pkgs.docling-serve-with-ui;
+    host = "0.0.0.0";
     openFirewall = true;
     # the module prepends HF_HOME/EASYOCR_MODULE_PATH/MPLCONFIGDIR = "."
     environment = {

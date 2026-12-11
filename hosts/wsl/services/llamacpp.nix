@@ -18,10 +18,10 @@ let
         gemma4-12b
         ;
 
-        "spark/gpt-oss-120b-hf" = lib.llms.presets.gpt-oss-120b-hf;
-
+        # open-webui has option to prefix model
+        # "spark/gpt-oss-120b-hf" = lib.llms.presets.gpt-oss-120b-hf;
       }
-      );
+    );
 in
 {
 

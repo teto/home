@@ -19,21 +19,99 @@ let
 
   # split into vision / ocr models
   # spark-level / ocr
-  ocrModels = {
+  # PDF / document parsing models (page image -> doctags/markdown/html/json).
+  # Repos mirror hosts/ixeal-p7/services/embed-presets.ini (docling VLM presets).
+  # NB: docling's `api` engine sends its HF repo id as "model": add
+  # `alias = "<repo id>"` (or rename the section) when serving docling.
+  ocrPresets = {
 
     pixtral-12b = {
       hf = "ggml-org/pixtral-12b-GGUF:Q4_K_M";
+      # see presets.pixtral-12b: strict Jinja template breaks parser generation
+      jinja = "off";
+    };
+
+    # SmolDocling (256M, DocTags): no GGUF with mmproj on HF, superseded by granite-docling
+
+    # Granite-Docling (258M): docling's default VLM; outputs DocTags (layout, tables, code, formulas)
+    granite-docling-258m = {
+      hf = "ggml-org/granite-docling-258M-GGUF:Q8_0";
+      mmproj-offload = "on";
+    };
+
+    # SmolVLM-256M: docling's default picture-description model (plaintext captions)
+    # smolvlm-256m-instruct = {
+    #   hf = "ggml-org/SmolVLM-256M-Instruct-GGUF:Q8_0";
+    #   mmproj-offload = "on";
+    # };
+
+    # Granite-Vision-3.3-2B: document/chart understanding, markdown output
+    "granite-vision-3.3-2b" = {
+      hf = "ibm-granite/granite-vision-3.3-2b-GGUF:Q8_0";
+      mmproj-offload = "on";
+    };
+
+    # chart -> CSV variant of the above
+    "granite-vision-3.3-2b-chart2csv" = {
+      hf = "ibm-granite/granite-vision-3.3-2b-chart2csv-preview-GGUF:Q8_0";
+      mmproj-offload = "on";
+    };
+
+    # Granite-Vision-4.1-4B: docling's default chart-extraction model
+    "granite-vision-4.1-4b" = {
+      hf = "ibm-granite/granite-vision-4.1-4b-GGUF:Q8_0";
+      mmproj-offload = "on";
+    };
+
+    # dedicated page -> markdown OCR models
+    nanonets-ocr2-3b = {
+      hf = "mradermacher/Nanonets-OCR2-3B-GGUF:Q8_0";
+      mmproj-offload = "on";
+      n-predict = 15000; # docling's max_tokens: full pages are long
+    };
+
+    glm-ocr = {
+      hf = "ggml-org/GLM-OCR-GGUF:Q8_0";
+      mmproj-offload = "on";
+    };
+
+    lightonocr-2-1b = {
+      hf = "ggml-org/LightOnOCR-2-1B-GGUF:Q8_0";
+      mmproj-offload = "on";
+    };
+
+    "mineru2.5-pro-1.2b" = {
+      hf = "mradermacher/MinerU2.5-Pro-2604-1.2B-GGUF:Q8_0";
+      mmproj-offload = "on";
+    };
+
+    # html output
+    chandra-ocr-2 = {
+      hf = "prithivMLmods/chandra-ocr-2-GGUF:Q4_K_M";
+      mmproj-offload = "on";
+      n-predict = 12384;
+    };
+
+    # layout + text as JSON
+    "dots.ocr" = {
+      hf = "ggml-org/dots.ocr-GGUF:Q8_0";
+      mmproj-offload = "on";
+      n-predict = 24000;
+    };
+
+    deepseek-ocr = {
+      hf = "ggml-org/DeepSeek-OCR-GGUF:Q8_0";
+      mmproj-offload = "on";
+    };
+  };
+
+  visualPresets = {
+
+    qwen-vl-30b-a3b-Q4 = {
+      hf = "unsloth/Qwen3-VL-30B-A3B-Thinking-GGUF:UD-Q4_K_XL";
     };
 
 
-    # SmolDoclingsmoldocling
-    #
-    # Lightweight DocTags model optimized for document conversion (256M parameters)
-    # Granite-Doclinggranite_docling
-
-    # TODO add gguf for
-    # SmolVLM-256M
-    # Granite-Vision-3.3-2B
   };
 
   presets = {
@@ -153,7 +231,8 @@ let
 in
 {
   inherit presets;
-  inherit ocrModels;
+  inherit ocrPresets;
+  inherit visualPresets;
 
   # render presets (or a variant of them) back to the ini format llama-server expects
   toPresetsIni = lib.generators.toINI { };

@@ -21,10 +21,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pnpmDeps = fetchPnpmDeps {
-    inherit (finalAttrs) pname version src;
+    inherit (finalAttrs) version src;
+    # fetchPnpmDeps names its output "${pname}-pnpm-deps", without the version: since the
+    # version follows nixpkgs' stable-diffusion-cpp, a stale hash would silently reuse the
+    # old deps (ERR_PNPM_NO_OFFLINE_TARBALL). With the version in the name, a bump forces a
+    # refetch, and a stale hash fails with a plain hash mismatch.
+    pname = "${finalAttrs.pname}-${finalAttrs.version}";
     pnpm = pnpm_10;
     fetcherVersion = 3;
-    hash = "sha256-ocImnMPFHhnuJj3gUN8WsfSur/peLIKiozpPDHU1tAA=";
+    # valid from 1141 (unchanged in 1203); 1104 was sha256-ocImnMPFHhnuJj3gUN8WsfSur/peLIKiozpPDHU1tAA=
+    hash = "sha256-g+KYypXv8sg3PXI3WI8FhY5bOxd4tb7gD35vWRbmXNc=";
   };
 
   nativeBuildInputs = [

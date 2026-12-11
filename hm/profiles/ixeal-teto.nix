@@ -12,6 +12,8 @@
     flakeSelf.homeModules.neovim
     flakeSelf.homeModules.tmux
 
+    flakeSelf.homeProfiles.bash
+    flakeSelf.homeProfiles.readline
     flakeSelf.homeProfiles.teto-aliases
     flakeSelf.homeProfiles.common
     flakeSelf.homeProfiles.neovim
@@ -22,12 +24,58 @@
     enableFzfGit = true;
   };
 
+  programs.ssh = let 
+    ixeal-key-path = "/home/teto/secrets/ixeal-ssh-key";
+  in {
+
+    enable = true;
+    # enable default config
+    programs.ssh.enableDefaultConfig = false;
+
+
+    includes = ["/home/teto/.ssh/manual"];
+
+
+    extraConfig = ''
+  # this one might be password based
+  Match host=spark-windows
+    User IXEAL\dev-ia
+    HostName 192.168.6.71
+    Port 22
+    IdentityFile ${ixeal-key-path}
+
+  # this one might be password based
+  Match host=spark,spark.ixeal.local,192.168.6.71
+    User teto
+    HostName 192.168.6.71
+    Port 12666
+    IdentityFile ${ixeal-key-path}
+    ControlMaster auto
+    ControlPath ~/.ssh/cm-%C
+    ControlPersist 30m
+
+  Match host=spark-windows-admin
+    # .ixeal.local
+    # or use domain login ixeal@dev-ia
+    User AdminLocal
+    # User IXEAL\dev-ia
+    HostName 192.168.6.71
+    Port 22
+    IdentityFile ${ixeal-key-path}
+      '';
+
+
+  };
+
   home.packages = [
     pkgs.systemctl-tui
 
     pkgs.lazydocker
     pkgs.ripgrep
     pkgs.just
+
+    # to check the llama cache ?
+    pkgs.huggingface-cli
   ];
 
   programs.tmux = {
@@ -83,6 +131,8 @@
   # xdg.configFile."llama.cpp/config.ini".source = ./services/spark-presets.ini;
 
   programs.flyline.enable = true;
+
+  programs.readline.enable = true;
 
   programs.neovim = {
 

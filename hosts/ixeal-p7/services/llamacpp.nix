@@ -1,5 +1,6 @@
 # Started as system service
 {
+  flakeSelf,
   config,
   lib,
   pkgs,
@@ -68,10 +69,6 @@ let
     ) mcpServers;
   };
 
-  qwen-vl-30b-a3b-Q4 = {
-    hf = "unsloth/Qwen3-VL-30B-A3B-Thinking-GGUF:UD-Q4_K_XL";
-  };
-
   gemma4-12b-with-mcp = lib.llms.presets.gemma4-12b // {
     alias = "gemna-with-mcp";
     "mcp-servers-config" = "${mcpJson}";
@@ -130,6 +127,10 @@ let
 
             # minimal size accepted (default to 4096)
             fit-ctx = 30000;
+
+            # already set in settings
+            # models-max = 2;
+
           };
 
           # override the chat-template ?
@@ -147,14 +148,26 @@ let
             # gpt-oss-120b-hf # not enough memory
             ;
 
+          inherit (lib.llms.visualPresets)
+            qwen-vl-30b-a3b-Q4
+            ;
+
+          inherit (lib.llms.ocrPresets)
+            granite-docling-258m
+            "granite-vision-3.3-2b"
+            "granite-vision-4.1-4b"
+            deepseek-ocr
+            ;
           inherit
             gemma4-12b-with-mcp
             intranet-admin-default
             adv-default
-            qwen-vl-30b-a3b-Q4
             ;
         }
       );
+
+
+  llama = flakeSelf.inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
 in
 {
@@ -162,9 +175,15 @@ in
   # only global section is read from it so we still need models-preset
   # environment.etc."llama.cpp/config.ini.template".source = ../spark-presets.ini;
 
+  environment.systemPackages = [
+    # to get manpage (from my fork) + 
+    config.services.llama-cpp.package
+  ];
+
   services.llama-cpp = {
     enable = true;
     openFirewall = true;
+    package = llama;
 
     # can I tweak start ? or put commands into preset ?
 
@@ -172,7 +191,14 @@ in
     settings = {
       # models-dir = "/home/teto/llama-models";
       # ; only keep  '--models-max' loaded in memory
-      # models-max = 1;
+      models-max = 2;
+
+      # unload model after 30 mn
+      sleep-idle-seconds = 60*15;
+
+      # in MB
+      # models-memory-margin = 1000;
+
       models-preset = presetsFile;
 
       # enabling MCP without these options triggers an issue:

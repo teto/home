@@ -10,6 +10,14 @@ To upgrade later, run winget upgrade Microsoft.PowerShell.
 
 Install-Module Microsoft.WinGet.Client -Scope CurrentUser
 
+* ssh related config
+
+Config lives at C:\ProgramData\ssh\sshd_config
+
+The "Match administrator ..." changes where sshd looks for the public keys of administrator accounts.
+
+Maj la version:
+winget install --id Microsoft.OpenSSH.Preview --exact
 
 * test port 
 
