@@ -1,0 +1,66 @@
+# Reverse proxy for the services of p7.
+# The *.p7.ixeal.local names must resolve to 192.168.6.70 on the LAN DNS (192.168.6.60).
+{ config, ... }:
+let
+  llamaPort = config.services.llama-cpp.settings.port;
+  openWebuiPort = config.services.open-webui.port;
+
+  # Both backends stream tokens (SSE): don't buffer responses, and allow long generations.
+  streamingConfig = ''
+    proxy_buffering off;
+    proxy_cache off;
+    proxy_read_timeout 1h;
+    proxy_send_timeout 1h;
+  '';
+
+  fqdn = config.networking.fqdnOrHostName;
+
+  mkServerAliases = prefix: [
+    "${prefix}"
+    "${prefix}.${fqdn}"
+  ];
+
+in
+{
+  services.nginx = {
+    enable = true;
+    recommendedProxySettings = true; # Host, X-Forwarded-*, etc.
+    recommendedOptimisation = true;
+    recommendedGzipSettings = true;
+
+    # uploads of models/documents through open-webui and big prompts to llama
+    clientMaxBodySize = "512m";
+
+    virtualHosts.llamacpp = {
+      serverAliases = mkServerAliases "llama";
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:${toString llamaPort}";
+        proxyWebsockets = true;
+        extraConfig = streamingConfig;
+      };
+    };
+
+    virtualHosts.open-webui = {
+
+      serverAliases = mkServerAliases "open-webui";
+
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:${toString openWebuiPort}";
+        # open-webui uses websockets (socket.io) for chat events
+        proxyWebsockets = true;
+        extraConfig = streamingConfig;
+      };
+    };
+
+    virtualHosts.grafana = {
+      serverAliases = mkServerAliases "grafana";
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:${toString config.services.grafana.settings.server.http_port}";
+        # Grafana Live
+        proxyWebsockets = true;
+      };
+    };
+  };
+
+  networking.firewall.allowedTCPPorts = [ 80 ];
+}

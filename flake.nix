@@ -8,6 +8,11 @@
 
   inputs = {
 
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
+
+    noctalia-plugin-types.url = "https://raw.githubusercontent.com/noctalia-dev/official-plugins/main/noctalia.d.luau";
+    noctalia-plugin-types.flake = false;
+
     nixbot.url = "github:Mic92/nixbot";
     nixbot.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -67,7 +72,8 @@
     };
 
     avante-nvim = {
-      url = "github:avante-corp/avante.nvim";
+      # url = "github:avante-corp/avante.nvim";
+      url = "github:teto/avante.nvim?ref=teto/fold-thinking-block";
       # url = "path:/home/teto/plugins/avante2";
       # flake = false;
       inputs.nixpkgs.follows = "nixpkgs";
@@ -114,6 +120,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    dbdelve = {
+      url = "github:ShayanAbbas1/dbdelve";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     jujutsu = {
       url = "github:jj-vcs/jj";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -136,8 +152,9 @@
     # };
 
     llama-cpp = {
-      url = "github:ggml-org/llama.cpp";
+      # url = "github:ggml-org/llama.cpp";
       # url = "github:teto/llama.cpp?ref=teto/fish-completion";
+      url = "github:teto/llama.cpp?ref=teto/add-manpages";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -185,8 +202,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia-shell = {
-      url = "github:noctalia-dev/noctalia-shell";
+    noctalia = {
+      # url = "github:noctalia-dev/noctalia";
+      url = "github:teto/noctalia?ref=teto/copy-notif";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -206,7 +224,7 @@
     };
 
     nixos-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixos-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixos-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     nix-update = {
       url = "github:Mic92/nix-update";
@@ -413,7 +431,7 @@
 
           loadDevShells
           // {
-            default = unstablePkgs.callPackage ./devShells/devShell.nix {
+            default = tetosPkgs.callPackage ./devShells/devShell.nix {
               inherit secrets self;
             };
 
@@ -520,7 +538,9 @@
                 rawLib.nameValuePair hostname (
                   let
                     # or ixeal-spark
-                    enableCuda = hostname == "jedha" || hostname == "wsl";
+                    # hostname est le nom du dossier dans hosts/
+                    enableCuda =
+                      hostname == "jedha" || hostname == "wsl" || hostname == "ixeal-p7" || hostname == "ixeal-spark";
                   in
                   pureLib.mkNixosSystem {
                     inherit lib;
@@ -591,7 +611,7 @@
                 modules = [
                   {
                     nixpkgs.hostPlatform = rawLib.mkForce "aarch64-linux";
-                    networking.hostName = rawLib.mkForce "dev-ia";
+                    networking.hostName = rawLib.mkForce "spark";
                     networking.domain = rawLib.mkForce "ixeal.local";
                   }
                 ];
@@ -628,7 +648,9 @@
         nixpkgs-monitor = import ./hm/modules/services/nixpkgs-monitor.nix;
       };
 
-      nixosProfiles = pureLib.importFiles ./nixos/profiles // {
+      # nixos/profiles/foo.nix and nixos/profiles/foo/ both map to nixosProfiles.foo
+      # (having both throws)
+      nixosProfiles = pureLib.importFilesAndDirs ./nixos/profiles // {
         teto = nixos/users/teto/teto.nix;
       };
 

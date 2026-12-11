@@ -3,28 +3,88 @@
   lib,
   pkgs,
   flakeSelf,
+  secrets,
   ...
 }:
 {
 
   imports = [
     flakeSelf.homeModules.neovim
-    flakeSelf.homeModules.neovim
+    flakeSelf.homeModules.tmux
 
+    flakeSelf.homeProfiles.bash
+    flakeSelf.homeProfiles.readline
     flakeSelf.homeProfiles.teto-aliases
     flakeSelf.homeProfiles.common
     flakeSelf.homeProfiles.neovim
     flakeSelf.homeProfiles.tmux
-    # flakeSelf.homeProfiles.teto-zsh
   ];
 
+  programs.fzf = {
+    enableFzfGit = true;
+  };
+
+  programs.ssh = let 
+    ixeal-key-path = "/home/teto/secrets/ixeal-ssh-key";
+  in {
+
+    enable = true;
+    # enable default config
+    programs.ssh.enableDefaultConfig = false;
+
+
+    includes = ["/home/teto/.ssh/manual"];
+
+
+    extraConfig = ''
+  # this one might be password based
+  Match host=spark-windows
+    User IXEAL\dev-ia
+    HostName 192.168.6.71
+    Port 22
+    IdentityFile ${ixeal-key-path}
+
+  # this one might be password based
+  Match host=spark,spark.ixeal.local,192.168.6.71
+    User teto
+    HostName 192.168.6.71
+    Port 12666
+    IdentityFile ${ixeal-key-path}
+    ControlMaster auto
+    ControlPath ~/.ssh/cm-%C
+    ControlPersist 30m
+
+  Match host=spark-windows-admin
+    # .ixeal.local
+    # or use domain login ixeal@dev-ia
+    User AdminLocal
+    # User IXEAL\dev-ia
+    HostName 192.168.6.71
+    Port 22
+    IdentityFile ${ixeal-key-path}
+      '';
+
+
+  };
+
   home.packages = [
+    pkgs.systemctl-tui
+
+    pkgs.lazydocker
     pkgs.ripgrep
     pkgs.just
+
+    # to check the llama cache ?
+    pkgs.huggingface-cli
   ];
 
   programs.tmux = {
     enable = true;
+    statuslineAtTop = true;
+  };
+
+  home.sessionVariables = {
+    IXEAL_OWI_TOKEN = secrets.ixeal.open-webui-matt-token;
   };
 
   programs.fish = {
@@ -35,7 +95,7 @@
         # name = "tetos-sw";
         setCursor = true;
         expansion = ''
-          nh os switch ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs \
+          nh os switch --continue-on-activation-failure ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs 
             --override-input hm ~/hm #% --option builders "$TETOS_BUILDER_JEDHA" -j0 '';
 
       };
@@ -72,6 +132,8 @@
 
   programs.flyline.enable = true;
 
+  programs.readline.enable = true;
+
   programs.neovim = {
 
     enableRocks = true;
@@ -79,8 +141,9 @@
     enableFzfLua = true;
     # enableBlink = true;
 
-    initLua = ''
-      require('init-manual')
-    '';
+    # seulement pour le spark
+    # initLua = ''
+    #   require('init-manual')
+    # '';
   };
 }

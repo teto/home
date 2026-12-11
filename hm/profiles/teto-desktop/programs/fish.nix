@@ -62,6 +62,9 @@ in
     lla = "lsd -lA";
     llt = "lsd -l --tree";
 
+    # test with https://github.com/nix-community/home-manager/pull/10275/changes
+    jjlr = "jj log -r 'all()'";
+
   };
 
   # interactiveShellInit
@@ -156,9 +159,7 @@ in
       # command "nh" ou bien nixos- ?
       # name = "tetos-sw";
       setCursor = true;
-      expansion = ''
-        nh os switch ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs \
-          --override-input hm ~/hm #% --option builders "$TETOS_BUILDER_JEDHA" -j0 '';
+      expansion = ''nh os switch ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs --override-input hm ~/hm #% --option builders "$TETOS_BUILDER_JEDHA" -j0 '';
 
     };
     # tetos-sw-remote = {
@@ -205,7 +206,7 @@ in
     ndh = {
 
       body = ''
-        nix develop ~/home#$(basename $PWD)"
+        nix develop ~/home#(basename "$PWD")
       '';
 
     };

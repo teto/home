@@ -5,8 +5,11 @@
 }:
 {
 
+  # vi mode: also set via readline's `editing-mode = "vi"` in hm/profiles/readline.nix,
+  # but `set -o vi` keeps this profile self-contained when readline.nix isn't imported
   programs.bash = {
     enable = true;
+    enableCompletion = true;
 
     # goes to .profile
     # sessionVariables = {
@@ -26,6 +29,14 @@
 
     };
 
+
+    initExtra = ''
+      set -o vi
+    '';
+
+    # bashrcExtra = ''
+    #
+    #   '';
   };
 
 }

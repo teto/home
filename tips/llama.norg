@@ -1,3 +1,10 @@
+
+  # --media-allow-private-urls
+  # --mcp-servers-config
+  # --no-webui
+  # --tools-runtime to run code in podman for instance
+
+
 You need a GGUF model file in new versions.
 
 Cache at /home/teto/.cache/llama.cpp

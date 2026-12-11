@@ -1,1 +1,13 @@
-*
+# generated
+calendars.toml
+config.toml
+# not sure what it is ?
+current.toml
+colors.json
+# maybe not
+plugins/
+
+
+# generated from a plugin ?
+gui-settings.nix
+

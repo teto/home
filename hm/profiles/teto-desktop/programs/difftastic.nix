@@ -1,4 +1,4 @@
 {
   enable = true;
-  git.mode = true;
+  git.mode = "both";
 }
