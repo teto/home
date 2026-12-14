@@ -30,10 +30,14 @@
 
     enable = true;
     # enable default config
-    programs.ssh.enableDefaultConfig = false;
+    enableDefaultConfig = false;
 
 
     includes = ["/home/teto/.ssh/manual"];
+
+    settings = {
+      "*" = {};
+    };
 
 
     extraConfig = ''

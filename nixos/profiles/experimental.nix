@@ -5,7 +5,7 @@
 {
 
   # password
-  services.rosec.enable = true;
+  services.rosec.enable = false;
   # services.oo7
 
   # solaar does that as well

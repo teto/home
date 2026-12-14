@@ -31,6 +31,21 @@ let
       } \
       ${lib.getExe cfg.package} -- mcp setup "$@"
   '';
+
+  # Refuses to start the server when `checkUser` has no API key, i.e. when the
+  # imperative setup (see top of file) was not done. The key is captured, not
+  # printed, so it does not end up in the journal.
+  checkScript = pkgs.writeShellScript "mariadb-mcp-check" ''
+    set -u
+    if ! key=$(${lib.getExe cfg.package} -- mcp setup --showApiKey ${lib.escapeShellArg cfg.checkUser} 2>&1); then
+      echo "mariadb-mcp: no API key for user '${cfg.checkUser}', configure it with mariadb-mcp-setup" >&2
+      exit 1
+    fi
+    if [ -z "$key" ]; then
+      echo "mariadb-mcp: empty API key for user '${cfg.checkUser}', configure it with mariadb-mcp-setup" >&2
+      exit 1
+    fi
+  '';
 in
 {
   options.services.mariadb-mcp = {
@@ -68,6 +83,15 @@ in
         "--publicUrl=http://mcp.p7.ixeal.local/mcp"
       ];
       description = "Extra arguments for `mariadb-shell -- mcp start-server`.";
+    };
+
+    checkUser = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = "open-webui";
+      description = ''
+        MCP user whose API key must exist before the server starts (checked with
+        `mcp setup --showApiKey`). Set to null to skip the check.
+      '';
     };
 
     user = lib.mkOption {
@@ -115,6 +139,7 @@ in
       inherit environment;
 
       serviceConfig = {
+        ExecStartPre = lib.mkIf (cfg.checkUser != null) checkScript;
         # Add --show --allUsers=true
         ExecStart = lib.escapeShellArgs (
           [

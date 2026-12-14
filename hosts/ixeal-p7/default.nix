@@ -30,6 +30,7 @@
     ./services/mariadb-mcp.nix
     ./services/grafana.nix
     ./services/sd-server.nix
+    ./services/comfyui.nix
     ./services/docling-serve.nix
 
     # does it need an enable ?
