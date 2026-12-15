@@ -5,7 +5,10 @@
   services.comfyui = {
     enable = true;
     listen = [ "0.0.0.0" ];
-    # extraArgs =  [ "--listen" "0.0.0.0" ];
+    extraArgs =  [
+      # https://huggingface.co/Comfy-Org/z_image_turbo/blob/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors
+      "--enable-manager"
+    ];
 
     dataDir = "/home/teto/comfyui-data";
 
