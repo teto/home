@@ -48,6 +48,10 @@ in
       flyline editor --select-with-mouse false
       # better history than bash
       flyline history --backend flyline
+
+
+      flyline key --vim-mode
+
       source ${../../config/bash/flyline.sh}
 
     '';

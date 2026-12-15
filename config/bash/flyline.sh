@@ -7,6 +7,13 @@ flyline editor --show-inline-history false
 flyline editor --select-with-mouse false
 flyline history --backend flyline
 
+
+flyline create-prompt-widget vim-mode \
+  $'\e[1;34m[NORMAL]\e[0m' \
+  $'\e[1;32m[INSERT]\e[0m' \
+  $'\e[1;35m[VISUAL]\e[0m'
+
+
 # Ctrl+y accepts the suggestion (vim-style): inline ghost-text suggestion,
 # or the selected entry when browsing the tab-completion menu (defined last -> higher priority)
 flyline key bind Ctrl+y inlineSuggestionAvailable+cursorAtEnd=inlineSuggestionAccept
@@ -52,7 +59,9 @@ PS1='\u@\h:\w MOUSE_MODE \n$ '
 # default (line number + "∙"), so use an invisible escape instead
 PS2='\e[0m'
 # RPS1=" ${ANSI_YELLOW}\t${ANSI_RESET}"
-RPS1="..."
+# RPS1="..."
+RPS1='FLYLINE_VIM_MODE'
+
 # PS1_FILL="-"
 # to differentiate between 2 prompts
 PROMPT_RULER="─"
