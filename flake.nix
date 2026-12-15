@@ -84,6 +84,11 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
+    # there are several comfyui flakes
+    # this
+    comfyui-nix.url =  "github:teto/comfyui-nix?ref=teto/fix-memory_efficient_attention_forward";
+    # comfyui.url =  "github:utensils/comfyui-nix";
+
     deploy-rs = {
       url = "github:serokell/deploy-rs";
       inputs.nixpkgs.follows = "nixpkgs";
