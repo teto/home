@@ -55,6 +55,7 @@ let
   ];
 
   # TODO collect from nixosConfigurations. wireguard module
+  # or rather collect from client peers
   vpnHosts = ''
     10.100.0.3    tatooine.vpn
     10.100.0.3    jedha.vpn
@@ -62,15 +63,50 @@ let
     10.100.0.1    jellyfin.vps
     10.100.0.1    immich.vps
     10.100.0.1    nextcloud.vps
+    10.100.0.6    telephone.vps
   '';
 
+  inherit (builtins) concatStringsSep;
+  concatStrings = concatStringsSep "";
+  optionalString = cond: str: if cond then str else "";
+
   mkPeerIp = peerId: "10.100.0.${toString peerId}";
+
+  # Placeholder substituted by bin/wg-quick-conf, so that private keys never reach the nix store
+  privateKeyPlaceholder = "@WG_PRIVATE_KEY@";
 in
 {
 
   inherit clientPeers serverPeer;
   # for now
-  inherit wgNetwork vpnHosts mkPeerIp;
+  inherit wgNetwork vpnHosts mkPeerIp privateKeyPlaceholder;
+
+  # Generates a wg-quick .conf (as accepted by the android/iOS apps) for a peer.
+  # The private key is left as a placeholder, see bin/wg-quick-conf.
+  # nix eval --raw .#lib.wireguard.mkWgQuickConf --apply 'f: f { id = 6; }'
+  mkWgQuickConf =
+    {
+      id,
+      dns ? [ ],
+      endpoint ? serverPeer.endpoint,
+    }:
+    let
+      mkPeerSection = p: ''
+
+        [Peer]
+        PublicKey = ${p.publicKey}
+        AllowedIPs = ${if id == serverPeer.id then "${mkPeerIp p.id}/32" else wgNetwork}
+        PersistentKeepalive = 25
+      '' + optionalString (p ? endpoint) "Endpoint = ${if p.id == serverPeer.id then endpoint else p.endpoint}\n";
+      peers = if id == serverPeer.id then clientPeers else [ serverPeer ];
+    in
+    ''
+      [Interface]
+      PrivateKey = ${privateKeyPlaceholder}
+      Address = ${mkPeerIp id}/24
+    ''
+    # + optionalString (dns != [ ]) "DNS = ${concatStringsSep ", " dns}\n"
+    + concatStrings (map mkPeerSection peers);
 
   # load data from json
   mkWireguardPeer =
