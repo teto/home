@@ -180,9 +180,10 @@ in
     config.services.llama-cpp.package
   ];
 
+  # TODO disable webui
   services.llama-cpp = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
     package = llama;
 
     # can I tweak start ? or put commands into preset ?

@@ -37,6 +37,13 @@ local opts = {
                 cmp.show({ providers = { 'snippets' } })
             end,
         },
+
+        -- recursive file completion (fd) below the cwd
+        ['<C-x><C-f>'] = {
+            function(cmp)
+                return cmp.show({ providers = { 'files' } })
+            end,
+        },
     },
     cmdline = {
         -- disable in cmdline
@@ -239,6 +246,10 @@ local opts = {
             -- lua = { inherit_defaults = true, 'lazydev' }
         },
         providers = {
+            files = {
+                name = 'Files',
+                module = 'teto.blink_files',
+            },
             -- orgmode = {
             --     name = 'Orgmode',
             --     module = 'orgmode.org.autocompletion.blink',
