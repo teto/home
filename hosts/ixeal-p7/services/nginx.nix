@@ -16,7 +16,6 @@ let
   fqdn = config.networking.fqdnOrHostName;
 
   mkServerAliases = prefix: [
-    "${prefix}"
     "${prefix}.${fqdn}"
   ];
 
@@ -47,6 +46,16 @@ in
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString openWebuiPort}";
         # open-webui uses websockets (socket.io) for chat events
+        proxyWebsockets = true;
+        extraConfig = streamingConfig;
+      };
+    };
+
+    virtualHosts.comfyui = {
+      serverAliases = mkServerAliases "comfyui";
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:${toString config.services.comfyui.port}";
+        # progress and previews go through /ws, which can stay idle during long generations
         proxyWebsockets = true;
         extraConfig = streamingConfig;
       };

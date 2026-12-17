@@ -232,6 +232,7 @@ in
     "browser.fixup.domainsuffixwhitelist.vpn" = true;
     "browser.fixup.domainsuffixwhitelist.vps" = true;
     "browser.fixup.domainsuffixwhitelist.home" = true;
+    "browser.fixup.domainsuffixwhitelist.p7" = true;
 
     "browser.translations.neverTranslateLanguages" = "en";
     "browser.newtabpage.activity-stream.showSponsored" = false;
