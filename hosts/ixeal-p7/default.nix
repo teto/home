@@ -133,14 +133,26 @@
   networking.networkmanager.enable = false;
 
   # static IP on eno2
-  networking.interfaces.eno2 = {
-    useDHCP = false;
-    ipv4.addresses = [
-      {
-        address = "192.168.6.70";
-        prefixLength = 24;
-      }
-    ];
+  networking.interfaces = {
+
+    eno1 = {
+      useDHCP = false;
+      ipv4.addresses = [
+        {
+          address = "192.168.6.70";
+          prefixLength = 24;
+        }
+      ];
+    };
+    eno2 = {
+      useDHCP = false;
+      ipv4.addresses = [
+        {
+          address = "192.168.6.72";
+          prefixLength = 24;
+        }
+      ];
+    };
   };
 
   networking.defaultGateway = {
