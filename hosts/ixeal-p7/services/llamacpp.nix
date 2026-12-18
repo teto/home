@@ -98,12 +98,12 @@ let
 
   intranet-admin-default = lib.llms.presets.gemma4-12b // {
     # alias = "intranet-admin-default";
-  #   chat-template-file = "${withDefaultSystemPrompt {
-  #     name = "intranet-admin-default";
-  #     # extracted from p7's llama-server (build b12774)
-  #     template = ./templates/gemma4-12b.jinja;
-  #     prompt = builtins.readFile ../nutrixeal-prompt.txt + "\nLa date du jour est le ";
-  #   }}";
+    #   chat-template-file = "${withDefaultSystemPrompt {
+    #     name = "intranet-admin-default";
+    #     # extracted from p7's llama-server (build b12774)
+    #     template = ./templates/gemma4-12b.jinja;
+    #     prompt = builtins.readFile ../nutrixeal-prompt.txt + "\nLa date du jour est le ";
+    #   }}";
   };
 
   adv-default = lib.llms.presets.gemma4-12b // {
@@ -115,7 +115,6 @@ let
     #   prompt = builtins.readFile ../nutrixeal-adv-prompt.txt;
     # }}";
   };
-
 
   presetsFile =
     pkgs.writeText "p7-presets.ini"
@@ -137,7 +136,7 @@ let
           # chat-template-kwargs={"reasoning_effort":"high"}
           inherit (lib.llms.presets)
             qwen3-35b-a3b-mtp-moe
-            # "qwen3.8-27b-dense" # too big it seems
+            "qwen3.8-27b-dense" # too big it seems
             qwen3-14b-dense
             qwen3-35b-a3b-thinking
             gemma4-12b
@@ -158,6 +157,12 @@ let
             "granite-vision-4.1-4b"
             deepseek-ocr
             ;
+
+          inherit (lib.llms.embeddingPresets)
+            embedding-gemma-300
+            "ibm-granite/granite-embedding-278m-multilingual"
+            ;
+
           inherit
             gemma4-12b-with-mcp
             intranet-admin-default
@@ -166,8 +171,7 @@ let
         }
       );
 
-
-  llama = flakeSelf.inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  llama = flakeSelf.inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.cuda;
 
 in
 {
@@ -176,7 +180,7 @@ in
   # environment.etc."llama.cpp/config.ini.template".source = ../spark-presets.ini;
 
   environment.systemPackages = [
-    # to get manpage (from my fork) + 
+    # to get manpage (from my fork) +
     config.services.llama-cpp.package
   ];
 
@@ -195,19 +199,23 @@ in
       models-max = 2;
 
       # unload model after 30 mn
-      sleep-idle-seconds = 60*15;
+      sleep-idle-seconds = 60 * 15;
 
       # in MB
       # models-memory-margin = 1000;
 
+      # add endpoint
+      # metrics = true;
       models-preset = presetsFile;
 
       # enabling MCP without these options triggers an issue:
       # E srv  server_setup: set --api-key, bind to 127.0.0.1, or pass --allow-unauthenticated-tools on a trusted network
       # E srv  server_setup: security: server tools, MCP servers or MCP proxy are enabled on a non-loopback address without an API key
       allow-unauthenticated-tools = true;
-      "mcp-servers-config" = "${mcpJson}";
-      ui-mcp-proxy = true;
+
+      #
+      # "mcp-servers-config" = "${mcpJson}";
+      # ui-mcp-proxy = true;
       host = "0.0.0.0";
       port = 9931;
     };

@@ -6,6 +6,9 @@ mariadb-shell mysql@localhost
 
 CREATE USER 'llm-reader'@'%' IDENTIFIED BY 'llm-secret';
 
+* si tu t'es locked out
+
+  relance mariadb avec --skip-grant-tables 
 
 See mcp setup:
 > mariadb-shell -- mcp setup --show --json

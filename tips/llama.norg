@@ -5,6 +5,13 @@
   # --tools-runtime to run code in podman for instance
 
 
+* embedding 
+
+ubatch-size ≤ batch-size.
+batch-size (logical) is mostly about scheduling:
+
+- It caps how many tokens one decode step takes, across all slots, e.g. two users' prompts processed together.
+
 You need a GGUF model file in new versions.
 
 Cache at /home/teto/.cache/llama.cpp

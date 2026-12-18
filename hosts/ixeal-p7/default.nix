@@ -2,12 +2,11 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 {
-  lib,
   pkgs,
   flakeSelf,
   config,
-  withSecrets,
-  secrets,
+  # withSecrets,
+  # secrets,
   ...
 }:
 {
@@ -30,8 +29,12 @@
     ./services/mariadb-mcp.nix
     ./services/grafana.nix
     ./services/sd-server.nix
-    ./services/comfyui.nix
+
     ./services/docling-serve.nix
+
+    # upstream module vs ustensils' one
+    ./services/comfyui-ustensils.nix
+    # ./services/comfyui.nix
 
     # does it need an enable ?
     # ./services/vllm.nix
@@ -44,7 +47,11 @@
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  tetos.withSecrets = true;
+  tetos = {
+
+    withSecrets = true;
+    remoteBuilder = true;
+  };
 
   programs.flyline.enable = true;
 
@@ -200,6 +207,11 @@
     ];
   };
 
+  users.users.jim = {
+    isNormalUser = true;
+    openssh.authorizedKeys.keyFiles = [ ../../data/ssh/jim.pub ];
+  };
+
   programs.wireshark.enable = true;
 
   # to speed up deployments. Can be removed afterwards
@@ -215,6 +227,10 @@
     ];
     home.stateVersion = "26.11";
 
+    home.packages = [
+
+      pkgs.modelcontextprotocol-inspector
+    ];
   };
 
   # to test vllm

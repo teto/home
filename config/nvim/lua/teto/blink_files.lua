@@ -3,7 +3,9 @@ local M = {}
 
 function M.new(opts)
     opts = vim.tbl_extend('keep', opts or {}, {
-        get_cwd = function() return vim.fn.getcwd() end,
+        get_cwd = function()
+            return vim.fn.getcwd()
+        end,
         max_results = 20000,
     })
     return setmetatable({ opts = opts }, { __index = M })
@@ -19,21 +21,36 @@ function M:get_completions(ctx, callback)
         ['end'] = { line = row, character = col },
     }
 
-    local cmd = { 'fd', '--type', 'f', '--hidden', '--exclude', '.git',
-        '--strip-cwd-prefix', '--max-results', tostring(self.opts.max_results) }
-    local job = vim.system(cmd, { cwd = cwd, text = true }, vim.schedule_wrap(function(res)
-        local items = {}
-        for path in vim.gsplit(res.stdout or '', '\n', { trimempty = true }) do
-            items[#items + 1] = {
-                label = path,
-                filterText = path,
-                kind = vim.lsp.protocol.CompletionItemKind.File,
-                textEdit = { newText = path, range = range },
-            }
-        end
-        callback({ items = items, is_incomplete_forward = false, is_incomplete_backward = false })
-    end))
-    return function() job:kill('sigterm') end
+    local cmd = {
+        'fd',
+        '--type',
+        'f',
+        '--hidden',
+        '--exclude',
+        '.git',
+        '--strip-cwd-prefix',
+        '--max-results',
+        tostring(self.opts.max_results),
+    }
+    local job = vim.system(
+        cmd,
+        { cwd = cwd, text = true },
+        vim.schedule_wrap(function(res)
+            local items = {}
+            for path in vim.gsplit(res.stdout or '', '\n', { trimempty = true }) do
+                items[#items + 1] = {
+                    label = path,
+                    filterText = path,
+                    kind = vim.lsp.protocol.CompletionItemKind.File,
+                    textEdit = { newText = path, range = range },
+                }
+            end
+            callback({ items = items, is_incomplete_forward = false, is_incomplete_backward = false })
+        end)
+    )
+    return function()
+        job:kill('sigterm')
+    end
 end
 
 return M

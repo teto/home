@@ -42,6 +42,7 @@
       # otel collector from ./grafana.nix (OTLP/gRPC); traces, metrics and logs all go there
       OTEL_EXPORTER_OTLP_ENDPOINT = "http://127.0.0.1:4317";
       OTEL_SERVICE_NAME = "open-webui";
+
       #
       # Source map error: No sources are declared in this source map.
       # Resource URL: http://p7:8080/_app/immutable/entry/start.Bj6K3h-j.js
@@ -176,6 +177,9 @@
       # DEFAULT_MODELS = "";
 
       # Document extraction (xlsx, pdf, docx…) through the local docling-serve
+      # CONTENT_EXTRACTION_ENGINE= "external";
+      # EXTERNAL_DOCUMENT_LOADER_URL
+
       CONTENT_EXTRACTION_ENGINE = "docling";
       DOCLING_SERVER_URL = "http://127.0.0.1:${toString config.services.docling-serve.port}";
 

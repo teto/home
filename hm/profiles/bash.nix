@@ -29,7 +29,6 @@
 
     };
 
-
     initExtra = ''
       set -o vi
     '';

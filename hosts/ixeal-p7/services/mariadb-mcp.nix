@@ -9,6 +9,9 @@
 
   services.mariadb-mcp = {
     enable = true;
+    host = "0.0.0.0";
+    openFirewall = true;
     port = 8084;
+    checkUser = "open-webui";
   };
 }

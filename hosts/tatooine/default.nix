@@ -123,7 +123,7 @@ in
   };
   boot.kernel.sysctl."vm.swappiness" = 100;
 
-  # system.nssDatabases.hosts = (lib.mkOrder 501 [ "resolve [!UNAVAIL=return]" ]);
+  system.nssDatabases.hosts = (lib.mkOrder 501 [ "resolve [!UNAVAIL=return]" ]);
 
   hardware = {
     enableAllFirmware = true;

@@ -105,12 +105,34 @@ let
     };
   };
 
+  # Embedding models (mirror hosts/ixeal-p7/services/embed-presets.ini).
+  # NB: --embedding has no --no-embedding counterpart: set it per preset,
+  # never in the [*] section, or every model becomes embedding-only.
+  embeddingPresets = {
+
+    embedding-gemma-300 = {
+      hf = "unsloth/embeddinggemma-300m-GGUF";
+      embedding = "on";
+      batch-size = 2048;
+      ubatch-size = 1024;
+    };
+
+    # docling chunking preset `granite_embedding_278m`: docling only uses its
+    # tokenizer to size chunks; serving the matching model keeps chunk sizes
+    # and embeddings consistent for RAG.
+    # The section name is the HF repo id because docling sends it as "model".
+    "ibm-granite/granite-embedding-278m-multilingual" = {
+      hf = "bartowski/granite-embedding-278m-multilingual-GGUF:Q8_0";
+      alias = "granite-embedding-278m-multilingual";
+      embedding = "on";
+    };
+  };
+
   visualPresets = {
 
     qwen-vl-30b-a3b-Q4 = {
       hf = "unsloth/Qwen3-VL-30B-A3B-Thinking-GGUF:UD-Q4_K_XL";
     };
-
 
   };
 
@@ -187,17 +209,22 @@ let
       # spec-type = "draft-mtp";
     };
 
+    gpt-oss-20b = {
+      hf = "unsloth/gpt-oss-20b-GGUF";
+
+    };
+
     gpt-oss-120b-hf = {
       # ggml-org one seems broken/weird
       # hf = "ggml-org/gpt-oss-120b-GGUF";
       hf = "unsloth/gpt-oss-120b-GGUF:F16";
-      batch-size = 2048;
-      ubatch-size = 2048;
-      top-p = "1.0";
-      top-k = 0;
-      min-p = "0.01";
-      temp = "1.0";
-      chat-template-kwargs = builtins.toJSON { reasoning_effort = "high"; };
+      # batch-size = 2048;
+      # ubatch-size = 2048;
+      # top-p = "1.0";
+      # top-k = 0;
+      # min-p = "0.01";
+      # temp = "1.0";
+      # chat-template-kwargs = builtins.toJSON { reasoning_effort = "high"; };
     };
 
     qwen3-14b-dense = {
@@ -232,6 +259,7 @@ in
 {
   inherit presets;
   inherit ocrPresets;
+  inherit embeddingPresets;
   inherit visualPresets;
 
   # render presets (or a variant of them) back to the ini format llama-server expects

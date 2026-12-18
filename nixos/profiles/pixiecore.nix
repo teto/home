@@ -116,8 +116,7 @@ in
     debug = true;
     # one of “api”, “boot”, “quick”
 
-    #
-    package = pkgs.pixiecore-arm64;
+    # package = pkgs.pixiecore-arm64;
     mode = "boot";
     # dhcpNoBind = true; # Use existing DHCP server.
     # enp1s0f0

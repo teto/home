@@ -1,14 +1,17 @@
-/* 
-Using https://github.com/utensils/comfyui-nix that is more usable imperatively
-*/ 
-{ config, flakeSelf, pkgs, ... }:
-# let 
+# Using https://github.com/utensils/comfyui-nix that is more usable imperatively
+{
+  config,
+  flakeSelf,
+  pkgs,
+  ...
+}:
+# let
 #   package =  flakeSelf.inputs.comfyui-nix.packages.${pkgs.stdenv.hostPlatform.system}.cuda;
 # in
 
 {
 
-  imports  = [
+  imports = [
     flakeSelf.inputs.comfyui-nix.nixosModules.default
   ];
 
@@ -19,11 +22,9 @@ Using https://github.com/utensils/comfyui-nix that is more usable imperatively
     listenAddress = "0.0.0.0";
     enableManager = true;
 
-
-
     # now built-in
-    extraPackages = ps: with ps; [ comfyui-manager ]
-    ;
+    # extraPackages = ps: with ps; [ comfyui-manager ]
+    # ;
   };
 
   environment.systemPackages = [
@@ -32,4 +33,3 @@ Using https://github.com/utensils/comfyui-nix that is more usable imperatively
 
   networking.firewall.allowedTCPPorts = [ config.services.comfyui.port ];
 }
-

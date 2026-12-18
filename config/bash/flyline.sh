@@ -7,12 +7,10 @@ flyline editor --show-inline-history false
 flyline editor --select-with-mouse false
 flyline history --backend flyline
 
-
 flyline create-prompt-widget vim-mode \
-  $'\e[1;34m[NORMAL]\e[0m' \
-  $'\e[1;32m[INSERT]\e[0m' \
-  $'\e[1;35m[VISUAL]\e[0m'
-
+ $'\e[1;34m[NORMAL]\e[0m' \
+ $'\e[1;32m[INSERT]\e[0m' \
+ $'\e[1;35m[VISUAL]\e[0m'
 
 # Ctrl+y accepts the suggestion (vim-style): inline ghost-text suggestion,
 # or the selected entry when browsing the tab-completion menu (defined last -> higher priority)

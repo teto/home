@@ -15,8 +15,10 @@ let
 
   fqdn = config.networking.fqdnOrHostName;
 
+  # short names (open-webui.p7) are resolved via /etc/hosts on the clients, see profiles/ixeal
   mkServerAliases = prefix: [
     "${prefix}.${fqdn}"
+    "${prefix}.${config.networking.hostName}"
   ];
 
 in

@@ -3,6 +3,7 @@
 # Models go in /var/lib/stable-diffusion/models/<category>/ (teto can write there).
 {
   config,
+  lib,
   flakeSelf,
   ...
 }:
@@ -13,7 +14,8 @@ in
   imports = [ flakeSelf.nixosModules.stable-diffusion ];
 
   services.stable-diffusion = {
-    enable = true; # cuda build through config.cudaSupport
+    # replaced by comfy-ui
+    enable = false; # cuda build through config.cudaSupport
     port = 7860;
     # reachable directly on the LAN at http://192.168.6.70:7860 (no auth, like llama-cpp)
     host = "0.0.0.0";
@@ -46,10 +48,11 @@ in
       IMAGE_EDIT_MODEL = "sd-cpp-local";
     };
 
-  services.nginx.virtualHosts.sd-server = {
+  services.nginx.virtualHosts.sd-server = lib.mkIf config.services.stable-diffusion.enable {
     serverAliases = [
       "sd"
       "sd.${config.networking.fqdnOrHostName}"
+      "sd.${config.networking.hostName}"
     ];
     locations."/" = {
       proxyPass = "http://127.0.0.1:${toString cfg.port}";

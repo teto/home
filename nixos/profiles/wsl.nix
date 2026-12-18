@@ -18,12 +18,10 @@
     LD_LIBRARY_PATH = [ "/usr/lib/wsl/lib" ];
   };
 
-
-
   wsl = {
     enable = true;
 
-    # to avoid warnings when windows attempts to shut down wsl 
+    # to avoid warnings when windows attempts to shut down wsl
     # see https://github.com/nix-community/NixOS-WSL/issues/1149#issuec
     extraBin = [ { src = "${config.systemd.package}/bin/systemctl"; } ];
     defaultUser = "teto";

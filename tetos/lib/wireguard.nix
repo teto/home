@@ -79,7 +79,12 @@ in
 
   inherit clientPeers serverPeer;
   # for now
-  inherit wgNetwork vpnHosts mkPeerIp privateKeyPlaceholder;
+  inherit
+    wgNetwork
+    vpnHosts
+    mkPeerIp
+    privateKeyPlaceholder
+    ;
 
   # Generates a wg-quick .conf (as accepted by the android/iOS apps) for a peer.
   # The private key is left as a placeholder, see bin/wg-quick-conf.
@@ -91,13 +96,18 @@ in
       endpoint ? serverPeer.endpoint,
     }:
     let
-      mkPeerSection = p: ''
+      mkPeerSection =
+        p:
+        ''
 
-        [Peer]
-        PublicKey = ${p.publicKey}
-        AllowedIPs = ${if id == serverPeer.id then "${mkPeerIp p.id}/32" else wgNetwork}
-        PersistentKeepalive = 25
-      '' + optionalString (p ? endpoint) "Endpoint = ${if p.id == serverPeer.id then endpoint else p.endpoint}\n";
+          [Peer]
+          PublicKey = ${p.publicKey}
+          AllowedIPs = ${if id == serverPeer.id then "${mkPeerIp p.id}/32" else wgNetwork}
+          PersistentKeepalive = 25
+        ''
+        +
+          optionalString (p ? endpoint)
+            "Endpoint = ${if p.id == serverPeer.id then endpoint else p.endpoint}\n";
       peers = if id == serverPeer.id then clientPeers else [ serverPeer ];
     in
     ''

@@ -86,8 +86,17 @@
 
     # there are several comfyui flakes
     # this
-    comfyui-nix.url =  "github:teto/comfyui-nix?ref=teto/fix-memory_efficient_attention_forward";
-    # comfyui.url =  "github:utensils/comfyui-nix";
+    # resout https://github.com/Comfy-Org/ComfyUI/issues/17198
+    # via https://github.com/Comfy-Org/ComfyUI/pull/17199
+    # comfyui-nix.url =  "github:teto/comfyui-nix?ref=teto/fix-memory_efficient_attention_forward";
+
+    comfyui-fork.url = "github:teto/ComfyUI?ref=pr-17199";
+    comfyui-fork.flake = false;
+
+    comfyui-nix = {
+      url = "github:utensils/comfyui-nix";
+      inputs.comfyui-nix.inputs.comfyui.follows = "comfyui-fork";
+    };
 
     deploy-rs = {
       url = "github:serokell/deploy-rs";
@@ -346,7 +355,7 @@
       #   (final: prev: (import ./tetos/lib final) // hm.lib);
       #
       # lib = (mkLib nixpkgs);
-      lib = nixpkgs.lib.extend ((final: prev: (tetosLib) // self.inputs.hm.lib));
+      lib = nixpkgs.lib.extend (final: prev: tetosLib // self.inputs.hm.lib);
 
       # hack for now to get mkNixosSystem
       tetosLib = import ./tetos/lib/default.nix {

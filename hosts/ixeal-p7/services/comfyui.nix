@@ -1,11 +1,15 @@
-{ config, ... }:
 {
-
+  config,
+  flakeSelf,
+  pkgs,
+  ...
+}:
+{
 
   services.comfyui = {
     enable = true;
     listen = [ "0.0.0.0" ];
-    extraArgs =  [
+    extraArgs = [
       # https://huggingface.co/Comfy-Org/z_image_turbo/blob/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors
       "--enable-manager"
     ];
@@ -18,11 +22,11 @@
         url = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth";
         hash = "sha256-+HLYN9PJDtLgUie+1xGvVnGm/RyffX6RyRGmHxVemdo=";
         installPaths = "upscale_models";
-      } 
+      }
     ];
 
-    extraPackages = ps: with ps; [ comfyui-manager ]
-    ;
+    # now built-in
+    extraPackages = ps: with ps; [ comfyui-manager ];
   };
 
   environment.systemPackages = [

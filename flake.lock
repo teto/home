@@ -69,22 +69,56 @@
         "type": "github"
       }
     },
-    "comfyui-nix": {
-      "inputs": {
-        "flake-parts": "flake-parts",
-        "nixpkgs": "nixpkgs"
-      },
+    "comfyui": {
+      "flake": false,
       "locked": {
-        "lastModified": 1797325743,
-        "narHash": "sha256-4BU065xLJ6z8c4XTeBmJJTDxwGKj2Kjs9OlYG2rZ6Vk=",
+        "lastModified": 1797289197,
+        "narHash": "sha256-8ew1wqgDIgqUXKUAXRQ5+FZHdwvknhh82QBsMzGhPOM=",
+        "owner": "Comfy-Org",
+        "repo": "ComfyUI",
+        "rev": "81ede5430d11d1b4020e8bf0d84fbf990896696e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Comfy-Org",
+        "ref": "v0.49.0",
+        "repo": "ComfyUI",
+        "type": "github"
+      }
+    },
+    "comfyui-fork": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797368570,
+        "narHash": "sha256-Nl/DObeiiGu8VpoDZXmxevHwclapSXll5uuLerAWizY=",
         "owner": "teto",
-        "repo": "comfyui-nix",
-        "rev": "f5c4fde7940ddb99552b333fd6bf0e490be96ba1",
+        "repo": "ComfyUI",
+        "rev": "6f2420fe90409d64bfa0d2fa733d163adae569d9",
         "type": "github"
       },
       "original": {
         "owner": "teto",
-        "ref": "teto/fix-memory_efficient_attention_forward",
+        "ref": "pr-17199",
+        "repo": "ComfyUI",
+        "type": "github"
+      }
+    },
+    "comfyui-nix": {
+      "inputs": {
+        "comfyui": "comfyui",
+        "flake-parts": "flake-parts",
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1797441904,
+        "narHash": "sha256-UO3+N75WrmGdmV1JBEPCz5t9+j2CEnP93yOcSLf5yrc=",
+        "owner": "utensils",
+        "repo": "comfyui-nix",
+        "rev": "9fa0dbaf768ab31be1850a2c41fb2a7411eec72c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "utensils",
         "repo": "comfyui-nix",
         "type": "github"
       }
@@ -2462,6 +2496,7 @@
       "inputs": {
         "avante-nvim": "avante-nvim",
         "chroncal": "chroncal",
+        "comfyui-fork": "comfyui-fork",
         "comfyui-nix": "comfyui-nix",
         "dbdelve": "dbdelve",
         "deploy-rs": "deploy-rs",
