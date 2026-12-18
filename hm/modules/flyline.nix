@@ -1,8 +1,13 @@
-#
+/*
+  List keys:
+     flyline key list
+
+    edit-and-execute-command - like
+  https://github.com/HalFrgrd/flyline/issues/906
+*/
 {
   config,
   lib,
-  pkgs,
   osConfig ? null,
   ...
 }:
@@ -41,7 +46,12 @@ in
       # flyline mouse --mode smart
       flyline editor --show-inline-history false
       flyline editor --select-with-mouse false
+      # better history than bash
       flyline history --backend flyline
+
+
+      flyline key --vim-mode
+
       source ${../../config/bash/flyline.sh}
 
     '';

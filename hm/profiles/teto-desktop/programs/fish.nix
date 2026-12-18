@@ -62,6 +62,9 @@ in
     lla = "lsd -lA";
     llt = "lsd -l --tree";
 
+    # test with https://github.com/nix-community/home-manager/pull/10275/changes
+    jjlr = "jj log -r 'all()'";
+
   };
 
   # interactiveShellInit
@@ -156,9 +159,7 @@ in
       # command "nh" ou bien nixos- ?
       # name = "tetos-sw";
       setCursor = true;
-      expansion = ''
-        nh os switch ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs \
-          --override-input hm ~/hm #% --option builders "$TETOS_BUILDER_JEDHA" -j0 '';
+      expansion = ''nh os switch ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs --override-input hm ~/hm #% --option builders "$TETOS_BUILDER_JEDHA" -j0 '';
 
     };
     # tetos-sw-remote = {
@@ -180,32 +181,32 @@ in
     # Run Claude Code against the llama.cpp server on dev-ia (hosts/wsl/services/llamacpp.nix)
     # llama-server exposes an Anthropic-compatible /v1/messages endpoint.
     # Usage: claude-spark [--model <alias>] [claude args...]
-    claude-spark = {
-      description = "Claude Code backed by llama.cpp on dev-ia:9931";
-      body = ''
-        set -l model qwen3.6-dense
-        if test (count $argv) -ge 2; and test "$argv[1]" = --model
-          set model $argv[2]
-          set -e argv[1..2]
-        end
-        ANTHROPIC_BASE_URL=http://dev-ia.ixeal.local:9931 \
-        ANTHROPIC_AUTH_TOKEN=local \
-        ANTHROPIC_API_KEY= \
-        ANTHROPIC_MODEL=$model \
-        ANTHROPIC_DEFAULT_OPUS_MODEL=$model \
-        ANTHROPIC_DEFAULT_SONNET_MODEL=$model \
-        ANTHROPIC_DEFAULT_HAIKU_MODEL=$model \
-        CLAUDE_CODE_SUBAGENT_MODEL=$model \
-        CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
-        API_TIMEOUT_MS=600000 \
-        claude $argv
-      '';
-    };
+    # claude-spark = {
+    #   description = "Claude Code backed by llama.cpp on dev-ia:9931";
+    #   body = ''
+    #     set -l model qwen3.6-dense
+    #     if test (count $argv) -ge 2; and test "$argv[1]" = --model
+    #       set model $argv[2]
+    #       set -e argv[1..2]
+    #     end
+    #     ANTHROPIC_BASE_URL=http://dev-ia.ixeal.local:9931 \
+    #     ANTHROPIC_AUTH_TOKEN=local \
+    #     ANTHROPIC_API_KEY= \
+    #     ANTHROPIC_MODEL=$model \
+    #     ANTHROPIC_DEFAULT_OPUS_MODEL=$model \
+    #     ANTHROPIC_DEFAULT_SONNET_MODEL=$model \
+    #     ANTHROPIC_DEFAULT_HAIKU_MODEL=$model \
+    #     CLAUDE_CODE_SUBAGENT_MODEL=$model \
+    #     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
+    #     API_TIMEOUT_MS=600000 \
+    #     claude $argv
+    #   '';
+    # };
 
     ndh = {
 
       body = ''
-        nix develop ~/home#$(basename $PWD)"
+        nix develop ~/home#(basename "$PWD")
       '';
 
     };
@@ -316,7 +317,7 @@ in
   #   "alt-shift-b".command = "fish_commandline_append bat";
   #   "alt-s".erase = true;
   #   "alt-s".operate = "preset";
-  # }                                                                                                                                                                                                                                                ;
+  #  }                                                                                                                                                                                                                                                ;
 
   shellAliases = {
     g = "git";
@@ -408,6 +409,10 @@ in
 
     # todo upload if not the case yet ?
     source ${pkgs.fzf-git-sh}/share/fzf-git-sh/fzf-git.fish
+
+    # move it to binds
+    bind super-e edit_command_buffer
+    bind -M insert super-e edit_command_buffer   # you use vi bindings, so add it to insert mode too
   '';
 
 }

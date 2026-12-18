@@ -28,6 +28,7 @@ index_style = "compact"
 
 
 [terminal]
+quit_confirmation = false
 draw_hyperlinks = true
 use_color = true
 # would be cool to display number of unread but not possible
@@ -38,6 +39,7 @@ use_mouse = true
 theme = "nord" # or "light"
 force_text_presentation = true
 # use in 'save-attachment' command
+# save-attachment-picker / Used with add-attachment-file-picker when composing new mail.
 file_picker_command = "vifm --choose-dir - --delimiter ''"
 
 [notifications]

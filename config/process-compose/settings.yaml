@@ -1,6 +1,5 @@
-# Cobalt
-# automatically written by --read-only ?
 theme: Default
 sort:
-    by: NAMESPACE
+    by: STATUS
     isReversed: false
+disable_exit_confirmation: false

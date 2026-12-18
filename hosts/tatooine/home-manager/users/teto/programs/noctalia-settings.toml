@@ -80,13 +80,13 @@ widgetSpacing = 6
     border = "hover"
     capsule = true
     center = [ "date", "inbox", "widget", "github", "temp" ]
-    end = [ "keyboard_layout", "clipboard", "network", "tray", "volume", "battery", "bar", "notifications" ]
+    end = [ "keyboard_layout", "clipboard", "network", "tray", "volume", "battery", "bar", "notifications", "bar_2" ]
     margin_edge = 0
     margin_ends = 0
     panel_overlap = 0
     radius = 0
     scale = 1.350000012665987
-    start = [ "launcher", "ocr", "wallpaper", "workspaces", "status_3" ]
+    start = [ "theme_mode", "launcher", "ocr", "wallpaper", "workspaces", "status_3" ]
     thickness = 30
 
         [[bar.widgets.left]]
@@ -199,34 +199,6 @@ enableDdcSupport = false
 enable_ddcutil = true
 enforceMinimum = true
 
-[calendar]
-enabled = true
-refresh_minutes = 30
-
-    [calendar.account.fastmail]
-    color = "primary"
-    name = "fastmail"
-    path = "/home/teto/calendars/fastmail"
-    type = "vdir"
-
-    [calendar.account.home_nextcloud]
-    provider = "custom"
-    server_url = "https://caldav.fastmail.com/"
-    type = "caldav"
-    username = "matthieucoudron@fastmail.com"
-
-    [[calendar.cards]]
-    enabled = true
-    id = "calendar-header-card"
-
-    [[calendar.cards]]
-    enabled = true
-    id = "calendar-month-card"
-
-    [[calendar.cards]]
-    enabled = true
-    id = "weather-card"
-
 [colorSchemes]
 darkMode = true
 generationMethod = "tonal-spot"
@@ -322,6 +294,8 @@ widget_order = [
     cx = 64.0
     cy = 32.0
     output = "HDMI-A-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "audio_visualizer"
 
@@ -336,6 +310,8 @@ widget_order = [
     cx = 2056.37890625
     cy = 212.61328125
     output = "HDMI-A-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "weather"
 
@@ -345,6 +321,8 @@ widget_order = [
     cx = 2455.9609375
     cy = 68.70703125
     output = "HDMI-A-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "clock"
 
@@ -354,6 +332,8 @@ widget_order = [
     cx = 2403.55859375
     cy = 318.296875
     output = "HDMI-A-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "sysmon"
 
@@ -498,10 +478,14 @@ weatherEnabled = true
 weatherShowEffects = true
 weatherTaliaMascotAlways = false
 
+[lockscreen]
+fingerprint = false
+wallpaper = "/home/teto/Nextcloud/wallpapers/chihiro032.jpg"
+
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1" ]
+widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@HDMI-A-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -509,21 +493,32 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     visible = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
-    box_height = 70.0
-    box_width = 400.0
+    box_height = 196.0
+    box_width = 810.0
     cx = 1280.0
-    cy = 1321.0
+    cy = 1258.0
     output = "HDMI-A-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
+        center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
         show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
     box_height = 70.0
@@ -535,7 +530,7 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         input_opacity = 1.0
@@ -554,7 +549,7 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -565,6 +560,7 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -675,10 +671,6 @@ panel_open_near_click = false
 [plugin_settings."noctalia/translator"]
 target_lang = "fr"
 
-[plugin_settings."pozzoo/hassio"]
-ha_token = ""
-ha_url = "router.home:8123"
-
 [plugins]
 autoUpdate = false
 auto_update = "none"
@@ -692,19 +684,32 @@ enabled = [
     "hy4ri/github-notifications",
     "piero-93/thinkpad-fan",
     "gabedunn/voxtype",
-    "noctalia/translator"
+    "noctalia/translator",
+    "noctalia/world_clock",
+    "yocraft/web-launcher",
+    "yocraft/desktop-launcher",
+    "thepunkoff/pomodoro",
+    "ismay/sway-mode",
+    "srounce/systemd",
+    "vinioli/currency-exchange",
+    "rsmendes/quick-alarm",
+    "spont-427/alarm-clock",
+    "vinioli/openvpn3"
 ]
 notifyUpdates = true
 
     [[plugins.source]]
     kind = "git"
-    location = "https://github.com/noctalia-dev/official-plugins"
     name = "official"
 
     [[plugins.source]]
     kind = "git"
-    location = "https://github.com/noctalia-dev/community-plugins"
     name = "community"
+
+    [[plugins.source]]
+    kind = "path"
+    location = "~/noc-ocr"
+    name = "ocr-fork"
 
 [sessionMenu]
 countdownDuration = 10000
@@ -800,13 +805,34 @@ enableUserTheming = false
 [theme]
 builtin = "Rosé Pine"
 community_palette = "ADW"
-mode = "auto"
+mode = "dark"
 source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "helix", "kitty", "qt", "sway", "wezterm" ]
-    community_ids = [ "pywalfox", "neovim", "rofi", "vicinae", "bat", "opencode", "steam", "yazi", "zathura" ]
+    community_ids = [
+        "claude-code",
+        "codex",
+        "opencode",
+        "pywalfox",
+        "inkscape",
+        "neovim",
+        "sublime-text",
+        "steam",
+        "rofi",
+        "vicinae",
+        "zathura",
+        "fcitx5",
+        "gruvbox-plus-icons",
+        "bat",
+        "fzf",
+        "herdr",
+        "lazygit",
+        "starship",
+        "tmux",
+        "yazi"
+    ]
 
 [ui]
 boxBorderEnabled = false
@@ -825,7 +851,7 @@ translucentWidgets = false
 [wallpaper]
 automationEnabled = false
 directory = "/home/teto/Nextcloud/japonais"
-directory_dark = "/home/teto/Nextcloud/japonais"
+directory_dark = "/home/teto/Nextcloud/wallpapers"
 directory_light = "/home/teto/Nextcloud/japonais"
 enableMultiMonitorDirectories = false
 enabled = true
@@ -870,19 +896,19 @@ wallpaperChangeMode = "random"
     enabled = true
 
     [wallpaper.default]
-    path = "/home/teto/Nextcloud/japonais/Enlien6XMAA6Zdq.jpg"
+    path = "/home/teto/Nextcloud/japonais/U-verbs.png"
 
     [wallpaper.last]
-    path = "/home/teto/Nextcloud/japonais/Enlien6XMAA6Zdq.jpg"
+    path = "/home/teto/Nextcloud/japonais/U-verbs.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/teto/Pictures/Wallpapers/wallhaven_8xj29k.jpg"
+    path = "/home/teto/Nextcloud/japonais/U-verbs.png"
 
     [wallpaper.monitors.HDMI-A-2]
     path = "/home/teto/Pictures/Wallpapers/wallhaven_8xj29k.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/teto/Nextcloud/japonais/Enlien6XMAA6Zdq.jpg"
+    path = "/home/teto/Nextcloud/japonais/U-verbs.png"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -892,6 +918,9 @@ wallpaperChangeMode = "random"
 
 [widget.bar]
 type = "ahmedhossamdev/sticky-notes:bar"
+
+[widget.bar_2]
+type = "vinioli/openvpn3:bar"
 
 [widget.date]
 capsule = true
@@ -904,6 +933,7 @@ type = "shangshui0302/github-kanban:github"
 type = "hy4ri/github-notifications:inbox"
 
 [widget.ocr]
+glyph = "zoom-scan"
 type = "fel/ocr:ocr"
 
 [widget.status_3]
@@ -916,6 +946,7 @@ label_min_width = 4
 
 [widget.tray]
 drawer = true
+pinned = [ "flameshot", "Nextcloud", "nm-applet" ]
 
 [widget.widget]
 type = "piero-93/thinkpad-fan:widget"
