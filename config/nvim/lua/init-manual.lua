@@ -940,7 +940,7 @@ vim.g.tidal_boot = nix_deps.tidal_boot .. 'BootTidal.hs'
 
 -- require("jj").setup({})
 
-local p7address = '192.168.6.184'
+local p7address = '192.168.6.70'
 
 vim.keymap.set('n', 'gF', function()
     local file = vim.fn.expand('<cfile>')
