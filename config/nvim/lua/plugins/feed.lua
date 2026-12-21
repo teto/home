@@ -6,7 +6,8 @@ require('feed').setup({
     -- picker = "fzf-lua",
     search = {
         -- :h feed-search +unread
-        default_query = '@2-weeks-ago ',
+		-- @2-weeks-ago
+        default_query = '+unread',
     },
     progress = 'bar',
     feeds = {

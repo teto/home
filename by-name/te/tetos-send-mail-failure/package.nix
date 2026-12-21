@@ -11,8 +11,7 @@ writeShellScriptBin "notify-service-result" ''
 
   TO="$1"
   # use different icon depending on success/failure
-  # ❌
-  SUBJECT="$2"
+  SUBJECT="❌ $2"
 
   echo "Looking at monitor_unit=$MONITOR_UNIT"
   echo "with exit status=$MONITOR_EXIT_STATUS"
