@@ -27,7 +27,6 @@
     ./services/open-webui.nix
     ./services/nginx.nix
     ./services/mariadb-mcp.nix
-    ./services/grafana.nix
     ./services/sd-server.nix
 
     ./services/docling-serve.nix
@@ -122,7 +121,7 @@
 
   # networking.hostName = "p7"; # Define your hostname.
   networking.hostName = "p7"; # Define your hostname.
-  networking.domain = "ixeal.local"; # used by nginx server names: grafana.p7.ixeal.local, ...
+  networking.domain = "ixeal.local"; # used by nginx server names: open-webui.p7.ixeal.local, ...
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary

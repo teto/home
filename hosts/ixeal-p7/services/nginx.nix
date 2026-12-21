@@ -74,14 +74,6 @@ in
       };
     };
 
-    virtualHosts.grafana = {
-      serverAliases = mkServerAliases "grafana";
-      locations."/" = {
-        proxyPass = "http://127.0.0.1:${toString config.services.grafana.settings.server.http_port}";
-        # Grafana Live
-        proxyWebsockets = true;
-      };
-    };
   };
 
   networking.firewall.allowedTCPPorts = [ 80 ];

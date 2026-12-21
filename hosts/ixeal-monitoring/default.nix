@@ -18,7 +18,7 @@
     flakeSelf.nixosProfiles.teto
     flakeSelf.nixosModules.tetos # to generate ssh config
 
-    ../ixeal-p7/services/grafana.nix
+    ./services/grafana.nix
     ./services/otlp.nix
     ./services/openssh.nix
     ./services/nginx.nix

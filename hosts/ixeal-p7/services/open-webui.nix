@@ -42,8 +42,9 @@ in
       ENABLE_OTEL_METRICS = "True";
       ENABLE_OTEL_LOGS = "True";
       OTEL_EXPORTER_OTLP_INSECURE = "True"; # Use insecure connection for OTLP, you may want to remove this in production
-      # otel collector from ./grafana.nix (OTLP/gRPC); traces, metrics and logs all go there
-      OTEL_EXPORTER_OTLP_ENDPOINT = "http://127.0.0.1:4317";
+      # otel collector on the ixeal-monitoring host (OTLP/gRPC, see hosts/ixeal-monitoring/services/otlp.nix);
+      # traces, metrics and logs all go there. Its DHCP address for now: switch to its DNS name once it has one.
+      OTEL_EXPORTER_OTLP_ENDPOINT = "http://192.168.6.186:4317";
       OTEL_SERVICE_NAME = "open-webui";
 
       #

@@ -1,13 +1,12 @@
-# Observability stack (shared by p7 and ixeal-monitoring), fed by OpenTelemetry exports,
-# e.g. open-webui's:
+# Observability stack, fed by OpenTelemetry exports, e.g. open-webui's on p7:
 #
-#   open-webui --OTLP/gRPC--> otel collector (127.0.0.1:4317, :4318 for OTLP/HTTP)
+#   open-webui --OTLP/gRPC--> otel collector (:4317, :4318 for OTLP/HTTP; LAN-facing, see otlp.nix)
 #                               ├── traces  --> Tempo      (127.0.0.1:3200)
 #                               ├── metrics --> Prometheus (127.0.0.1:9090, native OTLP receiver)
 #                               └── logs    --> Loki       (127.0.0.1:3100, native OTLP endpoint)
 #   Grafana (127.0.0.1:3000, http://grafana.<fqdn> via nginx) queries all three.
 #
-# Everything listens on loopback only; nginx is the single entry point.
+# Everything else listens on loopback only; nginx is the entry point for Grafana.
 { config, pkgs, ... }:
 let
   ports = {
