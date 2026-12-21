@@ -26,5 +26,14 @@ in
     };
   };
 
+  services.nginx.virtualHosts.uptime-kuma = {
+    serverAliases = mkServerAliases "uptime";
+    locations."/" = {
+      proxyPass = "http://127.0.0.1:${config.services.uptime-kuma.settings.PORT}";
+      # the UI talks to the server over socket.io
+      proxyWebsockets = true;
+    };
+  };
+
   networking.firewall.allowedTCPPorts = [ 80 ];
 }
