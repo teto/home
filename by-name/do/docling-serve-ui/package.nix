@@ -9,7 +9,7 @@ buildNpmPackage {
   pname = "docling-serve-ui";
   inherit (docling-serve) version src;
   sourceRoot = "${docling-serve.src.name}/ui";
-  npmDepsHash = "sha256-lEKhwvkVMGuMVjk87/u19ridN/dQnFRh+I9G6s4eMBQ=";
+  npmDepsHash = "sha256-NFkoQ1JfI7HOSLCPmtHoFcAxn9A4IujBN80lMeungpc=";
 
   # vite.config.ts writes to ../docling_serve/ui_static, which is outside the
   # writable sourceRoot: redirect to a local dir (appended to `vite build`)
