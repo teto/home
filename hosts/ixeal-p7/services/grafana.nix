@@ -1,10 +1,11 @@
-# Observability stack for p7, fed by open-webui's OpenTelemetry export:
+# Observability stack (shared by p7 and ixeal-monitoring), fed by OpenTelemetry exports,
+# e.g. open-webui's:
 #
 #   open-webui --OTLP/gRPC--> otel collector (127.0.0.1:4317, :4318 for OTLP/HTTP)
 #                               ├── traces  --> Tempo      (127.0.0.1:3200)
 #                               ├── metrics --> Prometheus (127.0.0.1:9090, native OTLP receiver)
 #                               └── logs    --> Loki       (127.0.0.1:3100, native OTLP endpoint)
-#   Grafana (127.0.0.1:3000, http://grafana.p7.ixeal.local via nginx) queries all three.
+#   Grafana (127.0.0.1:3000, http://grafana.<fqdn> via nginx) queries all three.
 #
 # Everything listens on loopback only; nginx is the single entry point.
 { config, pkgs, ... }:
@@ -21,6 +22,8 @@ let
     otlpGrpc = 4317;
     otlpHttp = 4318;
   };
+
+  grafanaDomain = "grafana.${config.networking.fqdnOrHostName}";
 
   grafanaSecretKeyFile = "${config.services.grafana.dataDir}/secret_key";
 in
@@ -152,8 +155,8 @@ in
       server = {
         http_addr = "127.0.0.1";
         http_port = ports.grafana;
-        domain = "grafana.p7.ixeal.local";
-        root_url = "http://grafana.p7.ixeal.local/";
+        domain = grafanaDomain;
+        root_url = "http://${grafanaDomain}/";
         enforce_domain = false;
       };
       # generated on first start by the ExecStartPre below, kept out of the Nix store

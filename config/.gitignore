@@ -1,6 +1,8 @@
 # compare with git ls-files --others --ignored --exclude-standard config 
 astromenace/
 broot/
+# some frontend stuff ?
+composer/
 terminfo/
 Tether/
 heroic/

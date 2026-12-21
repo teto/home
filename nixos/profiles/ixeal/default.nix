@@ -48,7 +48,7 @@
   # networking.extraHosts = ''
   #   # systemd-resolved n'ajoute les domaines de recherche qu'aux noms sans point,
   #   # donc "open-webui.p7" ne devient jamais "open-webui.p7.ixeal.local" : on les déclare ici
-  #   192.168.6.70 p7 open-webui.p7 llama.p7 comfyui.p7 grafana.p7 sd.p7
+  #   192.168.6.70 p7 open-webui.p7 llama.p7 comfyui.p7 grafana.p7 sd.p7 docling.p7
   #   192.168.6.71 spark
   # '';
 

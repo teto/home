@@ -63,6 +63,17 @@ in
       };
     };
 
+    virtualHosts.docling = {
+      serverAliases = mkServerAliases "docling";
+      locations."/" = {
+        proxyPass = "http://127.0.0.1:${toString config.services.docling-serve.port}";
+        # async task status can be followed over websockets (/v1/status/ws/…)
+        proxyWebsockets = true;
+        # synchronous conversions of big PDFs can take minutes
+        extraConfig = streamingConfig;
+      };
+    };
+
     virtualHosts.grafana = {
       serverAliases = mkServerAliases "grafana";
       locations."/" = {

@@ -10,6 +10,9 @@
   Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
 */
 { config, secrets, ... }:
+let 
+  oiUrl = "http://open-webui.p7.ixeal.local";
+in
 {
   services.open-webui = {
     enable = true;
@@ -203,7 +206,7 @@
       # ENABLE_SKILL_LAZY_LOADING
       ENABLE_TOOL_CALL_LABELS = "True";
       # ajouter un reverse proxy pour cacher le port ?
-      WEBUI_URL = "http://open-webui.p7.ixeal.local";
+      WEBUI_URL = oiUrl;
       WEBUI_SECRET_KEY = "toto";
 
     };
@@ -217,7 +220,8 @@
     # fails because lack of configFile
     enable = false;
 
-    openWebUiUrl = "http://localhost:8080";
+    # oiUrl /  "http://localhost:8080";
+    openWebUiUrl = oiUrl;
 
     # environment
     # environmentFile =
