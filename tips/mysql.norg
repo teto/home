@@ -25,3 +25,8 @@ SELECT @@log_error;
 
 
 mysqldump (also called mariadb-dump) is the backup tool, and it reads [mysqldump], [mariadb-dump] and the [client*] groups.
+
+
+* sometimes connection fails because SSL is mandatory.
+
+  Try connection w/o mariadb-shell --ssl-mode=DISABLED
