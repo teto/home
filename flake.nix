@@ -13,6 +13,9 @@
     noctalia-plugin-types.url = "https://raw.githubusercontent.com/noctalia-dev/official-plugins/main/noctalia.d.luau";
     noctalia-plugin-types.flake = false;
 
+    docling-serve.url = "github:docling-project/docling-serve";
+    docling-serve.flake = false;
+
     nixbot.url = "github:Mic92/nixbot";
     nixbot.inputs.nixpkgs.follows = "nixpkgs";
 

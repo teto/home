@@ -23,6 +23,7 @@
     ./services/openssh.nix
     ./services/nginx.nix
     ./services/uptime-kuma.nix
+    ./services/llama-spark.nix
     ../wsl/services/openssh.nix
 
     ./hardware-configuration.nix

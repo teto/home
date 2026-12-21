@@ -274,6 +274,22 @@
         "type": "github"
       }
     },
+    "docling-serve": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797335138,
+        "narHash": "sha256-wE1MOyIejPEQ/yREPg4m8AjqeA/sNlNfGwbo9LaxuZE=",
+        "owner": "docling-project",
+        "repo": "docling-serve",
+        "rev": "0c53a1ab393384cf8911b1b1cbe92bff5b0e4a81",
+        "type": "github"
+      },
+      "original": {
+        "owner": "docling-project",
+        "repo": "docling-serve",
+        "type": "github"
+      }
+    },
     "edict-expression-db": {
       "flake": false,
       "locked": {
@@ -2502,6 +2518,7 @@
         "deploy-rs": "deploy-rs",
         "direnv-instant": "direnv-instant",
         "disko": "disko",
+        "docling-serve": "docling-serve",
         "flake-utils": "flake-utils_2",
         "flyline": "flyline",
         "haumea": "haumea",

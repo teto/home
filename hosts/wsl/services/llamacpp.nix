@@ -41,6 +41,7 @@ in
       # only keep  '--models-max' loaded in memory
       models-max = 2;
       # models-preset = "${./spark-presets.ini}";
+      metrics = true;
       models-preset = presetsFile;
       host = "0.0.0.0";
       port = 9931;
