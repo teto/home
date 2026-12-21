@@ -177,6 +177,14 @@ in
     after = [ "acme-blog.${config.networking.fqdn}.service" ];
   };
 
+  # hickory listens only on the wireguard address, which exists once wg0 is up
+  systemd.services.hickory-dns =
+    lib.mkIf (config.services.hickory-dns.enable && config.tetos.wireguard.enable)
+      {
+        bindsTo = [ "wireguard-wg0.service" ];
+        after = [ "wireguard-wg0.service" ];
+      };
+
   # just to remove warning
   # swapDevices = [
   #   {
