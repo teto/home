@@ -204,8 +204,8 @@ in
       # in MB
       # models-memory-margin = 1000;
 
-      # add endpoint
-      # metrics = true;
+      # add endpoint for prometheus
+      metrics = true;
       models-preset = presetsFile;
 
       # enabling MCP without these options triggers an issue:
@@ -216,7 +216,8 @@ in
       #
       # "mcp-servers-config" = "${mcpJson}";
       # ui-mcp-proxy = true;
-      host = "0.0.0.0";
+      # stick to localhost for now
+      # host = "0.0.0.0";
       port = 9931;
     };
   };

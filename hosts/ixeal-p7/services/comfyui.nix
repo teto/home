@@ -8,7 +8,8 @@
 
   services.comfyui = {
     enable = true;
-    listen = [ "0.0.0.0" ];
+    # localhost
+    listen = [ "127.0.0.1" ];
     extraArgs = [
       # https://huggingface.co/Comfy-Org/z_image_turbo/blob/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors
       "--enable-manager"

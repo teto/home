@@ -9,6 +9,7 @@ let
     # TODO need to expose this
     pkgs.writeText "docling-serve.json" (
       builtins.toJSON {
+        # VLM = Vision Language Model
         default_vlm_preset = "local_llm";
         # custom_vlm_presets.local_llm = {
         #   model_spec = {
@@ -42,8 +43,9 @@ in
 
   services.docling-serve = {
     package = pkgs.docling-serve-with-ui;
-    host = "0.0.0.0";
-    openFirewall = true;
+    # behind nginx
+    host = "127.0.0.1";
+    openFirewall = false;
     # the module prepends HF_HOME/EASYOCR_MODULE_PATH/MPLCONFIGDIR = "."
     environment = {
       DOCLING_SERVE_ENABLE_UI = "True";
