@@ -20,6 +20,7 @@
 
     ../ixeal-p7/services/grafana.nix
     ./services/otlp.nix
+    ./services/openssh.nix
     ./services/nginx.nix
     ./services/uptime-kuma.nix
     ../wsl/services/openssh.nix

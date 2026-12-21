@@ -21,6 +21,13 @@
     # '';
   };
 
+  # todo set ixeal one
+  users.users.teto.openssh.authorizedKeys.keyFiles = [
+    ../../../hosts/wsl/ixeal.pub
+    # cant read if not in repo so
+    # "${secretsFolder}/ssh/id_rsa.pub"
+  ];
+
   environment.systemPackages = [
     pkgs.mariadb-ai-plugins
     /*
