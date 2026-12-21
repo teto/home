@@ -6,6 +6,7 @@ let
   # Each peer can handle traffic destined for a certain IP range. This range is called AllowedIP.
   # Allowed IPs should be unique to each peer. If there are peers whose allowed IPs overlap, traffic will only reach one of them.
 
+  # TODO push its own DNS ?
   serverPeer = {
     # neotokyo
     id = 1;
@@ -24,6 +25,7 @@ let
   # map nixos configuration name
   # filter nixosConfigurations over tetos.wireguard ?
   # shoudl be generated from nixosConfigurations
+  # TODO set ip ?
   clientPeers = [
     {
       # jedha

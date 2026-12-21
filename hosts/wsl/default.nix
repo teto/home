@@ -100,6 +100,13 @@
       btop-cuda # for jedha
       config.services.llama-cpp.package
 
+      # nvidia-smi lives in /usr/lib/wsl/lib, which WSL only adds to PATH for
+      # sessions started via wsl.exe: expose it for SSH sessions too
+      (pkgs.runCommand "wsl-nvidia-smi" { } ''
+        mkdir -p $out/bin
+        ln -s /usr/lib/wsl/lib/nvidia-smi $out/bin/nvidia-smi
+      '')
+
       # vllm # broken on arm
     ];
 

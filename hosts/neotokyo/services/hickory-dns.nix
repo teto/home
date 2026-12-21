@@ -8,8 +8,13 @@
   pkgs,
   secrets,
   config,
+  lib,
   ...
 }:
+let 
+  # 10.100.0.1
+  jakkuIp = lib.wireguard.mkPeerIp lib.wireguard.serverPeer.id;
+in
 {
   enable = true;
 
@@ -120,6 +125,8 @@
                   nixbot         CNAME   ${name}.
                   status         CNAME   ${name}.
                   cache          CNAME   ${name}.
+
+                  immich         A       ${jakkuIp}
                 '';
               # @               SRV     .
 
