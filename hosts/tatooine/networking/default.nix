@@ -15,7 +15,7 @@
     # DNS is served by the local pdns-recursor: NetworkManager must not touch
     # resolv.conf (the networkmanager profile defaults to systemd-resolved)
     # lib.mkForce 
-    dns = "none";
+    # dns = "none";
 
     plugins = [ pkgs.networkmanager-openvpn ];
   };
