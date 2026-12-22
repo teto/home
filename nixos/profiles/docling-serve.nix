@@ -51,6 +51,9 @@ in
       # DOCLING_DEVICE = "cuda";
       DOCLING_SERVE_ENABLE_REMOTE_SERVICES = "True";
       inherit DOCLING_SERVE_CONFIG_FILE;
+      # to help debug
+      RAY_LOG_TO_STDERR=1;
+
     };
   };
 
@@ -76,5 +79,10 @@ in
       ];
       # PrivateUsers remaps uids, which can break access to the driver nodes
       PrivateUsers = lib.mkForce false;
+
+      # to avoid bringing down other processes
+      MemoryMax="24GB";
+
+
     };
 }
