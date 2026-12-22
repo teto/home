@@ -31,6 +31,14 @@ let
     )
   );
 
+  cfg = config.services.docling-serve;
+
+  # Ray (the "ray" engine) starts its dashboard agent and workers as `sys.executable <script>`.
+  # The docling-serve entry point only adds its dependencies to sys.path in-process, so those
+  # children ran on a bare interpreter without ray ("The agent failed to start" in raylet.out,
+  # then "The current node timed out during startup"). In a withPackages environment the
+  # interpreter itself sees every package, and so does anything it spawns.
+  pythonEnv = pkgs.python3.withPackages (_: [ cfg.package.module ]);
 in
 {
   environment.systemPackages = [
@@ -62,15 +70,11 @@ in
   # The upstream module hardens the unit with DevicePolicy=closed, which hides
   # /dev/nvidia* from the process => torch silently falls back to CPU.
   # Whitelist the nvidia character devices (classes from /proc/devices).
-  systemd.services.docling-serve.serviceConfig =
-    let
-      cfg = config.services.docling-serve;
-    in
-    {
+  systemd.services.docling-serve.serviceConfig = {
 
       # TODO create --artifacts-path to avoid several redownloads
       # --enable-ui --artifacts-path
-      ExecStart = lib.mkForce "${lib.getExe cfg.package} run --host \"${cfg.host}\" --port ${toString cfg.port} --enable-ui ";
+      ExecStart = lib.mkForce "${pythonEnv.interpreter} -m docling_serve run --host \"${cfg.host}\" --port ${toString cfg.port} --enable-ui";
 
       # could replace Exec with --enable-ui
       DeviceAllow = [

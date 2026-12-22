@@ -5,7 +5,9 @@
 {
 
   # password
+
   services.rosec.enable = false;
+  # oo7 is the new one used by gnome, we should probably enable it
   # services.oo7
 
   # solaar does that as well

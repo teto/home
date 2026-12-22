@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 let
   # Redis used by the Ray engine for task state, results and progress updates
   redisPort = 6380;
@@ -20,6 +20,9 @@ in
       DOCLING_SERVE_ENG_KIND = "ray";
       DOCLING_SERVE_ENG_RAY_ADDRESS = "local";
       DOCLING_SERVE_ENG_RAY_REDIS_URL = "redis://127.0.0.1:${toString redisPort}/0";
+      # Ray writes to ~/.ray; the unit uses DynamicUser (no home, read-only /), so HOME
+      # would be "/" and ray.init() fails with "Failed to create //.ray: Read-only file system"
+      HOME = config.services.docling-serve.stateDir;
     };
   };
 
