@@ -6,7 +6,7 @@
   ];
 
   # replaced by the local pdns-recursor, which also listens on :53
-  enable = false;
+  enable = true;
 
   settings = {
 
