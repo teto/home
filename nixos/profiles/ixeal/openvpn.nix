@@ -10,10 +10,10 @@ let
   # pushes the VPN's DNS servers/domains to systemd-resolved, scoped to the tun link
   updateResolved = "${pkgs.update-systemd-resolved}/libexec/openvpn/update-systemd-resolved";
 in
-lib.optionalAttrs withSecrets {
+{
   # Each attribute of this option defines a systemd service that runs an OpenVPN instance.
   # The service is named ‘openvpn-«name».service’.
-  servers = {
+  services.openvpn.servers = lib.mkIf withSecrets {
 
     # WatchGuard SSLVPN, formerly the NetworkManager "ixeal-vpn" profile.
     # Start with `sudo systemctl start openvpn-ixeal`: the password is asked via
@@ -27,13 +27,14 @@ lib.optionalAttrs withSecrets {
 
         # TODO add pull_filter
         # • For the desktop OpenVPN setup, the announcement comes from update-systemd-resolved: the VPN’s up script adds its DNS servers and domains to systemd-resolved for the tunnel interface
-        #   (openvpn.nix (nixos/profiles/desktop/services/openvpn.nix:8)). To ignore specific pushed settings, add OpenVPN pull-filter ignore rules inside the config block. For example:
+        #   (see updateResolved above). To ignore specific pushed settings, add OpenVPN pull-filter ignore rules inside the config block. For example:
         #
         #   pull-filter ignore "dhcp-option DNS"
         #   pull-filter ignore "dhcp-option DOMAIN"
         #   pull-filter ignore "dhcp-option DOMAIN-SEARCH"
         # mssfix 1400 mtu
         # max-mss headers         float
+        # TODO load the exported file
         config = ''
           client
           dev tun

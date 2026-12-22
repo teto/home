@@ -13,6 +13,7 @@ set -g fish_history_merge_behavior save
 set -U fish_history_preserve_failed_commands yes
 
 # see https://github.com/franciscolourenco/done
+# Universal scope set in non-interactive session
 set -U __done_min_cmd_duration 2000  # default: 5000 ms
 # default: all git commands, except push and pull. accepts a regex.
 # set -U __done_exclude '^git (?!pull|fetch)'  
@@ -20,6 +21,13 @@ set -U __done_min_cmd_duration 2000  # default: 5000 ms
 # TODO tide ignores those ?
 source "$XDG_CONFIG_HOME"/bash/aliases.sh
 
+
+# So it appears over SSH because $SSH_TTY is set
+set -g tide_context_always_display true
+
+# Your config also has some overlap you may want to clean up:
+# - manual.fish:56-57 adds context (and jobs) to both the left and right prompts as globals. These override the universals set in tide.fish, so once the item is displayed it would show up twice. Remove it from one side.
+# - tide.fish sets the prompt items with set -U on every shell start. Using set -g there, or setting them once by hand, would avoid this.
 # Enable vim mode
 # fish_vi_key_bindings
 function fish_user_key_bindings

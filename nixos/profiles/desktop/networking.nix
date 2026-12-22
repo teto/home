@@ -42,7 +42,7 @@
 
     # logLevel = "TRACE";
     plugins = [ pkgs.networkmanager-openvpn ];
-    # the ixeal VPN now lives in ./services/openvpn.nix (openvpn-ixeal.service)
+    # the ixeal VPN now lives in ../ixeal/openvpn.nix (openvpn-ixeal.service)
   };
 
   # add wireguard peers

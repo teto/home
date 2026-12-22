@@ -9,6 +9,7 @@
   imports = [
     # flakeSelf.nixosProfiles.docling-serve
     flakeSelf.nixosProfiles.mysql
+    ./openvpn.nix
   ];
   home-manager.users.teto = {
     # ~/.my.cnf
@@ -61,6 +62,8 @@
     # donc "open-webui.p7" ne devient jamais "open-webui.p7.ixeal.local" : on les déclare ici
     192.168.6.186  monitoring monitoring.ixeal.local
   '';
+
+
 
   # declarative config of mariadb-shell MCP
   # what are those paths ?
