@@ -94,7 +94,8 @@ in
   mkWgQuickConf =
     {
       id,
-      dns ? [ ],
+      # neotokyo (serverPeer) serves DNS over the tunnel
+      dns ? if id == serverPeer.id then [ ] else [ (mkPeerIp serverPeer.id) ],
       endpoint ? serverPeer.endpoint,
     }:
     let
@@ -117,7 +118,7 @@ in
       PrivateKey = ${privateKeyPlaceholder}
       Address = ${mkPeerIp id}/24
     ''
-    # + optionalString (dns != [ ]) "DNS = ${concatStringsSep ", " dns}\n"
+    + optionalString (dns != [ ]) "DNS = ${concatStringsSep ", " dns}\n"
     + concatStrings (map mkPeerSection peers);
 
   # load data from json
