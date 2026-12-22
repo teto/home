@@ -62,7 +62,7 @@ in
       DOCLING_SERVE_ENABLE_REMOTE_SERVICES = "True";
       inherit DOCLING_SERVE_CONFIG_FILE;
       # to help debug
-      RAY_LOG_TO_STDERR=1;
+      RAY_LOG_TO_STDERR="1";
 
     };
   };
