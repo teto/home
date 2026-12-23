@@ -75,10 +75,14 @@ end
 set -l pubkey (printf '%s\n' $privkey | wg pubkey); or exit 1
 echo "publicKey = \"$pubkey\"; (id = $id)" >&2
 
-# template from nix
-set -l dns_nix (printf '"%s" ' $_flag_dns)
+# template from nix; only override dns when given, so mkWgQuickConf's default
+# (neotokyo) applies otherwise. (printf with no args would yield [ "" ])
+set -l dns_arg
+if set -q _flag_dns[1]
+    set dns_arg "dns = [ "(printf '"%s" ' $_flag_dns)"];"
+end
 set -l template (nix eval --raw "$flake#lib.wireguard.mkWgQuickConf" \
-    --apply "f: f { id = $id; dns = [ $dns_nix ]; }" 2>/dev/null | string collect)
+    --apply "f: f { id = $id; $dns_arg }" 2>/dev/null | string collect)
 or begin
     echo "wg-quick-conf: failed to evaluate $flake#lib.wireguard.mkWgQuickConf" >&2
     exit 1
