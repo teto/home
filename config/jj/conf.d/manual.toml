@@ -46,8 +46,6 @@ llll        = ["log", "-Tlog1"]
 # append v to show full descriptions
 lv          = ["log", "-Tlogv", "-n10"]
 llv         = ["log", "-Tlogv", "-n30"]
-# shamefully stolen from https://github.com/jj-vcs/jj/discussions/5568#discussioncomment-12674748
-tug = ["bookmark", "move", "--from", "closest_bookmark(@)", "--to", "closest_pushable(@)"]
 # stolen from https://github.com/jj-vcs/jj/discussions/5812
 rebase-all = ["rebase", "-s", "all:roots(trunk()..mutable())", "-d", "trunk()"]
 
@@ -55,7 +53,17 @@ rebase-all = ["rebase", "-s", "all:roots(trunk()..mutable())", "-d", "trunk()"]
 [revsets]
 # # By default, show the current stack of work.
 log = 'present(@) | ancestors(immutable_heads().., 5) | trunk()'
+bookmark-advance-to = 'closest_pushable(@)'
+
 [revset-aliases]
+
+# follow the https://github.com/jj-vcs/jj/issues/9055
+'closest_pushable(to)' = 'heads(::to & mutable() & ~description(exact:"") & (~empty() | merges()))'
+# used in the tug alias 
+# https://github.com/jj-vcs/jj/discussions/5568#discussioncomment-12674748
+# 'closest_pushable(to)' = 'heads(::to & ~description(exact:"") & (~empty() | merges()))'
+
+
 # TODO override immutable to ignore mine not in trunk
 # "immutable_heads()" = "builtin_immutable_heads() | (trunk().. & ~mine())"
 # trunk() by default resolves to the latest 'main'/'master' remote bookmark. May
@@ -106,10 +114,6 @@ narrow = "ancestors(reachable(@, trunk()..), 2) | trunk()"
 # see https://github.com/jj-vcs/jj/discussions/5669 for more explanation
 # 'why_immutable(r)' = 'r | roots(r:: & immutable_heads())'
 
-# used in the tug alias 
-# https://github.com/jj-vcs/jj/discussions/5568#discussioncomment-12674748
-'closest_bookmark(to)' = 'heads(::to & bookmarks())'
-'closest_pushable(to)' = 'heads(::to & ~description(exact:"") & (~empty() | merges()))'
 
 
 # I overrode revset-aliases.mine() to include both my emails
@@ -214,7 +218,7 @@ commit_id = "green"
 # Prevent pushing work in progress or anything explicitly labeled "private"
 private-commits = "description('wip:*') | description('private:*')"
 colocate = true
-
+push = "gh"
 
 [fsmonitor]
 # watchman

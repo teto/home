@@ -26,5 +26,6 @@ buildGoModule rec {
     license = licenses.mit;
     maintainers = with maintainers; [ ];
     platforms = platforms.linux;
+    mainProgram = "batctl";
   };
 }

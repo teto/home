@@ -2,9 +2,7 @@
 {
 
   pki.certificateFiles = [
-    # ./root_ca.crt
-    ../../profiles/desktop/root_ca.crt
-
+    ./root_ca.crt
   ];
 
   sudo.execWheelOnly = true;

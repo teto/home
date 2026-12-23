@@ -13,13 +13,21 @@ set -g fish_history_merge_behavior save
 set -U fish_history_preserve_failed_commands yes
 
 # see https://github.com/franciscolourenco/done
+# Universal scope set in non-interactive session
 set -U __done_min_cmd_duration 2000  # default: 5000 ms
 # default: all git commands, except push and pull. accepts a regex.
 # set -U __done_exclude '^git (?!pull|fetch)'  
 
 # TODO tide ignores those ?
-source ~/.config/bash/aliases.sh
+source "$XDG_CONFIG_HOME"/bash/aliases.sh
 
+
+# So it appears over SSH because $SSH_TTY is set
+set -g tide_context_always_display true
+
+# Your config also has some overlap you may want to clean up:
+# - manual.fish:56-57 adds context (and jobs) to both the left and right prompts as globals. These override the universals set in tide.fish, so once the item is displayed it would show up twice. Remove it from one side.
+# - tide.fish sets the prompt items with set -U on every shell start. Using set -g there, or setting them once by hand, would avoid this.
 # Enable vim mode
 # fish_vi_key_bindings
 function fish_user_key_bindings
@@ -77,6 +85,16 @@ function bell_on_failure --on-event fish_postexec
 end
 
 # tide config
+# Export background job PIDs for the tide jobs item (see functions/_tide_item_jobs.fish).
+# The fish_prompt event fires before fish_prompt runs, so tide's async renderer inherits it.
+function _tide_export_job_pids --on-event fish_prompt
+    if jobs -q
+        set -gx _tide_job_pids (string join ' ' (jobs -p))
+    else
+        set -e _tide_job_pids
+    end
+end
+
 # set tide_cmd_duration_threshold 3000
 
 # Example: Custom functions

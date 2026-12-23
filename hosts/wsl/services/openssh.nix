@@ -1,3 +1,4 @@
+{ lib, ... }:
 {
   # mirrors tatooine (desktop profile + host overrides)
   # keys come from nixos/users/teto/teto.nix
@@ -6,7 +7,7 @@
     ports = [ 12666 ];
     # for sshfs edit or scp
     allowSFTP = true;
-    startWhenNeeded = false;
+    startWhenNeeded = lib.mkForce false;
     settings = {
       LogLevel = "VERBOSE";
       KbdInteractiveAuthentication = false;

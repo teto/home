@@ -300,7 +300,7 @@ in
 
         vim.opt.mousemodel = 'popup_setpos'
 
-        -- to be able to use 'gf' on systemd units
+        -- to be able to use 'gf' on systemd units (filetype 'systemd')
         vim.opt.isfname:remove('=')
       '';
     })

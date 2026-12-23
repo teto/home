@@ -19,6 +19,7 @@
 
     # default is openresolv
     # dns = if config.services.adguardhome.enable then "none" else "systemd-resolved";
+    # host dependant
     dns = "systemd-resolved";
 
     appendNameservers = [

@@ -33,14 +33,18 @@ in
       51820 # wireguard
       # nope
       # config.networking.wireguard.interfaces.wg0.listenPort
-    ]
-    ++ lib.optional config.services.hickory-dns.enable hickoryPort;
+    ];
 
     allowedTCPPorts = [
       # This is just a test to see if I can access directly via wireguard
       5000
-    ]
-    ++ lib.optional config.services.hickory-dns.enable hickoryPort;
+    ];
+
+    # hickory only listens on the VPN address, so only open it on wg0
+    interfaces.wg0 = lib.mkIf config.services.hickory-dns.enable {
+      allowedUDPPorts = [ hickoryPort ];
+      allowedTCPPorts = [ hickoryPort ];
+    };
   };
 
   nat = {

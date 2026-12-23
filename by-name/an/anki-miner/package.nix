@@ -2,19 +2,44 @@
   lib,
   fetchFromGitHub,
   ffmpeg,
+  ffsubsync,
   python3Packages,
 }:
 
+let
+  # Japanese phrase segmentation for line wrapping; imported lazily by
+  # anki_miner.gui.utils.phrase_wrap. Not in nixpkgs.
+  budoux = python3Packages.buildPythonPackage rec {
+    pname = "budoux";
+    version = "0.11.0";
+    pyproject = true;
+
+    src = python3Packages.fetchPypi {
+      inherit pname version;
+      hash = "sha256-K64/cwGGDuZEcfZQXi+IJnNDpZkImwdA6VgS66dsRZo=";
+    };
+
+    build-system = [ python3Packages.setuptools ];
+
+    pythonImportsCheck = [ "budoux" ];
+
+    meta = {
+      description = "Standalone, small, language-neutral line break organizer";
+      homepage = "https://github.com/google/budoux";
+      license = lib.licenses.asl20;
+    };
+  };
+in
 python3Packages.buildPythonApplication {
   pname = "anki-miner";
-  version = "unstable-2026-06-21";
+  version = "3.14.0-unstable-2026-12-18";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "teto";
+    owner = "0xzerolight";
     repo = "anki_miner";
-    rev = "1c93436aa92b2e7742812068ce6685f84d58f0d0";
-    hash = "sha256-DeolxegHjMybUgYyL0pMIy/SGMsm2S5wJ/NTeV8IDAg=";
+    rev = "300fde145833bf0a34e1b72c16b9de5ca8016a6d";
+    hash = "sha256-fozvVMonDCUIgdlO0xry6ImzX10M4QwDtypj9OXF2zc=";
   };
 
   build-system = with python3Packages; [
@@ -22,17 +47,33 @@ python3Packages.buildPythonApplication {
     wheel
   ];
 
-  dependencies = with python3Packages; [
-    fugashi
-    gtts
-    packaging
-    psutil
-    pyqt6
-    pysubs2
-    requests
-    unidic-lite
-    yt-dlp
-  ];
+  dependencies =
+    (with python3Packages; [
+      charset-normalizer
+      fugashi
+      gtts
+      lxml
+      # python-mpv; nixpkgs patches it to load libmpv from the store
+      mpv
+      mutagen
+      packaging
+      pillow
+      psutil
+      pypdf
+      pyqt6
+      pysubs2
+      rapidfuzz
+      requests
+      truststore
+      unidic-lite
+      websockets
+      yt-dlp
+    ])
+    ++ [
+      budoux
+      # only packaged as an application in nixpkgs, built with the same python
+      (python3Packages.toPythonModule ffsubsync)
+    ];
 
   pythonRelaxDeps = [ "requests" ];
 
@@ -50,8 +91,8 @@ python3Packages.buildPythonApplication {
   doCheck = false;
 
   meta = {
-    description = "Automated Japanese vocabulary mining from media with Anki integration";
-    homepage = "https://github.com/teto/anki_miner";
+    description = "Automated vocabulary mining from media with Anki integration";
+    homepage = "https://github.com/0xzerolight/anki_miner";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ teto ];
     mainProgram = "anki_miner_gui";

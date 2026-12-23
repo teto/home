@@ -8,8 +8,13 @@
   pkgs,
   secrets,
   config,
+  lib,
   ...
 }:
+let 
+  # 10.100.0.1
+  jakkuIp = lib.wireguard.mkPeerIp lib.wireguard.serverPeer.id;
+in
 {
   enable = true;
 
@@ -17,14 +22,11 @@
   validateConfig = true;
 
   settings = {
-    # Bind separately from systemd-resolved's 127.0.0.53 stub.
-    # listen_addrs_ipv4 = [
-    #   # "127.0.0.1"
-    #   # unbinding conflicts with resolved ?
-    #   # "0.0.0.0"
-    #   # routerIp
-    # ];
-    # listen_addrs_ipv6 = [ ];
+    # Only reachable from the wireguard VPN; this also keeps clear of
+    # systemd-resolved's 127.0.0.53 stub.
+    # wg0 must be up before hickory starts, see systemd.services.hickory-dns in ../default.nix
+    listen_addrs_ipv4 = [ jakkuIp ];
+    listen_addrs_ipv6 = [ ];
     listen_port = 153;
 
     # With only an allow list, every other client is refused
@@ -120,6 +122,8 @@
                   nixbot         CNAME   ${name}.
                   status         CNAME   ${name}.
                   cache          CNAME   ${name}.
+
+                  immich         A       ${jakkuIp}
                 '';
               # @               SRV     .
 
