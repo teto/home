@@ -6,9 +6,12 @@
 # a model that isn't loaded answers 400, and its `up` is 0 (it doubles as a "loaded" indicator).
 { lib, ... }:
 let
+  # TODO retreive address from the spark config instead ?
   sparkAddress = "192.168.6.71:9931";
 
-  models = builtins.attrNames (import ../../wsl/services/llama-models.nix lib);
+  # TODO fetch names automatically
+  # models = builtins.attrNames (import ../../wsl/services/llama-models.nix lib);
+  models = [ "qwen3-35b-a3b-mtp-moe" ];
 in
 {
   services.prometheus.scrapeConfigs = [

@@ -35,6 +35,29 @@
     withSecrets = true;
   };
 
+
+  networking = {
+    defaultGateway = {
+      address = "192.168.6.1";
+      interface = "eth0";
+    };
+    nameservers = [ "192.168.6.60" ];
+    interfaces = {
+
+    eth0 = {
+      useDHCP = false;
+      ipv4.addresses = [
+        {
+          address = "192.168.6.73";
+          prefixLength = 24;
+        }
+      ];
+    };
+
+    };
+  };
+
+
   programs.flyline.enable = true;
 
   environment.systemPackages = with pkgs; [
@@ -54,16 +77,6 @@
   networking.domain = "ixeal.local"; # used by nginx server names: grafana.monitoring.ixeal.local, ...
 
   networking.networkmanager.enable = false;
-
-  # DHCP until an address is reserved for this machine; then switch to a static one like p7:
-  # networking.interfaces.eno1 = {
-  #   useDHCP = false;
-  #   ipv4.addresses = [ { address = "192.168.6.XX"; prefixLength = 24; } ];
-  # };
-  # networking.defaultGateway = { address = "192.168.6.1"; interface = "eno1"; };
-  networking.useDHCP = true;
-
-  networking.nameservers = [ "192.168.6.60" ];
 
   # Set your time zone.
   time.timeZone = "Europe/Paris";

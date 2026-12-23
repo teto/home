@@ -38,7 +38,11 @@ let
   # children ran on a bare interpreter without ray ("The agent failed to start" in raylet.out,
   # then "The current node timed out during startup"). In a withPackages environment the
   # interpreter itself sees every package, and so does anything it spawns.
-  pythonEnv = pkgs.python3.withPackages (_: [ cfg.package.module ]);
+  pythonEnv = pkgs.python3.withPackages (ps: [
+    cfg.package.module
+    # needed by the Qwen-VL transformers presets
+    ps.qwen-vl-utils
+  ]);
 in
 {
   environment.systemPackages = [
