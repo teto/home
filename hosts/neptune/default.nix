@@ -124,6 +124,7 @@
   home-manager.users = {
     mama = {
       imports = [
+        flakeSelf.homeModules.firefox
         flakeSelf.homeProfiles.yazi
         flakeSelf.homeProfiles.teto-zsh
         flakeSelf.homeProfiles.teto-aliases
@@ -132,6 +133,29 @@
         flakeSelf.homeProfiles.fish
       ];
       package-sets.enableOfficePackages = true;
+
+      programs.firefox = {
+        enable = true;
+        languagePacks = [
+          "fr-FR"
+          "jp-JP"
+          "en-US"
+          # 5840
+        ];
+
+        # make French the UI language (French first, English as a fallback)
+        # preferences."intl.locale.requested" = "fr,en-US";
+        profiles.default = {
+
+          path = "6rmj62er.default";
+
+          settings = {
+            "intl.locale.requested" = "fr,en-US";
+          };
+        };
+
+      };
+
 
       i18n = {
         # "en_US.UTF-8/UTF-8"
@@ -191,8 +215,6 @@
   };
 
   services.gnome.games.enable = true;
-
-  programs.firefox.enable = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).

@@ -2,10 +2,10 @@
   config,
   lib,
   secretsFolder,
-  withSecrets,
+  # withSecrets,
   ...
 }:
-lib.optionalAttrs withSecrets {
+lib.mkIf config.tetos.withSecrets {
 
   # This will add secrets.yml to the nix store
   # You can avoid this by adding a string to the full path instead, i.e.
