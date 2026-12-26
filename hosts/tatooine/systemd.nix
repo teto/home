@@ -8,6 +8,19 @@
   #     WIREPLUMBER_DEBUG="5";
   #   };
 
+
+  network = {
+    wait-online = {
+      # not sure why it keeps failing
+      enable = false;
+
+      # Only controls boot waiting; does not disable DHCP.
+      # ignoredInterfaces = [ "enp11s0" ];
+      anyInterface = true;
+      timeout = 60;
+    };
+  };
+
   # see https://github.com/NixOS/nixpkgs/issues/562661
   services.alsa-init = {
     description = "Initialize ALSA sound cards and UCM";

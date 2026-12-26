@@ -41,13 +41,14 @@
   };
 
   networking.hostName = "neptune"; # Define your hostname.
-  networking.domain = null;
+  networking.domain = "home"; # livebox advertises .home it seems
 
   # Pick only one of the below networking options.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
   networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
 
   # This host has no WireGuard peer identity or private key configured.
+  tetos.withSecrets = lib.mkForce false;
   tetos.wireguard.enable = lib.mkForce false;
 
   # Set your time zone.
@@ -106,10 +107,12 @@
         "ic2"
       ];
 
+
       # Enable ‘sudo’ for the user.
       packages = with pkgs; [
         tree
         btop
+        systemctl-tui
       ];
     };
 
@@ -125,6 +128,8 @@
         flakeSelf.homeProfiles.teto-zsh
         flakeSelf.homeProfiles.teto-aliases
         flakeSelf.homeProfiles.bash
+
+        flakeSelf.homeProfiles.fish
       ];
       package-sets.enableOfficePackages = true;
 
@@ -145,7 +150,7 @@
 
       };
 
-      home.stateVersion = "26.05";
+      home.stateVersion = "26.11";
 
     };
 
@@ -159,6 +164,7 @@
 
         # use teto-fish ?
         flakeSelf.homeProfiles.teto-zsh
+        flakeSelf.homeProfiles.fish
 
         # flakeSelf.homeProfiles.teto-desktop
       ];
@@ -168,7 +174,9 @@
         # musicDirectory = "/mnt/ext/music";
 
       };
-      home.stateVersion = "26.05";
+      home.stateVersion = "26.11";
+
+      programs.fish.enable = true;
     };
   };
 

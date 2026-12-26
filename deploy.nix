@@ -132,7 +132,7 @@ in
             # "-p12666"
             #NIXOS_NO_CHECK=1
             # "-oSendEnv=NIXOS_NO_CHECK"
-            "-p22"
+            # "-p22"
             # "-F" "ssh_config"
             # "-i/home/teto/.ssh/id_rsa"
             # "-p${toString secrets.router.sshPort}"
