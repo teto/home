@@ -3,6 +3,8 @@
 
   - "@" is the zone’s root
   - "IN" means "INTERNET"
+
+  dns server serving hosts inside the VPN
 */
 {
   pkgs,
@@ -27,7 +29,8 @@ in
     # wg0 must be up before hickory starts, see systemd.services.hickory-dns in ../default.nix
     listen_addrs_ipv4 = [ jakkuIp ];
     listen_addrs_ipv6 = [ ];
-    listen_port = 153;
+    # we cant change it (at least easily on android)
+    listen_port = 53;
 
     # With only an allow list, every other client is refused
     # allow_networks = [
@@ -108,6 +111,14 @@ in
             let
 
               # use @ to refer to current thanks to $ORIGIN
+              # TODO add only private addresses )jellyfin
+
+              # TODO restore them on gandi
+                  # blog           CNAME   ${name}.
+                  # www            CNAME   ${name}.
+                  # nixbot         CNAME   ${name}.
+                  # status         CNAME   ${name}.
+                  # cache          CNAME   ${name}.
               genZone =
                 name:
                 pkgs.writeText "${name}.zone" ''
@@ -117,13 +128,11 @@ in
                   @ IN NS ns.${name}.
                   @  IN A ${secrets.jakku.ipv4}
 
-                  blog           CNAME   ${name}.
-                  www            CNAME   ${name}.
-                  nixbot         CNAME   ${name}.
-                  status         CNAME   ${name}.
-                  cache          CNAME   ${name}.
 
                   immich         A       ${jakkuIp}
+
+                  tatooine.vpn   A 10.100.0.3    
+
                 '';
               # @               SRV     .
 

@@ -1122,7 +1122,12 @@ vim.g.avante = {
             -- Timeout in milliseconds. Make it long as server is "slow"
             -- timeout = 180000,
             -- api_key_name = "OPENROUTER_API_KEY",
-            api_key_name = 'cmd:cat ' .. sops_folder .. '/openrouter-api-key',
+            -- api_key_name = 'cmd:cat ' .. sops_folder .. '/openrouter-api-key',
+
+			parse_api_key = function ()
+				-- cat ' .. sops_folder .. '/openrouter-api-key
+			end,
+
 
             -- /models doesnt list all of them
             model = 'deepseek/deepseek-v4-flash-0731',

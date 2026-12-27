@@ -58,6 +58,7 @@ let
 
   # TODO collect from nixosConfigurations. wireguard module
   # or rather collect from client peers
+  # TODO expose then=m through
   vpnHosts = ''
     10.100.0.3    tatooine.vpn
     10.100.0.3    jedha.vpn
