@@ -113,7 +113,7 @@ in
     environment.systemPackages = [ pkgs.wireguard-tools ];
 
     # add wireguard peers
-    networking.extraHosts = lib.wireguard.vpnHosts;
+    networking.extraHosts = lib.wireguard.vpnHostsFile;
 
   };
 }

@@ -59,15 +59,19 @@ let
   # TODO collect from nixosConfigurations. wireguard module
   # or rather collect from client peers
   # TODO expose then=m through
-  vpnHosts = ''
-    10.100.0.3    tatooine.vpn
-    10.100.0.3    jedha.vpn
-    10.100.0.4    home-assistant.vpn
-    10.100.0.1    jellyfin.vps
-    10.100.0.1    immich.vps
-    10.100.0.1    nextcloud.vps
-    10.100.0.6    telephone.vps
-  '';
+  # fqdn of each entry is "${name}.${zone}"; hickory-dns on neotokyo serves one zone per `zone`
+  vpnHosts = [
+    { name = "tatooine"; zone = "vpn"; ip = mkPeerIp 2; }
+    { name = "jedha"; zone = "vpn"; ip = mkPeerIp 3; }
+    { name = "home-assistant"; zone = "vpn"; ip = mkPeerIp 4; }
+    { name = "jellyfin"; zone = "vps"; ip = mkPeerIp 1; }
+    { name = "immich"; zone = "vps"; ip = mkPeerIp 1; }
+    { name = "nextcloud"; zone = "vps"; ip = mkPeerIp 1; }
+    { name = "telephone"; zone = "vps"; ip = mkPeerIp 6; }
+  ];
+
+  # /etc/hosts rendering of vpnHosts, for networking.extraHosts
+  vpnHostsFile = concatStrings (map (h: "${h.ip} ${h.name}.${h.zone}\n") vpnHosts);
 
   inherit (builtins) concatStringsSep;
   concatStrings = concatStringsSep "";
@@ -85,6 +89,7 @@ in
   inherit
     wgNetwork
     vpnHosts
+    vpnHostsFile
     mkPeerIp
     privateKeyPlaceholder
     ;

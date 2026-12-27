@@ -46,7 +46,7 @@
   };
 
   # add wireguard peers
-  extraHosts = lib.wireguard.vpnHosts;
+  extraHosts = lib.wireguard.vpnHostsFile;
 
   # apparently the recommended backend
   nftables.enable = true;

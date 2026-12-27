@@ -16,6 +16,20 @@
 let 
   # 10.100.0.1
   jakkuIp = lib.wireguard.mkPeerIp lib.wireguard.serverPeer.id;
+
+  # One authoritative zone per `zone` used in lib.wireguard.vpnHosts (e.g. "vpn", "vps")
+  vpnZones = lib.mapAttrsToList (zone: records: {
+    inherit zone;
+    zone_type = "Primary";
+    file = pkgs.writeText "${zone}.zone" ''
+      $ORIGIN ${zone}.
+      $TTL 300
+      @ IN SOA ns.${zone}. hostmaster.${zone}. (1 3600 600 86400 300)
+      @ IN NS ns.${zone}.
+      ns IN A ${jakkuIp}
+      ${lib.concatMapStringsSep "\n" (h: "${h.name} IN A ${h.ip}") records}
+    '';
+  }) (lib.groupBy (h: h.zone) lib.wireguard.vpnHosts);
 in
 {
   enable = true;
@@ -131,8 +145,6 @@ in
 
                   immich         A       ${jakkuIp}
 
-                  tatooine.vpn   A 10.100.0.3    
-
                 '';
               # @               SRV     .
 
@@ -143,9 +155,11 @@ in
               # @ IN CNAME faster-whisper.jedha.home. jedha.home.
 
             in
-            genZone fqdn;
+              # not a 
+              genZone fqdn;
         }
       )
-    ];
+    ]
+    ++ vpnZones;
   };
 }

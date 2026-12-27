@@ -25,7 +25,7 @@ in
   # useDHCP = true;
 
   # without these overrides, seems like nginx selects wrong server
-  extraHosts = lib.wireguard.vpnHosts;
+  extraHosts = lib.wireguard.vpnHostsFile;
 
   firewall = {
     enable = true;
