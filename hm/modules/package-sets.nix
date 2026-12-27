@@ -211,7 +211,7 @@ in
           pkgs.libva-utils
 
           # take the version from stable ?
-          pkgs.qutebrowser # broken keyboard driven fantastic browser
+          # pkgs.qutebrowser # broken keyboard driven fantastic browser
           # use luciole ?
           pkgs.nautilus # demande webkit/todo replace by nemo ?
           # mcomix # manga reader
@@ -332,7 +332,7 @@ in
         # (lib.ignoreBroken calcure)
         # signal-desktop # installe a la main
         # leafnode dovecot22 dovecot_pigeonhole fetchmail procmail
-        vimiv-qt
+        # vimiv-qt  # image viewer ?
         w3m # there are better now
         # mairix mutt msmtp lbdb contacts spamassassin
         # element-desktop # TODO this should go into nix profile install
@@ -683,7 +683,7 @@ in
         pkgs.cointop # crypto only
         pkgs.gloomberb # bun
         # (lib.ignoreBroken pkgs.wealthfolio) # node
-        pkgs.stonks-cli
+        (ignoreBroken pkgs.stonks-cli)
         # pkgs.ticker # bof
         # pkgs.mop # bof2
       ];
