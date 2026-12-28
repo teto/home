@@ -32,7 +32,7 @@ import = "lazy_specs/"
 # List of Neovim plugins to install alongside their versions.
 # If the plugin name contains a dot then you must add quotes to the key name!
 [plugins]
-"rocks.nvim" = "2.49.0"
+"rocks.nvim" = "2.50.0"
 "rocks-git.nvim"= "2.6.0"
 "rocks-config.nvim" = "3.2.0"
 "rocks-dev.nvim" = "1.8.1"
@@ -80,7 +80,7 @@ friendly-snippets = "scm"
 # TODO marks-nvim ?
 
 menu= "scm"
-"indent-blankline.nvim" = "3.9.1"
+"indent-blankline.nvim" = "3.10.1"
 # "llm.nvim"= "scm"
 # volt is a UI library
 volt= "scm"
@@ -101,7 +101,7 @@ volt= "scm"
 # how to get rid of it:
 
 # hopefully loads only for markdown
-"render-markdown.nvim" = "8.14.0"
+"render-markdown.nvim" = "8.15.0"
 
 # disabled because of this bug https://github.com/neovim/neovim/issues/37317
 # possible fix at https://github.com/Bekaboo/dropbar.nvim/pull/280
@@ -114,7 +114,7 @@ nvim-treesitter-context = "1.0.0"
 # auto-session = "2.5.1"
 "vim-startuptime"= "4.6.1"
 "grug-far.nvim"= "1.6.78"
-"yazi.nvim"= "14.0.0"
+"yazi.nvim"= "14.0.2"
 "quicker.nvim" = "1.5.1"
 
 [plugins."feed.nvim" ]
@@ -182,7 +182,7 @@ branch = "master"
 
 [plugins."kitty-scrollback.nvim"]
 git = "mikesmithgh/kitty-scrollback.nvim"
-rev = "v9.2.1"
+rev = "v9.3.1"
 
 [plugins."tiny-cmdline.nvim"]
 git = "rachartier/tiny-cmdline.nvim"
@@ -198,7 +198,7 @@ rev = "v0.8.0"
 
 [plugins."diffview-plus.nvim"]
 git = "dlyongemallo/diffview-plus.nvim"
-rev = "v0.37"
+rev = "v0.40"
 
 [plugins.vlime]
 git = "vlime/vlime"
