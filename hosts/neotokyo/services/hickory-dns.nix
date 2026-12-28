@@ -40,7 +40,7 @@ in
   settings = {
     # Only reachable from the wireguard VPN; this also keeps clear of
     # systemd-resolved's 127.0.0.53 stub.
-    # wg0 must be up before hickory starts, see systemd.services.hickory-dns in ../default.nix
+    # wg must be up before hickory starts, see systemd.services.hickory-dns in ../default.nix
     listen_addrs_ipv4 = [ jakkuIp ];
     listen_addrs_ipv6 = [ ];
     # we cant change it (at least easily on android)

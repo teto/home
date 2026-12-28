@@ -40,8 +40,8 @@ in
       5000
     ];
 
-    # hickory only listens on the VPN address, so only open it on wg0
-    interfaces.wg0 = lib.mkIf config.services.hickory-dns.enable {
+    # hickory only listens on the VPN address, so only open it on the wireguard interface
+    interfaces.wg = lib.mkIf config.services.hickory-dns.enable {
       allowedUDPPorts = [ hickoryPort ];
       allowedTCPPorts = [ hickoryPort ];
     };
@@ -54,20 +54,12 @@ in
     internalInterfaces = [ "wg" ];
   };
 
-  # https://wiki.nixos.org/wiki/WireGuard#Peer_setup
-  wireguard.interfaces = {
-    # "wg0" is the network interface name. You can name the interface arbitrarily.
-    wg =
-      (lib.mkWireguardPeer {
-        id = 1;
-        privateKeyFile = config.sops.secrets.wg-private-key.path;
-      })
-      // {
-        listenPort = 51820; # to match firewall allowedUDPPorts (without this wg uses random port numbers)
-
-      };
-
-  };
+  # the interface itself (address, port, key) is created by tetos.wireguard (see ../default.nix);
+  # as the server, neotokyo accepts every client peer
+  wireguard.interfaces.wg.peers =
+    (lib.mkWireguardPeer {
+      inherit (config.tetos.wireguard) id privateKeyFile;
+    }).peers;
 }
 # override hostname if secrets enabled
 //

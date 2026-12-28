@@ -177,8 +177,8 @@ in
     after = [ "acme-blog.${config.networking.fqdn}.service" ];
   };
 
-  # hickory listens only on the wireguard address, which exists once networkd has configured wg0
-  # (wg0 is managed by systemd-networkd here, so there is no wireguard-wg0.service to depend on)
+  # hickory listens only on the wireguard address, which exists once networkd has configured wg
+  # (wg is managed by systemd-networkd here, so there is no wireguard-wg.service to depend on)
   systemd.services.hickory-dns =
     lib.mkIf (config.services.hickory-dns.enable && config.tetos.wireguard.enable)
       {

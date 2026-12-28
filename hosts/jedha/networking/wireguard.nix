@@ -1,6 +1,6 @@
 /*
   https://wiki.nixos.org/wiki/WireGuard
-  sudo networkctl up wg0
+  sudo networkctl up wg
   https://github.com/PaulGrandperrin/nix-systems/blob/main/nixosModules/shared/wireguard.nix
 */
 
@@ -16,8 +16,8 @@
 {
 
   interfaces = lib.optionalAttrs withSecrets {
-    # "wg0" is the network interface name. You can name the interface arbitrarily.
-    wg0 = lib.mkWireguardPeer {
+    # "wg" is the network interface name, the same as tetos.wireguard (they merge).
+    wg = lib.mkWireguardPeer {
       id = 3;
       privateKeyFile = "${secretsFolder}/wireguard/${config.networking.hostName}-wg.key";
     };

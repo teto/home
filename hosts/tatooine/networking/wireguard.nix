@@ -1,6 +1,6 @@
 /*
   https://wiki.nixos.org/wiki/WireGuard
-  sudo networkctl up wg0
+  sudo networkctl up wg
 */
 {
   config,

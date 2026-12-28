@@ -127,8 +127,8 @@ in
       //
 
       {
-        "50-wg0" = {
-          matchConfig.Name = "wg0";
+        "50-wg" = {
+          matchConfig.Name = "wg";
           networkConfig.MulticastDNS = false;
         };
 
