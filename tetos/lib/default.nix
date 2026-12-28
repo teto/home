@@ -129,7 +129,7 @@ in
     null wont work
   */
   ignoreBroken =
-    x: builtins.traceVerbose "${x.name} disabled because broken it used to be broken" pkgs.hello;
+    x: builtins.traceVerbose "${x.name} disabled because broken it used to be broken" null;
 
 
   genYaziVFSServer =

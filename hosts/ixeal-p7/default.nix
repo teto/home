@@ -241,7 +241,7 @@
     home.packages = [
 
       # expose docling / doclang as well ?
-      pkgs.meowpdf
+      # pkgs.meowpdf
       # pkgs.modelcontextprotocol-inspector
     ];
   };

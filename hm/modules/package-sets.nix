@@ -173,6 +173,7 @@ in
 
         in
         with pkgs;
+        lib.filter (x: x != null)
         [
           # emmylua-ls
           # emmylua-check
@@ -195,7 +196,7 @@ in
 
           # pkgs.termpdfpy # pdf in terminal , kinda broken
           # pkgs.fancy-cat  # zig pdf viewer in terminal (broken(
-          pkgs.meowpdf # rust pdf viewer in terminal
+          (ignoreBroken pkgs.meowpdf) # rust pdf viewer in terminal
 
           # anki          # spaced repetition system
           # hopefully we can remove this from the environment
@@ -683,7 +684,7 @@ in
         pkgs.cointop # crypto only
         pkgs.gloomberb # bun
         # (lib.ignoreBroken pkgs.wealthfolio) # node
-        (ignoreBroken pkgs.stonks-cli)
+        # (ignoreBroken pkgs.stonks-cli)
         # pkgs.ticker # bof
         # pkgs.mop # bof2
       ];
