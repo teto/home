@@ -7,9 +7,10 @@
   # github:utensils/mcp-nixos
   servers = {
 
-    nixos = {
-      command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
-    };
+    # broken
+    # nixos = {
+    #   command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
+    # };
 
     # https://github.com/homeassistant-ai/ha-mcp
     # ha-mcp = {

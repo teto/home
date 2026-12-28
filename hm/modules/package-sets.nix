@@ -219,7 +219,7 @@ in
           # pkgs.popcorntime
           pkgs.peaclock # show big clock in terminal
           # gnome.california # fails
-          pkgs.vlc4
+          (ignoreBroken pkgs.vlc4)
           # TODO
           # buku # broken
           # gcalc
@@ -333,7 +333,7 @@ in
         # (lib.ignoreBroken calcure)
         # signal-desktop # installe a la main
         # leafnode dovecot22 dovecot_pigeonhole fetchmail procmail
-        # vimiv-qt  # image viewer ?
+        vimiv-qt  # image viewer ?
         w3m # there are better now
         # mairix mutt msmtp lbdb contacts spamassassin
         # element-desktop # TODO this should go into nix profile install

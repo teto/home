@@ -9,9 +9,10 @@
     # flakeSelf.homeProfiles.neovim
   ];
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   # root profile: Must have exactly one default Firefox profile but found 0
-  programs.firefox.enable = lib.mkForce false;
+  # lib.mkForce 
+  programs.firefox.enable = false;
 
 }

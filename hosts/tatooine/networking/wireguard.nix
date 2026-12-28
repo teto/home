@@ -11,6 +11,7 @@
   ...
 }:
 lib.optionalAttrs withSecrets {
+  # networking.wireguard.useNetworkd
   # replaced by tetos.wireguard
   #   # enable = false;
   #   interfaces = {

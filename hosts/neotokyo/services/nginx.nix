@@ -73,7 +73,8 @@ in
 
     # Enable status page reachable from localhost on http://127.0.0.1/nginx_status.
     statusPage = true;
-    validateConfigFile = true;
+    checkConfig.enable = true;
+
 
     logError = "stderr";
     # logError = "syslog:debug";

@@ -10,7 +10,7 @@
   enableGlobalCompInit = false;
   # enableAutosuggestions = true;
   autosuggestions = {
-    enable = lib.mkForce false;
+    enable = false;
     # highlightStyle = ""
   };
   # promptInit
