@@ -63,6 +63,18 @@ in
       };
     };
 
+    virtualHosts.harmonia = {
+      serverAliases = mkServerAliases "cache";
+      locations."/" = {
+        proxyPass = "http://${config.services.harmonia.cache.settings.bind}";
+        # NARs of CUDA packages can be several GB
+        extraConfig = ''
+          proxy_buffering off;
+          proxy_read_timeout 1h;
+        '';
+      };
+    };
+
     virtualHosts.docling = {
       serverAliases = mkServerAliases "docling";
       locations."/" = {

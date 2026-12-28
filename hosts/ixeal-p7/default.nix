@@ -28,6 +28,7 @@
     ./services/nginx.nix
     ./services/mariadb-mcp.nix
     ./services/sd-server.nix
+    ./services/harmonia.nix
 
     ./services/docling-serve.nix
 
