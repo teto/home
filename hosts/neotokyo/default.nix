@@ -177,14 +177,14 @@ in
     after = [ "acme-blog.${config.networking.fqdn}.service" ];
   };
 
-  # hickory listens only on the wireguard address, which exists once wg0 is up
-  # this prevented deployment
-  # systemd.services.hickory-dns =
-  #   lib.mkIf (config.services.hickory-dns.enable && config.tetos.wireguard.enable)
-  #     {
-  #       bindsTo = [ "wireguard-wg0.service" ];
-  #       after = [ "wireguard-wg0.service" ];
-  #     };
+  # hickory listens only on the wireguard address, which exists once networkd has configured wg0
+  # (wg0 is managed by systemd-networkd here, so there is no wireguard-wg0.service to depend on)
+  systemd.services.hickory-dns =
+    lib.mkIf (config.services.hickory-dns.enable && config.tetos.wireguard.enable)
+      {
+        wants = [ "systemd-networkd-wait-online@wg.service" ];
+        after = [ "systemd-networkd-wait-online@wg.service" ];
+      };
 
   # just to remove warning
   # swapDevices = [

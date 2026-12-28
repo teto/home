@@ -28,6 +28,7 @@ in
   imports = [
     flakeSelf.homeProfiles.neovim
     flakeSelf.homeProfiles.common
+    flakeSelf.homeProfiles.tmux
     flakeSelf.homeProfiles.bash
     flakeSelf.homeProfiles.teto-aliases
     flakeSelf.homeProfiles.readline

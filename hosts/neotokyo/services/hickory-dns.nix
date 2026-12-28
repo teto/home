@@ -61,6 +61,10 @@ in
     # [[zones.stores]]
     # type = "recursor"
     # roots = "default/root.zone"
+
+
+    #     invalid blocklist entry ' '; skipping entry
+    # 2026-12-28 01:53 hickory-dns[740]: 2026-12-28T01:53:02.342360Z  WARN hickory_server::store::blocklist: invalid blocklist entry 'ff02::3 ip6-allhosts'; skipping
     zones = [
 
       # use stevenblack-blocklist

@@ -2228,11 +2228,11 @@
     },
     "nixpkgs_7": {
       "locked": {
-        "lastModified": 1796333140,
-        "narHash": "sha256-h31J4OLenwobQvucHSk1Yngz5FDdyHC/mYVfys8BJyw=",
+        "lastModified": 1798456500,
+        "narHash": "sha256-sdwpcSvOJhKKrUhp1721tsEDGSXWDKU0DRG6Tb1PHN8=",
         "owner": "teto",
         "repo": "nixpkgs",
-        "rev": "92cc481a3f15153954e157c9525535ac2741c5af",
+        "rev": "eb976e562baad7670863bb925e0c3cb2124ef4e5",
         "type": "github"
       },
       "original": {
