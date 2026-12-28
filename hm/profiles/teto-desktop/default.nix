@@ -145,6 +145,7 @@ in
       pkgs.antigravity-acp
       pkgs.codex-acp
       docling  # to run some local tests. Can it call a remote instance ?
+      goldendict-ng # dictionary
 
       pkgs.herdr # rust tmux-like for llms
       pkgs.polkit_gnome

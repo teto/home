@@ -46,7 +46,9 @@
   };
 
   # add wireguard peers
-  extraHosts = lib.wireguard.vpnHostsFile;
+  # should be obtained from network now
+  # todo add separate DHCP on router
+  # extraHosts = lib.wireguard.vpnHostsFile;
 
   # apparently the recommended backend
   nftables.enable = true;

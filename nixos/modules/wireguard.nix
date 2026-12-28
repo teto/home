@@ -113,7 +113,8 @@ in
     environment.systemPackages = [ pkgs.wireguard-tools ];
 
     # add wireguard peers
-    networking.extraHosts = lib.wireguard.vpnHostsFile;
+    # TODO remove count on remote server
+    # networking.extraHosts = lib.wireguard.vpnHostsFile;
 
   };
 }
