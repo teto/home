@@ -53,9 +53,10 @@ let
     # - @negokaz/excel-mcp-server (Go, distributed through npm): reads and writes ranges and pages through large sheets. Formula and screenshot features only work on Windows.
     # claude mcp add excel -- npx -y @negokaz/excel-mcp-server
     # - markitdown-mcp (Microsoft): converts .xlsx, .docx, .pdf and other formats to Markdown. Good when you only need to read the contents.
-    markitdown-mcp = {
-      command = "${lib.getExe pkgs.markitdown-mcp}";
-    };
+    # broken
+    # markitdown-mcp = {
+    #   command = "${lib.getExe pkgs.markitdown-mcp}";
+    # };
   };
 
   mcpJson = jsonFormat.generate "mcp.json" {
