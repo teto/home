@@ -29,10 +29,9 @@ let
         }
       )
       (
-        lib.filterAttrs (
-
+        lib.filterAttrs 
           enable
-        ) flakeSelf.nixosConfigurations
+          flakeSelf.nixosConfigurations
       );
 in
 
@@ -40,6 +39,9 @@ in
   imports = [
     # flakeSelf.homeModules.neovim
   ];
+
+  home.stateVersion = "26.11";
+
 
   # to generate ssh config file for the nix builder
   programs.ssh = {
