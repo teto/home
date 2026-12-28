@@ -16,7 +16,8 @@
     docling-serve.url = "github:docling-project/docling-serve";
     docling-serve.flake = false;
 
-    nixbot.url = "github:Mic92/nixbot";
+    # numtide:nix-eval-jobs-2.36
+    nixbot.url = "github:Mic92/nixbot?ref=pull/334/head";
     nixbot.inputs.nixpkgs.follows = "nixpkgs";
 
     chroncal = {

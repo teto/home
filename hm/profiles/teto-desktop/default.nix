@@ -230,7 +230,6 @@ in
       yamaha-cli
       # flakeSelf.inputs.git-repo-manager.packages.${pkgs.stdenv.hostPlatform.system}.git-repo-manager
 
-      waytator # capture screening
       pkgs.nmap # network scanner
     ];
 

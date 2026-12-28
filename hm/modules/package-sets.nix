@@ -298,7 +298,7 @@ in
           xwayland-satellite # to launch X applications within wayland (and without a full Xwayland ?)
           yt-dlp # to download youtube videos
 
-          waytator # to capture screen videos
+          # waytator # to capture screen videos
 
         ];
 
@@ -343,7 +343,7 @@ in
     })
 
     (mkIf cfg.enableDesktopGUIPackages {
-      home.packages = with pkgs; [
+      home.packages = [
         # vlc
         # pinta # photo editing
         # element-desktop # TODO this should go into nix profile install
