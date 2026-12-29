@@ -149,7 +149,7 @@ in
 
       pkgs.herdr # rust tmux-like for llms
       pkgs.polkit_gnome
-      kodi-teto
+      kodi-teto # to watch tv
       codex # openai agent
       codex-acp # originated from zed-industries, used in avante
 
