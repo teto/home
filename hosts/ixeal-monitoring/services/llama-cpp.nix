@@ -16,6 +16,12 @@ let
     ixeal-spark = "192.168.6.71"; # WSL: its address isn't in its config
   };
 
+  # models clients request by their HF cache name: the router serves them too, but they
+  # aren't in the presets file
+  extraModels = {
+    ixeal-p7 = [ "unsloth/Qwen3.6-35B-A3B-MTP-GGUF:Q8_K_XL" ];
+  };
+
   isLoopback = host: host == "127.0.0.1" || host == "localhost" || host == "::1";
 
   # first static IPv4 address of the host, by interface name
@@ -55,7 +61,7 @@ let
       inherit ip viaNginx vhost;
       host = cfg.networking.hostName;
       address = if viaNginx then "${vhost}:80" else "${ip}:${toString settings.port}";
-      models = modelsOf settings.models-preset;
+      models = lib.unique (modelsOf settings.models-preset ++ extraModels.${name} or [ ]);
     };
 
   servers = lib.mapAttrsToList mkServer scrapedHosts;

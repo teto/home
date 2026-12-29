@@ -1,6 +1,6 @@
 # Reverse proxy for the services of the monitoring host.
 # The *.monitoring.ixeal.local names must resolve to this machine on the LAN DNS (192.168.6.60).
-{ config, ... }:
+{ config, flakeSelf, ... }:
 let
   fqdn = config.networking.fqdnOrHostName;
 
@@ -10,11 +10,16 @@ let
   ];
 in
 {
+  imports = [ flakeSelf.nixosModules.nginx ];
+
   services.nginx = {
     enable = true;
     recommendedProxySettings = true; # Host, X-Forwarded-*, etc.
     recommendedOptimisation = true;
     recommendedGzipSettings = true;
+
+    # error page for unknown names, instead of the first virtual host
+    addCatchAllPage = true;
 
     virtualHosts.grafana = {
       serverAliases = mkServerAliases "grafana";

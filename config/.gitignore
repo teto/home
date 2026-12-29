@@ -218,13 +218,15 @@ nushell/
 nvim-qt/nvim-qt.conf
 nvim-qt/window-geometry.conf
 nwg-pin-cache
+# does it need really ?
+# generated
 opensnitch/
+ortie/
 paperlib/
 pavucontrol.ini
 pcmanfm/default/pcmanfm.conf
 pdfcpu/config.yml
 pgcli/log
-# generated
 python_keyring
 pywalfox/config.json
 qimgv/
@@ -251,7 +253,6 @@ syncthing/
 sysd-manager/
 systemd/user.conf
 tagaini.net/
-# does it need really ?
 terminfo/x/xterm-kitty/x/xterm-kitty
 termusic/
 tmuxai/
@@ -270,7 +271,7 @@ window-geometry.conf
 xarchiver/xarchiverrc
 xdg-desktop-portal-kderc
 xdg-desktop-portal/
+yamaha-cli/
 ymuse/
 zed/
-yamaha-cli/
 zoomus.conf

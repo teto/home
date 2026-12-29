@@ -1,9 +1,13 @@
-{ config, ... }:
+{ flakeSelf, config, ... }:
 let
   # Redis used by the Ray engine for task state, results and progress updates
   redisPort = 6380;
 in
 {
+  imports = [
+      flakeSelf.nixosProfiles.docling-serve
+  ];
+
   services.docling-serve = {
 
     enable = true;
@@ -26,6 +30,7 @@ in
     };
   };
 
+  # we need a redis for it what !
   services.redis.servers.docling-serve = {
     enable = true;
     bind = "127.0.0.1";
@@ -35,5 +40,7 @@ in
   systemd.services.docling-serve = {
     requires = [ "redis-docling-serve.service" ];
     after = [ "redis-docling-serve.service" ];
+    # mails tetos.server.notificationEmail, see nixos/modules/tetos.nix
+    onFailure = [ "send-mail-to-teto@%n-failure.service" ];
   };
 }

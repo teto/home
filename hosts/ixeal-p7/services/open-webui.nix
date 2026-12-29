@@ -9,13 +9,32 @@
 
   Open WebUI offers each MCP tool to the model as <server ID>_<tool name>
 */
-{ config, secrets, ... }:
+{
+  config,
+  pkgs,
+  secrets,
+  ...
+}:
 let 
   oiUrl = "http://open-webui.p7.ixeal.local";
 in
 {
   services.open-webui = {
     enable = true;
+
+    # open-webui 0.14.3 imports HTTPX2ClientInstrumentor, which only exists since
+    # opentelemetry-python-contrib 0.65b0 while nixpkgs still has 0.64b0: it crashes on startup when ENABLE_OTEL is set.
+    # Only the tracing of httpx2 requests is lost.
+    # TODO remove once nixpkgs has opentelemetry-instrumentation >= 0.65b0
+    # package = pkgs.open-webui.overridePythonAttrs (old: {
+    #   postPatch = (old.postPatch or "") + ''
+    #     sed -i \
+    #       -e '/^    HTTPX2ClientInstrumentor,$/d' \
+    #       -e '/^        HTTPX2ClientInstrumentor()/,/^        )$/d' \
+    #       backend/open_webui/utils/telemetry/instrumentors.py
+    #   '';
+    # });
+
     openFirewall = true;
     host = "0.0.0.0";
     # port = 8080;

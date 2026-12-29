@@ -5,6 +5,9 @@
 {
   pkgs,
   flakeSelf,
+  secrets,
+  lib,
+  withSecrets,
   ...
 }:
 {
@@ -20,6 +23,7 @@
 
     ./services/grafana.nix
     ./services/otlp.nix
+    ./services/smtp.nix
     ./services/openssh.nix
     ./services/nginx.nix
     ./services/uptime-kuma.nix
@@ -30,6 +34,9 @@
   ];
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  security.pki.certificates = lib.optionals withSecrets [ secrets.ixeal.caCert ];
+
 
   tetos = {
     withSecrets = true;

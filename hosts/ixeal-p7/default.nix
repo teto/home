@@ -42,7 +42,6 @@
     # does it need an enable ?
     # ./services/vllm.nix
     # ../wsl/services/open-webui.nix
-    flakeSelf.nixosProfiles.docling-serve
     ../wsl/services/openssh.nix
 
     ./hardware.nix
