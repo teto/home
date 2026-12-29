@@ -93,6 +93,10 @@ in
       # to avoid bringing down other processes
       MemoryMax="24GB";
 
+      # also triggers when the service gets OOM-killed
+      Restart = "on-failure";
+      RestartSec = "30s";
+
 
     };
 }
