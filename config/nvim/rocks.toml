@@ -116,7 +116,9 @@ nvim-treesitter-context = "1.0.0"
 "grug-far.nvim"= "1.6.78"
 "yazi.nvim"= "14.0.2"
 "quicker.nvim" = "1.5.1"
-"feed.nvim" = "2.19.2"
+
+# installed via vim.pack
+# "feed.nvim" = "2.19.2"
 
 [plugins."hacker.nvim"]
 git = "letieu/hacker.nvim"

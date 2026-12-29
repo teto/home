@@ -126,6 +126,24 @@ in
     };
   };
 
+  # Sends a mail once a store path is available in a nix binary cache
+  # systemctl start --no-block wait-cache@<hash of the store path>
+  services."wait-cache@" = {
+    description = "Wait for %i to appear in a nix binary cache";
+    path = [ pkgs.curl ];
+    serviceConfig = {
+      # with oneshot, a manual stop counts as a failure rather than a success
+      Type = "oneshot";
+      User = "teto";
+      ExecStart = "${lib.getExe pkgs.wait-cache} %i";
+    };
+
+    unitConfig = {
+      OnSuccess = "send-mail-to-teto@%n-success.service";
+      OnFailure = "send-mail-to-teto@%n-failure.service";
+    };
+  };
+
   services.restic-backups-immich-db-to-backblaze =
     lib.mkIf (config.services.restic.backups ? immich-db-to-backblaze)
       {
