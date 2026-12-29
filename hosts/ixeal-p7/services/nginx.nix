@@ -1,6 +1,6 @@
 # Reverse proxy for the services of p7.
 # The *.p7.ixeal.local names must resolve to 192.168.6.70 on the LAN DNS (192.168.6.60).
-{ config, ... }:
+{ config, flakeSelf, ... }:
 let
   llamaPort = config.services.llama-cpp.settings.port;
   openWebuiPort = config.services.open-webui.port;
@@ -23,6 +23,8 @@ let
 
 in
 {
+  imports = [ flakeSelf.nixosModules.nginx ];
+
   services.nginx = {
     enable = true;
     recommendedProxySettings = true; # Host, X-Forwarded-*, etc.
@@ -31,6 +33,9 @@ in
 
     # uploads of models/documents through open-webui and big prompts to llama
     clientMaxBodySize = "512m";
+
+    # error page for unknown names, instead of the first virtual host
+    addCatchAllPage = true;
 
     virtualHosts.llamacpp = {
       serverAliases = mkServerAliases "llama";
