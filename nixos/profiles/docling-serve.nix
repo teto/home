@@ -66,7 +66,7 @@ in
       DOCLING_SERVE_ENABLE_REMOTE_SERVICES = "True";
       inherit DOCLING_SERVE_CONFIG_FILE;
       # to help debug
-      RAY_LOG_TO_STDERR="1";
+      # RAY_LOG_TO_STDERR="1";
 
     };
   };
@@ -81,10 +81,11 @@ in
       ExecStart = lib.mkForce "${pythonEnv.interpreter} -m docling_serve run --host \"${cfg.host}\" --port ${toString cfg.port} --enable-ui";
 
       # could replace Exec with --enable-ui
+      # this should have been upstreamed by now
       DeviceAllow = [
-        "char-nvidia rw" # major 195: /dev/nvidia0, nvidiactl, nvidia-modeset
-        "char-nvidia-uvm rw" # CUDA unified memory, required by torch
-        "char-nvidia-caps rw"
+      #   "char-nvidia rw" # major 195: /dev/nvidia0, nvidiactl, nvidia-modeset
+      #   "char-nvidia-uvm rw" # CUDA unified memory, required by torch
+      #   "char-nvidia-caps rw"
         "/dev/dxg rw" # WSL2 GPU paravirtualization (DirectX kernel interface)
       ];
       # PrivateUsers remaps uids, which can break access to the driver nodes
