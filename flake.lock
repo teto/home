@@ -1227,11 +1227,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796585496,
-        "narHash": "sha256-1vsGVaiHb706du1pIRyUWgo1xp2PlbEd2oQJ7q0cZ9U=",
+        "lastModified": 1798497708,
+        "narHash": "sha256-kc/gtLqnWjpd5PJ1Nvlp6javJkvZqwNJIYJ7GM4lMU4=",
         "owner": "idursun",
         "repo": "jjui",
-        "rev": "4bf796430976958fc4eade84709b3265967c31fa",
+        "rev": "36ae4e8bfd4a24092431d37aa9c46b08bbf1262a",
         "type": "github"
       },
       "original": {
