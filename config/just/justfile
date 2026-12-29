@@ -112,7 +112,7 @@ switch:
          --override-input hm {{ HM_REPO }}
 
 # builds everything on remote
-switch-remote: (nixos-rebuild "switch" "--option builders \"$TETOS_BUILDER_NIXCOMMUNITY\" -j0")
+switch-remote: (nixos-rebuild "switch" "--option builders \"$NB_NIXCOMMUNITY\" -j0")
 
 rollback: (nixos-rebuild "switch" "--rollback")
 

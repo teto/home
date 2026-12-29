@@ -83,9 +83,9 @@ in
     yr = "yazi ./result";
     # js = "just -g switch";
 
-    n1 = ''nix develop --option builders "$TETOS_BUILDER_NIXCOMMUNITY" -j0'';
+    n1 = ''nix develop --option builders "$NB_NIXCOMMUNITY" -j0'';
     n2 = ''nix develop --option builders "$TETOS_1" -j0'';
-    nr1 = ''nix run --option builders "$TETOS_BUILDER_NIXCOMMUNITY" -j0'';
+    nr1 = ''nix run --option builders "$NB_NIXCOMMUNITY" -j0'';
     nr2 = ''nix run --option builders "$TETOS_1" -j0'';
 
     # fren = "trans -from fr -to en ";
@@ -159,7 +159,7 @@ in
       # command "nh" ou bien nixos- ?
       # name = "tetos-sw";
       setCursor = true;
-      expansion = ''nh os switch --continue-on-activation-failure ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs --override-input hm ~/hm #% --option builders "$TETOS_BUILDER_JEDHA" -j0 '';
+      expansion = ''nh os switch --continue-on-activation-failure ~/home -- --keep-going --override-input nixpkgs ~/nixpkgs --override-input hm ~/hm #% --option builders "$NB_JEDHA" -j0 '';
 
     };
     # tetos-sw-remote = {

@@ -28,12 +28,12 @@ let
     };
   };
 
-  # TETOS_BUILDER_<HOSTNAME> for every nixos host with tetos.remoteBuilder enabled
+  # NB_<HOSTNAME> for every nixos host with tetos.remoteBuilder enabled
   remoteBuilderVars =
     lib.mapAttrs'
       (
         name: nixosConf:
-        lib.nameValuePair "TETOS_BUILDER_${lib.toUpper (lib.replaceStrings [ "-" ] [ "_" ] name)}" (
+        lib.nameValuePair "NB_${lib.toUpper (lib.replaceStrings [ "-" ] [ "_" ] name)}" (
           mkRemoteBuilderDesc "3.0" (lib.nixosConfToBuilderAttr (builderOverrides.${name} or { }) nixosConf)
         )
       )
@@ -256,9 +256,9 @@ in
 
     n = "nix develop";
 
-    n1 = ''nix develop --option builders "$TETOS_BUILDER_NIXCOMMUNITY" -j0'';
+    n1 = ''nix develop --option builders "$NB_NIXCOMMUNITY" -j0'';
     n2 = ''nix develop --option builders "$TETOS_1" -j0'';
-    nr1 = ''nix run --option builders "$TETOS_BUILDER_NIXCOMMUNITY" -j0'';
+    nr1 = ''nix run --option builders "$NB_NIXCOMMUNITY" -j0'';
     nr2 = ''nix run --option builders "$TETOS_1" -j0'';
 
     # trans aliases{{{
@@ -292,7 +292,7 @@ in
   }
   // lib.optionalAttrs osConfig.tetos.withSecrets {
 
-    TETOS_BUILDER_NIXCOMMUNITY = builder_nixcommunity;
+    NB_NIXCOMMUNITY = builder_nixcommunity;
     inherit (secrets)
       TAVILY_API_KEY
       FIRECRAWL_API_KEY
