@@ -1,6 +1,8 @@
 {
   config,
   lib,
+  pkgs,
+  secrets,
   ...
 }:
 let
@@ -42,8 +44,47 @@ in
     };
   };
 
-  config = lib.mkIf cfg.allowUpnp {
-    # SSDP discovery probes should target  o
-    networking.firewall.allowedUDPPorts = [ 1900 ];
-  };
+  config = lib.mkMerge [
+    {
+      # @ => systemd template
+      /*
+        <service_name>@<argument>.service
+        %i passes the argument, specially formatted (escaped)
+        %I passes the argument verbatim without escaping
+
+        The script can use:
+        - MONITOR_UNIT
+        - "$MONITOR_SERVICE_RESULT"
+        - "$MONITOR_EXIT_CODE"
+        - "$MONITOR_EXIT_STATUS"
+        - "$MONITOR_INVOCATION_ID"
+      */
+      systemd.services."send-mail-to-teto@" = {
+        description = "Send a mail about the result of %i";
+
+        unitConfig = {
+          # StartLimitIntervalSec = 0;
+          PropagatesStopTo = "";
+          PropagatesReloadTo = "";
+        };
+
+        serviceConfig =
+          let
+            recipient =
+              if cfg.server.notificationEmail != null then cfg.server.notificationEmail else secrets.jakku.email;
+          in
+          {
+            User = "teto"; # to access teto's msmtp config
+            Type = "oneshot";
+            SyslogIdentifier = "notify-%i";
+            ExecStart = ''${lib.getExe pkgs.tetos-send-mail-failure} ${recipient} "${config.networking.hostName}: %i"'';
+          };
+      };
+    }
+
+    (lib.mkIf cfg.allowUpnp {
+      # SSDP discovery probes should target  o
+      networking.firewall.allowedUDPPorts = [ 1900 ];
+    })
+  ];
 }

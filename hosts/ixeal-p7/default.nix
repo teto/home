@@ -21,7 +21,10 @@
     flakeSelf.nixosProfiles.teto
     flakeSelf.nixosModules.tetos # to generate ssh config
 
+    # TODO rename 
     ../wsl/nix.nix
+
+    ./tetos.nix
 
     ./services/llamacpp.nix
     ./services/open-webui.nix

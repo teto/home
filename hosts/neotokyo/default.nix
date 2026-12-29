@@ -122,7 +122,6 @@ in
     flakeSelf.nixosProfiles.server
     flakeSelf.nixosProfiles.nix-daemon
     flakeSelf.nixosProfiles.server
-    flakeSelf.nixosProfiles.systemd-on-failure-service
 
     ./hardware.nix
 
