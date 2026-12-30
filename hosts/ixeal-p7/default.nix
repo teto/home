@@ -28,6 +28,7 @@
 
     ./services/llamacpp.nix
     ./services/open-webui.nix
+    ./services/backup.nix
     ./services/nginx.nix
     ./services/mariadb-mcp.nix
     ./services/sd-server.nix

@@ -4,6 +4,7 @@
   config,
   lib,
   pkgs,
+  secrets,
   ...
 }:
 let
@@ -209,10 +210,9 @@ in
       metrics = true;
       models-preset = presetsFile;
 
-      # enabling MCP without these options triggers an issue:
-      # E srv  server_setup: set --api-key, bind to 127.0.0.1, or pass --allow-unauthenticated-tools on a trusted network
-      # E srv  server_setup: security: server tools, MCP servers or MCP proxy are enabled on a non-loopback address without an API key
-      allow-unauthenticated-tools = true;
+      # nginx exposes this server to the LAN: every endpoint but /health needs this key
+      # ("Authorization: Bearer <key>"). See LoadCredential below.
+      api-key-file = "/run/credentials/llama-cpp.service/api-key";
 
       #
       # "mcp-servers-config" = "${mcpJson}";
@@ -222,5 +222,11 @@ in
       port = 9931;
     };
   };
+
+  # Go through a credential rather than passing the store path to llama-server: it reports its
+  # arguments in /v1/models, and harmonia serves the store to whoever knows a path.
+  systemd.services.llama-cpp.serviceConfig.LoadCredential = [
+    "api-key:${pkgs.writeText "llama-api-key" secrets.accounts.ixeal.p7-llama-api-key}"
+  ];
 
 }

@@ -23,6 +23,7 @@
 
     ./services/grafana.nix
     ./services/otlp.nix
+    ./services/backup-server.nix
     ./services/smtp.nix
     ./services/openssh.nix
     ./services/nginx.nix

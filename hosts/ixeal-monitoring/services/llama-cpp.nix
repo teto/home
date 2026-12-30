@@ -8,7 +8,12 @@
 # In router mode /metrics belongs to each model: GET /metrics?model=<name>. Without autoload=false,
 # every scrape would load the model, so each model is a target scraped with autoload=false:
 # a model that isn't loaded answers 400, and its `up` is 0 (it doubles as a "loaded" indicator).
-{ lib, flakeSelf, ... }:
+{
+  lib,
+  flakeSelf,
+  secrets,
+  ...
+}:
 let
   # nixosConfigurations to scrape, and their LAN address when their config doesn't hold it
   scrapedHosts = {
@@ -20,6 +25,11 @@ let
   # aren't in the presets file
   extraModels = {
     ixeal-p7 = [ "unsloth/Qwen3.6-35B-A3B-MTP-GGUF:Q8_K_XL" ];
+  };
+
+  # keys of the servers that require one
+  apiKeys = {
+    ixeal-p7 = secrets.accounts.ixeal.p7-llama-api-key;
   };
 
   isLoopback = host: host == "127.0.0.1" || host == "localhost" || host == "::1";
@@ -58,7 +68,8 @@ let
       vhost = lib.head cfg.services.nginx.virtualHosts.llamacpp.serverAliases;
     in
     {
-      inherit ip viaNginx vhost;
+      inherit name ip viaNginx vhost;
+      apiKey = apiKeys.${name} or null;
       host = cfg.networking.hostName;
       address = if viaNginx then "${vhost}:80" else "${ip}:${toString settings.port}";
       models = lib.unique (modelsOf settings.models-preset ++ extraModels.${name} or [ ]);
@@ -72,23 +83,27 @@ in
     map (s: { ${s.ip} = [ s.vhost ]; }) (lib.filter (s: s.viaNginx) servers)
   );
 
-  services.prometheus.scrapeConfigs = [
+  # one job per server, as credentials are set per job
+  services.prometheus.scrapeConfigs = map (
+    s:
     {
-      job_name = "llama-cpp";
+      job_name = "llama-cpp-${s.name}";
       metrics_path = "/metrics";
       params.autoload = [ "false" ];
       scrape_interval = "15s";
-      static_configs = lib.concatMap (
-        s:
-        map (model: {
-          targets = [ s.address ];
-          labels = {
-            inherit (s) host;
-            inherit model;
-          };
-        }) s.models
-      ) servers;
+      static_configs = map (model: {
+        targets = [ s.address ];
+        labels = {
+          inherit (s) host;
+          inherit model;
+        };
+      }) s.models;
       relabel_configs = [
+        {
+          # keep a single job label for all the servers
+          target_label = "job";
+          replacement = "llama-cpp";
+        }
         {
           # pass the target's model label as the ?model= query parameter
           source_labels = [ "model" ];
@@ -105,5 +120,8 @@ in
         }
       ];
     }
-  ];
+    // lib.optionalAttrs (s.apiKey != null) {
+      authorization.credentials = s.apiKey;
+    }
+  ) servers;
 }

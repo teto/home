@@ -8,7 +8,7 @@
 
   environment.systemPackages = with pkgs; [
     i3lock-fancy
-    mupdf.bin # evince does better too
+    # mupdf.bin # evince does better too
     rofi
     xautolock
     xorg.xkill

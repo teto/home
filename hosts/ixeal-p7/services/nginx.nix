@@ -29,7 +29,12 @@ let
   # Browsers only expose crypto.randomUUID and WebGPU over https/localhost, we serve plain http:
   # polyfill the former (needed to open files), disable the OCR which depends on the latter.
   doclangViewerConfig = pkgs.writeText "doclang-viewer-config.js" ''
-    window.DOCLANG_CONFIG = { features: { "editing.ocr": "never" } };
+    window.DOCLANG_CONFIG = {
+      features: {
+        "editing.ocr": "never",
+        demo: "off", // don't open the samples on launch, users can still enable it in the settings
+      },
+    };
 
     if (!crypto.randomUUID) {
       crypto.randomUUID = () =>
