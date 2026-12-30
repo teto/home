@@ -1,21 +1,16 @@
 # Outgoing mail for the services of this host: Postfix on loopback, no authentication needed,
-# relaying to Microsoft 365. It receives no mail from the network.
+# relaying to Brevo. It receives no mail from the network.
 #
-#   Grafana, Uptime Kuma, sendmail --> 127.0.0.1:25 --> smtp.office365.com:587
+#   Grafana, Uptime Kuma, Gatus, sendmail --> 127.0.0.1:25 --> smtp-relay.brevo.com:587
 #
 # The relay is needed because outgoing port 25 is blocked on this network.
 #
-# One-time setup (in bash, fish has no heredocs): store the mailbox credentials on this host, outside the Nix store
-# (USER is the mailbox, which must have "Authenticated SMTP" enabled in Microsoft 365):
-#   sudo install -m 600 /dev/stdin /etc/postfix-relay-credentials <<'EOF'
-#   [smtp.office365.com]:587 USER:PASSWORD
-#   EOF
-#   sudo systemctl reload postfix && sudo postqueue -f
-# Until then, mails stay in the queue (`mailq`), up to 5 days.
+# The sender (the mailbox below) must be a verified sender, or belong to an authenticated domain, in Brevo.
+# The credentials come from secrets.ixeal, so they end up in the Nix store, readable by the users of this host.
+# When the relay refuses a mail temporarily, it stays in the queue (`mailq`), up to 5 days.
 #
 # Uptime Kuma: add an "Email (SMTP)" notification in the web UI with host 127.0.0.1, port 25,
 # no username/password, and the mailbox as the "From" address.
-# https://support.microsoft.com/en-us/outlook/pop-imap-and-smtp-settings-for-outlook-com
 {
   config,
   lib,
@@ -25,9 +20,13 @@
 }:
 let
   mailbox = secrets.accounts.mail.ixeal.address;
-  relay = "[smtp.office365.com]:587";
+  relay = "[smtp-relay.brevo.com]:587";
 
-  # Microsoft 365 refuses senders other than the mailbox: rewrite this host's local addresses
+  relayCredentials = pkgs.writeText "postfix-relay-credentials" ''
+    ${relay} ${secrets.ixeal.brevo-username}:${secrets.ixeal.brevo-smtp-key}
+  '';
+
+  # Brevo only accepts verified senders: rewrite this host's local addresses
   # (root@monitoring.ixeal.local...). Recipients elsewhere are left alone.
   genericMap = pkgs.writeText "postfix-generic" ''
     /@${lib.escapeRegex config.networking.hostName}(${lib.escapeRegex ".${config.networking.domain}"})?$/ ${mailbox}
@@ -51,7 +50,7 @@ in
       smtp_sasl_auth_enable = true;
       smtp_sasl_security_options = "noanonymous";
       # texthash: plain text file, no need to run postmap
-      smtp_sasl_password_maps = "texthash:/etc/postfix-relay-credentials";
+      smtp_sasl_password_maps = "texthash:${relayCredentials}";
       smtp_generic_maps = "regexp:${genericMap}";
     };
   };
