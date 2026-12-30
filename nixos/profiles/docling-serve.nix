@@ -92,7 +92,7 @@ in
       PrivateUsers = lib.mkForce false;
 
       # to avoid bringing down other processes
-      MemoryMax="24GB";
+      MemoryMax = "24G";
 
       # also triggers when the service gets OOM-killed
       Restart = "on-failure";
