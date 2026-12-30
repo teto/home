@@ -1,4 +1,10 @@
 
+* segler 
+
+  segler page ~/ixeal/viewer/assets/2501.17887.dclx
+
+* doclang-viewer tips
+
 http://localhost:8123/?sample=2501.17887&demo=off&panes=markup,preview&preview=flowing&markup=raw
 
 ┌──────────┬───────────────────────┐
