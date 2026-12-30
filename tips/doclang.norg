@@ -1,0 +1,14 @@
+
+http://localhost:8123/?sample=2501.17887&demo=off&panes=markup,preview&preview=flowing&markup=raw
+
+┌──────────┬───────────────────────┐
+│  Value   │         Pane          │
+├──────────┼───────────────────────┤
+│ files    │ file list             │
+├──────────┼───────────────────────┤
+│ original │ original page images  │
+├──────────┼───────────────────────┤
+│ markup   │ DocLang source/editor │
+├──────────┼───────────────────────┤
+│ preview  │ rendered preview      │
+└──────────┴───────────────────────┘
