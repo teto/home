@@ -189,6 +189,13 @@ in
             };
             command = "floating enable, move position center, focus";
           }
+          {
+            # noctalia settings window opens tiny by default
+            criteria = {
+              app_id = "^dev\\.noctalia\\.Noctalia$";
+            };
+            command = "floating enable, resize set width 80 ppt height 80 ppt, move position center";
+          }
           #  {
           #   criteria = { app_id = "xdg-desktop-portal-gtk"; };
           #   command = "floating enable";

@@ -28,6 +28,7 @@ in
   imports = [
     flakeSelf.homeProfiles.neovim
     flakeSelf.homeProfiles.common
+    flakeSelf.homeProfiles.tmux
     flakeSelf.homeProfiles.bash
     flakeSelf.homeProfiles.teto-aliases
     flakeSelf.homeProfiles.readline
@@ -56,7 +57,9 @@ in
       enable = true;
       # TODO send a mail
       on-branch-advance-cmd = lib.optionalDrvAttr withSecrets (
-        lib.nixpkgsMonitorEmailNotifier "${user}+neotokyo@${domain}" secrets.users.teto.email
+        "${pkgs.notify-nixpkgs-advancement} ${user}+neotokyo@${domain} ${secrets.users.teto.email}"
+
+        # lib.nixpkgsMonitorEmailNotifier "${user}+neotokyo@${domain}" secrets.users.teto.email
       );
       monitorCommand = "${lib.getExe pkgs.git-branch-monitor}";
     };
@@ -68,6 +71,8 @@ in
   programs.msmtp.enable = true;
 
   programs.yt-dlp.enable = true;
+
+
 
   programs.neovim = {
     enableFzfLua = true;

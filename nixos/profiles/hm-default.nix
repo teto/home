@@ -37,6 +37,7 @@
     flakeSelf.homeModules.flyline
     flakeSelf.homeModules.fzf
     flakeSelf.homeModules.less
+    flakeSelf.homeModules.tmux
     flakeSelf.homeModules.nvimpager
     flakeSelf.homeModules.neovim
     flakeSelf.homeModules.package-sets

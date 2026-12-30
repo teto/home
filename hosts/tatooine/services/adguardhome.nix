@@ -5,6 +5,7 @@
     flakeSelf.nixosProfiles.adguardhome
   ];
 
+  # replaced by the local pdns-recursor, which also listens on :53
   enable = true;
 
   settings = {

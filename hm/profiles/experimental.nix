@@ -1,9 +1,16 @@
 {
-  pkgs,
-  flakeSelf,
+  # pkgs,
+  # flakeSelf,
   ...
 }:
 {
+
+  programs.oyui.enable = true;
+
+  programs.dux-calendar.enable = true;
+
+
+  programs.scooter.enable = true;
 
   # wayland.windowManager.niri = {
   #   enable = true;

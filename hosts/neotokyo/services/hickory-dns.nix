@@ -3,13 +3,34 @@
 
   - "@" is the zone’s root
   - "IN" means "INTERNET"
+
+  dns server serving hosts inside the VPN
 */
 {
   pkgs,
   secrets,
   config,
+  lib,
   ...
 }:
+let 
+  # 10.100.0.1
+  jakkuIp = lib.wireguard.mkPeerIp lib.wireguard.serverPeer.id;
+
+  # One authoritative zone per `zone` used in lib.wireguard.vpnHosts (e.g. "vpn", "vps")
+  vpnZones = lib.mapAttrsToList (zone: records: {
+    inherit zone;
+    zone_type = "Primary";
+    file = pkgs.writeText "${zone}.zone" ''
+      $ORIGIN ${zone}.
+      $TTL 300
+      @ IN SOA ns.${zone}. hostmaster.${zone}. (1 3600 600 86400 300)
+      @ IN NS ns.${zone}.
+      ns IN A ${jakkuIp}
+      ${lib.concatMapStringsSep "\n" (h: "${h.name} IN A ${h.ip}") records}
+    '';
+  }) (lib.groupBy (h: h.zone) lib.wireguard.vpnHosts);
+in
 {
   enable = true;
 
@@ -17,15 +38,13 @@
   validateConfig = true;
 
   settings = {
-    # Bind separately from systemd-resolved's 127.0.0.53 stub.
-    # listen_addrs_ipv4 = [
-    #   # "127.0.0.1"
-    #   # unbinding conflicts with resolved ?
-    #   # "0.0.0.0"
-    #   # routerIp
-    # ];
-    # listen_addrs_ipv6 = [ ];
-    listen_port = 153;
+    # Only reachable from the wireguard VPN; this also keeps clear of
+    # systemd-resolved's 127.0.0.53 stub.
+    # wg must be up before hickory starts, see systemd.services.hickory-dns in ../default.nix
+    listen_addrs_ipv4 = [ jakkuIp ];
+    listen_addrs_ipv6 = [ ];
+    # we cant change it (at least easily on android)
+    listen_port = 53;
 
     # With only an allow list, every other client is refused
     # allow_networks = [
@@ -42,6 +61,10 @@
     # [[zones.stores]]
     # type = "recursor"
     # roots = "default/root.zone"
+
+
+    #     invalid blocklist entry ' '; skipping entry
+    # 2026-12-28 01:53 hickory-dns[740]: 2026-12-28T01:53:02.342360Z  WARN hickory_server::store::blocklist: invalid blocklist entry 'ff02::3 ip6-allhosts'; skipping
     zones = [
 
       # use stevenblack-blocklist
@@ -106,6 +129,14 @@
             let
 
               # use @ to refer to current thanks to $ORIGIN
+              # TODO add only private addresses )jellyfin
+
+              # TODO restore them on gandi
+                  # blog           CNAME   ${name}.
+                  # www            CNAME   ${name}.
+                  # nixbot         CNAME   ${name}.
+                  # status         CNAME   ${name}.
+                  # cache          CNAME   ${name}.
               genZone =
                 name:
                 pkgs.writeText "${name}.zone" ''
@@ -115,11 +146,9 @@
                   @ IN NS ns.${name}.
                   @  IN A ${secrets.jakku.ipv4}
 
-                  blog           CNAME   ${name}.
-                  www            CNAME   ${name}.
-                  nixbot         CNAME   ${name}.
-                  status         CNAME   ${name}.
-                  cache          CNAME   ${name}.
+
+                  immich         A       ${jakkuIp}
+
                 '';
               # @               SRV     .
 
@@ -130,9 +159,11 @@
               # @ IN CNAME faster-whisper.jedha.home. jedha.home.
 
             in
-            genZone fqdn;
+              # not a 
+              genZone fqdn;
         }
       )
-    ];
+    ]
+    ++ vpnZones;
   };
 }

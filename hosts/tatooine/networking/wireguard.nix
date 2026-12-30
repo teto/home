@@ -1,6 +1,6 @@
 /*
   https://wiki.nixos.org/wiki/WireGuard
-  sudo networkctl up wg0
+  sudo networkctl up wg
 */
 {
   config,
@@ -11,6 +11,7 @@
   ...
 }:
 lib.optionalAttrs withSecrets {
+  # networking.wireguard.useNetworkd
   # replaced by tetos.wireguard
   #   # enable = false;
   #   interfaces = {

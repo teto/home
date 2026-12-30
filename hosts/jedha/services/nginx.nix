@@ -32,7 +32,7 @@ in
   statusPage = true;
 
   # doesn't work properly ?
-  validateConfigFile = true;
+  checkConfig.enable = true;
 
   logError = "stderr";
 

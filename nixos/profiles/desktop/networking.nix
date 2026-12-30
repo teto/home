@@ -42,26 +42,13 @@
 
     # logLevel = "TRACE";
     plugins = [ pkgs.networkmanager-openvpn ];
-
-    # can prevent switch
-    #   ensureProfiles = {
-    #   environmentFiles = [ "/etc/NetworkManager/vpn.env" ];
-    #   profiles.work-vpn = {
-    #     connection = {
-    #       id = "ixeal-declarative-vpn";
-    #       type = "vpn";
-    #       autoconnect = false;
-    #     };
-    #     vpn = {
-    #       service-type = "org.freedesktop.NetworkManager.openvpn";
-    #       # Add OpenVPN properties here if you want to define them directly.
-    #     };
-    #   };
-    # };
+    # the ixeal VPN now lives in ../ixeal/openvpn.nix (openvpn-ixeal.service)
   };
 
   # add wireguard peers
-  extraHosts = lib.wireguard.vpnHosts;
+  # should be obtained from network now
+  # todo add separate DHCP on router
+  # extraHosts = lib.wireguard.vpnHostsFile;
 
   # apparently the recommended backend
   nftables.enable = true;

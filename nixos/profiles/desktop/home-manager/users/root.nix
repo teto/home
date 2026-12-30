@@ -10,6 +10,16 @@ let
   # only do it for builders like jedha / jakku ? get hostname as key ?
   # aka do they have harmonia enabled ?
   hostsConfigs =
+    let
+      # predicate that decides whether we want the nix-daemon to access that host
+      enable =
+        _: nixosCfg:
+
+        nixosCfg.config.services.harmonia.cache.enable
+        || nixosCfg.config.services.harmonia.cache.enable
+        || nixosCfg.config.tetos.remoteBuilder;
+
+    in
     lib.mapAttrs
       (
         _: nixosCfg:
@@ -19,10 +29,9 @@ let
         }
       )
       (
-        lib.filterAttrs (
-          _: nixosCfg:
-          nixosCfg.config.services.harmonia.cache.enable || nixosCfg.config.services.harmonia.cache.enable
-        ) flakeSelf.nixosConfigurations
+        lib.filterAttrs 
+          enable
+          flakeSelf.nixosConfigurations
       );
 in
 
@@ -31,7 +40,8 @@ in
     # flakeSelf.homeModules.neovim
   ];
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
+
 
   # to generate ssh config file for the nix builder
   programs.ssh = {

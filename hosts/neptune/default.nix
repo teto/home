@@ -41,13 +41,14 @@
   };
 
   networking.hostName = "neptune"; # Define your hostname.
-  networking.domain = null;
+  networking.domain = "home"; # livebox advertises .home it seems
 
   # Pick only one of the below networking options.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
   networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
 
   # This host has no WireGuard peer identity or private key configured.
+  tetos.withSecrets = lib.mkForce false;
   tetos.wireguard.enable = lib.mkForce false;
 
   # Set your time zone.
@@ -58,12 +59,22 @@
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Select internationalisation properties.
-  # i18n.defaultLocale = "en_US.UTF-8";
+  i18n.defaultLocale = "fr_FR.UTF-8";
+  i18n.supportedLocales = [
+    "fr_FR.UTF-8/UTF-8"
+    "en_US.UTF-8/UTF-8"
+    "ja_JP.UTF-8/UTF-8"
+  ];
   # console = {
   #   font = "Lat2-Terminus16";
   #   keyMap = "us";
   #   useXkbConfig = true; # use xkb.options in tty.
   # };
+
+
+  programs.obs-studio = {
+    enable = true;
+  };
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
@@ -106,10 +117,12 @@
         "ic2"
       ];
 
+
       # Enable ‘sudo’ for the user.
       packages = with pkgs; [
         tree
         btop
+        systemctl-tui
       ];
     };
 
@@ -121,12 +134,38 @@
   home-manager.users = {
     mama = {
       imports = [
+        flakeSelf.homeModules.firefox
         flakeSelf.homeProfiles.yazi
         flakeSelf.homeProfiles.teto-zsh
         flakeSelf.homeProfiles.teto-aliases
         flakeSelf.homeProfiles.bash
+
+        flakeSelf.homeProfiles.fish
       ];
       package-sets.enableOfficePackages = true;
+
+      programs.firefox = {
+        enable = true;
+        languagePacks = [
+          "fr-FR"
+          "jp-JP"
+          "en-US"
+          # 5840
+        ];
+
+        # make French the UI language (French first, English as a fallback)
+        # preferences."intl.locale.requested" = "fr,en-US";
+        profiles.default = {
+
+          path = "6rmj62er.default";
+
+          settings = {
+            "intl.locale.requested" = "fr,en-US";
+          };
+        };
+
+      };
+
 
       i18n = {
         # "en_US.UTF-8/UTF-8"
@@ -145,7 +184,7 @@
 
       };
 
-      home.stateVersion = "26.05";
+      home.stateVersion = "26.11";
 
     };
 
@@ -159,6 +198,7 @@
 
         # use teto-fish ?
         flakeSelf.homeProfiles.teto-zsh
+        flakeSelf.homeProfiles.fish
 
         # flakeSelf.homeProfiles.teto-desktop
       ];
@@ -168,7 +208,9 @@
         # musicDirectory = "/mnt/ext/music";
 
       };
-      home.stateVersion = "26.05";
+      home.stateVersion = "26.11";
+
+      programs.fish.enable = true;
     };
   };
 
@@ -183,8 +225,6 @@
   };
 
   services.gnome.games.enable = true;
-
-  programs.firefox.enable = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).

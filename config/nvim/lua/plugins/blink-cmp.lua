@@ -22,6 +22,28 @@ local opts = {
     -- your own keymap.
     keymap = {
         preset = 'default',
+        ['<Up>'] = { 'select_prev', 'fallback' },
+        ['<Down>'] = { 'select_next', 'fallback' },
+
+        -- disable a keymap from the preset
+        -- ['<C-e>'] = false, -- or {}
+
+        -- else it hijacks digraphs !!
+        ['<C-k>'] = false, -- or {}
+
+        -- show with a list of providers
+        ['<C-space>'] = {
+            function(cmp)
+                cmp.show({ providers = { 'snippets' } })
+            end,
+        },
+
+        -- recursive file completion (fd) below the cwd
+        ['<C-x><C-f>'] = {
+            function(cmp)
+                return cmp.show({ providers = { 'files' } })
+            end,
+        },
     },
     cmdline = {
         -- disable in cmdline
@@ -224,6 +246,10 @@ local opts = {
             -- lua = { inherit_defaults = true, 'lazydev' }
         },
         providers = {
+            files = {
+                name = 'Files',
+                module = 'teto.blink_files',
+            },
             -- orgmode = {
             --     name = 'Orgmode',
             --     module = 'orgmode.org.autocompletion.blink',

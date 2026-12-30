@@ -38,6 +38,9 @@ lib.optionalAttrs osConfig.tetos.withSecrets {
       };
       noctalia.enable = true;
 
+      # registered in dux-calendar's database on activation (type inferred as "caldav")
+      dux-calendar.enable = true;
+
       pimsync = {
         enable = true;
         # storage can also contain "read_only"

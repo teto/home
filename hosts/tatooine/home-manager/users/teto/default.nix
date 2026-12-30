@@ -1,9 +1,10 @@
 # home-manager specific config from
 {
-  config,
+  # config,
   lib,
   pkgs,
-  withSecrets,
+  dotfilesPath,
+  # withSecrets,
   flakeSelf,
   ...
 }:
@@ -44,6 +45,8 @@ in
     flakeSelf.homeProfiles.wezterm
   ];
 
+  xdg.configHome = "${dotfilesPath}/config";
+
   # programs.memento.enable = true;
   home.stateVersion = "26.05";
 
@@ -62,8 +65,9 @@ in
 
   home.packages = [
     # pkgs.claude-code
-    flakeSelf.inputs.nixos-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.llama-cpp
-    pkgs.batctl # to control battery thresholds
+    # flakeSelf.inputs.nixos-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.llama-cpp
+    # for the manpage at least
+    flakeSelf.inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   package-sets = {

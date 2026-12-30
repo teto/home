@@ -15,6 +15,9 @@ let
     inherit secrets;
   };
   inherit (wgLib) mkPeerIp wgNetwork;
+
+  hasDns = cfg.dns.servers != [ ] || cfg.dns.domains != [ ];
+  inherit (config.networking.wireguard) useNetworkd;
 in
 {
   options = {
@@ -45,6 +48,27 @@ in
         '';
       };
 
+      dns = {
+        servers = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          default = [ ];
+          example = [ "10.100.0.1" ];
+          description = ''
+            DNS servers set on the wireguard link (via systemd-resolved) while it is up.
+          '';
+        };
+
+        domains = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          default = [ ];
+          example = [ "~vpn" ];
+          description = ''
+            Domains set on the wireguard link. Prefix with "~" for routing-only
+            domains (queries for them go to `servers`, but they are not used as search domains).
+          '';
+        };
+      };
+
       # a list of nixosConfigurations ?
       peers = lib.mkOption {
         # NixOS configuration values are module fixpoints.  Treat them as
@@ -59,8 +83,28 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    networking.wireguard.interfaces.wg0 = {
-      # "wg0" is the network interface name. You can name the interface arbitrarily.
+    assertions = [
+      {
+        assertion = hasDns -> config.services.resolved.enable;
+        message = "tetos.wireguard.dns requires services.resolved.enable";
+      }
+    ];
+
+    # networkd backend: the module generates the "40-wg" .network unit, add DNS to it
+    systemd.network.networks."40-wg" = lib.mkIf (hasDns && useNetworkd) {
+      dns = cfg.dns.servers;
+      domains = cfg.dns.domains;
+    };
+
+    networking.wireguard.interfaces.wg = {
+      # scripted backend: set the link DNS once the interface is up
+      # (resolved forgets it on its own when the link disappears)
+      postSetup = lib.mkIf (hasDns && !useNetworkd) ''
+        ${lib.optionalString (cfg.dns.servers != [ ]) "${pkgs.systemd}/bin/resolvectl dns wg ${lib.escapeShellArgs cfg.dns.servers}"}
+        ${lib.optionalString (cfg.dns.domains != [ ]) "${pkgs.systemd}/bin/resolvectl domain wg ${lib.escapeShellArgs cfg.dns.domains}"}
+      '';
+
+      # "wg" is the network interface name, the same on every host.
       # we shall get rid of mkWireguardPeer
       # wg0 = lib.mkWireguardPeer {
       #   inherit (cfg) id publicKey privateKeyFile;
@@ -113,7 +157,8 @@ in
     environment.systemPackages = [ pkgs.wireguard-tools ];
 
     # add wireguard peers
-    networking.extraHosts = lib.wireguard.vpnHosts;
+    # TODO remove count on remote server
+    # networking.extraHosts = lib.wireguard.vpnHostsFile;
 
   };
 }

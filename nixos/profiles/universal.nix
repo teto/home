@@ -24,6 +24,14 @@
 
   boot.tmp.cleanOnBoot = true; # to clean /tmp on reboot
 
+  nix.settings = {
+    preallocate-contents = true;
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+  };
+
   networking.modemmanager.enable = false;
 
   # todo move to package sets
@@ -38,6 +46,7 @@
       fd # replaces 'find'
       ripgrep
       file
+      neovim
     ]);
 
   # TODO it appears in /etc/bashrc !
@@ -78,7 +87,8 @@
   # for nix-shell
   programs.bash = {
     completion.enable = true;
-    shellInit = ''
+    # interactive only: stty fails without a TTY (e.g. `ssh host cmd` run by scp completion)
+    interactiveShellInit = ''
       # set -o vi
 
       # disable flow control see https://unix.stackexchange.com/questions/12107/how-to-unfreeze-after-accidentally-pressing-ctrl-s-in-a-terminal/12108#12108

@@ -1,0 +1,28 @@
+[plugins]
+enabled = [
+    "notfinaldev/youtube-search",
+    "hy4ri/github-notifications",
+    "pozzoo/hassio",
+    "mellotanica/launcher-pass",
+    "fel/ocr",
+    "gabedunn/voxtype",
+    "ismay/sway-mode",
+    "noctalia/bitwarden",
+    "knyrps/nix-search",
+    "ahmedhossamdev/sticky-notes",
+    "remo/noctes",
+    "srounce/systemd",
+    "yocraft/custom-shortcut",
+    "teto/llama",
+    "hy4ri/herdr",
+    "andrewdems/vpn-manager",
+    "vinioli/openvpn3",
+    "pulser/hover-widgets",
+    "alexander/screen-toolkit",
+    "autumn/network-toolkit",
+    "yocraft/qrcode",
+    "rylos/remmina",
+    "tadomika_ari/localcheck"
+]
+
+

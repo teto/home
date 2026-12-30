@@ -1,0 +1,112 @@
+#!/usr/bin/env fish
+# Generate a wg-quick .conf for a peer from tetos/lib/wireguard.nix (mkWgQuickConf)
+# and splice in its private key, which never goes through the nix store.
+#
+#   wg-quick-conf 6 -k phone.key --qr        # show QR code for the phone
+#   wg-quick-conf 6 --genkey -o phone.conf   # new keypair, pubkey printed on stderr
+#   pass show wg/phone | wg-quick-conf 6 -k - --qr
+
+set -l placeholder '@WG_PRIVATE_KEY@'
+
+function print_usage
+    printf '%s\n' \
+        "usage: wg-quick-conf [-k|--key FILE|-] [-g|--genkey] [-d|--dns IP]... [-o|--output FILE] [-q|--qr] [-f|--flake REF] ID" \
+        "" \
+        "  -k, --key FILE   read private key from FILE ('-' for stdin)" \
+        "  -g, --genkey     generate a new private key (update publicKey in wireguard.nix!)" \
+        "  -d, --dns IP     add a DNS entry to [Interface] (repeatable)" \
+        "  -o, --output F   write config to F (mode 600) instead of stdout" \
+        "  -q, --qr         print config as a QR code in the terminal" \
+        "  -f, --flake REF  flake to evaluate (default: \$WG_FLAKE or ~/home)"
+end
+
+argparse h/help 'k/key=' g/genkey 'd/dns=+' 'o/output=' q/qr 'f/flake=' -- $argv
+or begin
+    print_usage >&2
+    exit 1
+end
+
+if set -q _flag_help
+    print_usage
+    exit 0
+end
+
+if test (count $argv) -ne 1; or not string match -qr '^[0-9]+$' -- $argv[1]
+    print_usage >&2
+    exit 1
+end
+set -l id $argv[1]
+
+if set -q _flag_key; and set -q _flag_genkey
+    echo "wg-quick-conf: --key and --genkey are mutually exclusive" >&2
+    exit 1
+end
+if not set -q _flag_key; and not set -q _flag_genkey
+    echo "wg-quick-conf: one of --key or --genkey is required" >&2
+    exit 1
+end
+
+for ip in $_flag_dns
+    if not string match -qr '^[0-9a-fA-F:.]+$' -- $ip
+        echo "wg-quick-conf: invalid DNS address '$ip'" >&2
+        exit 1
+    end
+end
+
+set -l flake ~/home
+set -q WG_FLAKE; and set flake $WG_FLAKE
+set -q _flag_flake; and set flake $_flag_flake
+
+# private key
+set -l privkey
+if set -q _flag_genkey
+    set privkey (wg genkey); or exit 1
+else if test "$_flag_key" = -
+    read -l line; and set privkey $line
+else
+    read privkey <$_flag_key; or exit 1
+end
+set privkey (string trim -- $privkey)
+if not string match -qr '^[A-Za-z0-9+/]{43}=$' -- $privkey
+    echo "wg-quick-conf: private key does not look like a wireguard key" >&2
+    exit 1
+end
+
+set -l pubkey (printf '%s\n' $privkey | wg pubkey); or exit 1
+echo "publicKey = \"$pubkey\"; (id = $id)" >&2
+
+# template from nix; only override dns when given, so mkWgQuickConf's default
+# (neotokyo) applies otherwise. (printf with no args would yield [ "" ])
+set -l dns_arg
+if set -q _flag_dns[1]
+    set dns_arg "dns = [ "(printf '"%s" ' $_flag_dns)"];"
+end
+set -l template (nix eval --raw "$flake#lib.wireguard.mkWgQuickConf" \
+    --apply "f: f { id = $id; $dns_arg }" 2>/dev/null | string collect)
+or begin
+    echo "wg-quick-conf: failed to evaluate $flake#lib.wireguard.mkWgQuickConf" >&2
+    exit 1
+end
+
+if not string match -q "*$placeholder*" -- $template
+    echo "wg-quick-conf: placeholder $placeholder not found in template" >&2
+    exit 1
+end
+
+# literal replacement, no regex/escaping issues with '+' or '/' in keys
+set -l conf (string replace -- $placeholder $privkey $template | string collect)
+
+if set -q _flag_output
+    umask 077
+    printf '%s\n' $conf >$_flag_output; or exit 1
+end
+
+if set -q _flag_qr
+    if command -q qrencode
+        printf '%s\n' $conf | qrencode -t ansiutf8
+    else
+        printf '%s\n' $conf | nix run nixpkgs#qrencode -- -t ansiutf8
+    end
+else if not set -q _flag_output
+    printf '%s\n' $conf
+end

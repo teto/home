@@ -1,0 +1,34 @@
+
+* segler 
+
+  segler page ~/ixeal/viewer/assets/2501.17887.dclx
+
+* doclang-viewer tips
+
+http://localhost:8123/?sample=2501.17887&demo=off&panes=markup,preview&preview=flowing&markup=raw
+
+You can now pass any file address in the URL with a new file parameter:
+
+http://localhost:8123/?file=https://example.com/docs/report.dclx&reveal=text:12
+
+┌──────────┬───────────────────────┐
+│  Value   │         Pane          │
+├──────────┼───────────────────────┤
+│ files    │ file list             │
+├──────────┼───────────────────────┤
+│ original │ original page images  │
+├──────────┼───────────────────────┤
+│ markup   │ DocLang source/editor │
+├──────────┼───────────────────────┤
+│ preview  │ rendered preview      │
+└──────────┴───────────────────────┘
+
+
+  │           Fichier            │                        Contient l'original ?                        │
+├──────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+│ .dclg / .xml (balisage seul) │ Non, seulement le contenu structuré (texte, tableaux, mise en page) │
+├──────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ .dclx (archive ZIP)          │ Seulement si l'outil qui l'a créée l'y a mis
+
+
+  apparemment docling-serve ne garde jamais l'originel

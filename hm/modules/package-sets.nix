@@ -166,16 +166,17 @@ in
           myImagemagick = pkgs.imagemagick.override { ghostscriptSupport = true; };
           # emmylua-ls = flakeSelf.inputs.emmylua.packages.${system}.emmylua_ls; # lua LSP written in rust
           # emmylua-check = flakeSelf.inputs.emmylua.packages.${system}.emmylua_check # lua LSP written in rust
-          inherit (pkgs)
-            emmylua-ls
-            emmylua-check
-            ;
+          # inherit (pkgs)
+          #   emmylua-ls
+          #   emmylua-check
+          #   ;
 
         in
         with pkgs;
+        lib.filter (x: x != null)
         [
-          emmylua-ls
-          emmylua-check
+          # emmylua-ls
+          # emmylua-check
 
           # does noctalia need this ?
           # pkgs.brightnessctl # attempt to draw a bigger cursor pointer in sway
@@ -187,6 +188,7 @@ in
           pkgs.acpi # for acpi -V
           pkgs.ani-cli # to watch anime
 
+          pkgs.lrcget # to download lyrics
           pkgs.qimgv # qt image viewer
           pkgs.ristretto # gtk image viewer
 
@@ -194,7 +196,7 @@ in
 
           # pkgs.termpdfpy # pdf in terminal , kinda broken
           # pkgs.fancy-cat  # zig pdf viewer in terminal (broken(
-          pkgs.meowpdf # rust pdf viewer in terminal
+          (ignoreBroken pkgs.meowpdf) # rust pdf viewer in terminal
 
           # anki          # spaced repetition system
           # hopefully we can remove this from the environment
@@ -206,18 +208,18 @@ in
 
           # borken cos of pymupdf
           # pkgs.kcc # to convert ebooks to remarkable format
-          # pkgs.ncmpcpp # outdated/ replaced by rmpc
 
           pkgs.libva-utils
 
           # take the version from stable ?
-          pkgs.qutebrowser # broken keyboard driven fantastic browser
+          # pkgs.qutebrowser # broken keyboard driven fantastic browser
+          # use luciole ?
           pkgs.nautilus # demande webkit/todo replace by nemo ?
           # mcomix # manga reader
           # pkgs.popcorntime
           pkgs.peaclock # show big clock in terminal
           # gnome.california # fails
-          pkgs.vlc4
+          (ignoreBroken pkgs.vlc4)
           # TODO
           # buku # broken
           # gcalc
@@ -265,7 +267,7 @@ in
           # papis # library manager
           (lib.hiPrio pass-teto) # pass with extensions, override nova's
           pavucontrol
-          pkgs.networkmanagerapplet # should
+          # pkgs.networkmanagerapplet # should
           procs # Rust replacement for 'ps'
           qiv # image viewer doesnt work on wayland, needs adjustements ?
           qtpass
@@ -296,7 +298,7 @@ in
           xwayland-satellite # to launch X applications within wayland (and without a full Xwayland ?)
           yt-dlp # to download youtube videos
 
-          waytator # to capture screen videos
+          # waytator # to capture screen videos
 
         ];
 
@@ -331,7 +333,7 @@ in
         # (lib.ignoreBroken calcure)
         # signal-desktop # installe a la main
         # leafnode dovecot22 dovecot_pigeonhole fetchmail procmail
-        vimiv-qt
+        vimiv-qt  # image viewer ?
         w3m # there are better now
         # mairix mutt msmtp lbdb contacts spamassassin
         # element-desktop # TODO this should go into nix profile install
@@ -341,7 +343,7 @@ in
     })
 
     (mkIf cfg.enableDesktopGUIPackages {
-      home.packages = with pkgs; [
+      home.packages = [
         # vlc
         # pinta # photo editing
         # element-desktop # TODO this should go into nix profile install
@@ -682,7 +684,7 @@ in
         pkgs.cointop # crypto only
         pkgs.gloomberb # bun
         # (lib.ignoreBroken pkgs.wealthfolio) # node
-        pkgs.stonks-cli
+        # (ignoreBroken pkgs.stonks-cli)
         # pkgs.ticker # bof
         # pkgs.mop # bof2
       ];

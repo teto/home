@@ -1,0 +1,8 @@
+# [client-mariadb]
+# init-command="SET SESSION TRANSACTION READ ONLY"
+# can be turned off with
+# SET SESSION TRANSACTION READ WRITE.
+#
+# [mariadb]
+# !include /etc/mysql/extra.cnf
+# !includedir /etc/mysql/conf.d/

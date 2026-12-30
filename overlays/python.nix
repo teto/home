@@ -29,6 +29,10 @@ let
         python3Packages = final;
       };
 
+      qwen-vl-utils = final.callPackage ../by-name/qw/qwen-vl-utils/package.nix {
+        python3Packages = final;
+      };
+
       # kergen = final.callPackage ./pkgs/kergen.nix { };
 
       # mininet-with-man = final.mininet.override ({ withManpage = true; });

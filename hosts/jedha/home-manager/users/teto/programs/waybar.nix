@@ -10,7 +10,7 @@
   ];
 
   programs.waybar = {
-    enable = lib.mkForce false;
+    enable = false;
     settings = {
       mainBar = {
         include = [

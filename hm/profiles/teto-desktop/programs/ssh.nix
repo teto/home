@@ -27,7 +27,9 @@ let
 
   hostsConfigs = lib.flip lib.mapAttrs (lib.filterAttrs (
     name: val:
-    builtins.trace "nixosConfig ssh dest: ${name} has secrets ? ${toString val.config.tetos.withSecrets}" val.config.tetos.withSecrets
+    builtins.trace "nixosConfig ssh dest: ${name} has secrets ? ${toString val.config.tetos.withSecrets}" 
+    true 
+    # val.config.tetos.withSecrets
   ) flakeSelf.nixosConfigurations) genSshConfig;
 
 in

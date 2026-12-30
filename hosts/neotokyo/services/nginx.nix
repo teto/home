@@ -73,7 +73,8 @@ in
 
     # Enable status page reachable from localhost on http://127.0.0.1/nginx_status.
     statusPage = true;
-    validateConfigFile = true;
+    checkConfig.enable = true;
+
 
     logError = "stderr";
     # logError = "syslog:debug";
@@ -156,6 +157,7 @@ in
       // lib.optionalAttrs config.services.immich.enable {
 
         "immich.vps" = {
+
           forceSSL = true;
           enableACME = true;
           # useACMEHost = "immich.vps";
@@ -165,6 +167,9 @@ in
             wgEndpoint
           ];
 
+          serverAliases = [
+            "immich.${fqdn}"
+          ];
           locations."/" = {
             #  echo $server_name;  # Will output the server name defined in the current server block
             proxyPass = "http://localhost:${toString config.services.immich.port}";

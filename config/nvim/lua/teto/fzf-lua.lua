@@ -152,6 +152,10 @@ function M.register_keymaps()
         fzf_lua.live_grep()
     end)
 
+    vim.keymap.set('n', '<Leader>?', function()
+        fzf_lua.live_grep({ cwd = vim.fn.expand('%:p:h') })
+    end, { desc = "Live grep in current file's directory" })
+
     vim.keymap.set('n', '<Leader>k', function()
         -- fzf_lua.lsp_heeeelllp()
     end)

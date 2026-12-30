@@ -1,22 +1,11 @@
+Dans la v5 les overrides de GUI sont dans ~/.local/state/noctalia/settings.toml
+sinon ca charge tous les tomll dans ~/.config/noctalia
 
-Dans la v5 les settings de GUI sont dans ~/.local/state/noctalia/settings.toml
+[include]
+autoload = false
+files = ["profiles/work.toml"]
 
-* "No running instances for "
-
-happens because 
- env QS_CONFIG_PATH= noctalia-shell list --all
-  env QS_CONFIG_PATH= noctalia-shell list --all
-
-  To talk to the currently running instance by id:
-
-  env QS_CONFIG_PATH= noctalia-shell ipc --id zf2y59vet call state all
-
-  Or point the wrapper at the old config path:
-
-  QS_CONFIG_PATH=/nix/store/9rdr08l6lbinkjpjjwjkikh965bij7vp-noctalia-shell-2026-05-04_6b48834/share/noctalia-shell \
-    noctalia-shell ipc call state all
-
-  The durable fix is to restart Noctalia after the Nix update/rebuild so the running process matches your current noctalia-shell wrapper.
+to debug check $XDG_CACHE_HOME/noctalia/noctalia.log
 
 * toggle unicode 
 

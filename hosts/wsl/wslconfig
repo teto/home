@@ -1,0 +1,17 @@
+[boot]
+systemd=true
+
+[general]
+instanceIdleTimeout=-1
+
+[wsl2]
+guiApplications = false
+networkingMode=mirrored
+# default is 50% of host
+memory=112GB
+gpuSupport = true
+swap=16GB
+vmIdleTimeout=-1
+
+[experimental]
+autoMemoryReclaim=disabled

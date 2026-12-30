@@ -2,8 +2,8 @@
   # extra_args = []
 # show_at_bottom = true
 show_at_start = true
-width_percentage = 50.0
-width_increment_percentage = 5.0
+size = 50.0
+size_step = 5.0
 # experimental_log_batching_enabled = true
 
 [keys]
@@ -50,18 +50,41 @@ lua = 'flash("hello")'
 # key = "H"
 # scope = "revisions"
 
+[[actions]]
+name = "copy-object"
+lua = """
+local obj = context.object()
+if not obj or not obj.value or obj.value == "" then
+  flash({ text = "nothing to copy", error = true })
+  return
+end
+local ok, err = copy_to_clipboard(obj.value)
+if ok then
+  flash("copied " .. obj.kind .. ": " .. obj.value)
+else
+  flash({ text = "copy failed: " .. tostring(err), error = true })
+end
+"""
+seq = [",", "y"]
+scope = "revisions"
+desc = "copy the highlighted object (change id, commit, bookmark, ...)"
 
+[[bindings]]
+action = "copy-object"
+seq = [",", "y"]
+scope = "revisions.details"
+desc = "copy the path of the highlighted file relative to the repo"
 
 [[bindings]]
 key = "ctrl+f"
-action = "ui.preview_scroll_down"
+action = "ui.preview.scroll_down"
 scope = "ui.preview"
 desc = "scroll down" 
 # { key = "ctrl+f", action = "file_search.preview_half_page_down", scope = "file_search", desc = "preview half down" },
 
 [[bindings]]
 key = "ctrl+b"
-action = "ui.preview_scroll_up"
+action = "ui.preview.scroll_up"
 scope = "ui.preview"
 desc = "scroll up" 
 

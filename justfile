@@ -27,7 +27,8 @@ default:
 # remove / filter some sections ?
 noctalia-update-config:
     # wallhavenApiKey
-    noctalia config export > hosts/{{ HOSTNAME }}/home-manager/users/teto/programs/noctalia-settings.toml
+    # TODO use toml-cli to filter out sections
+    noctalia-export-settings.sh hosts/{{ HOSTNAME }}/home-manager/users/teto/programs/noctalia-settings.toml
 
 # bootstrap router
 # --disk-encryption-keys

@@ -68,45 +68,6 @@ in
     #     "192.168.26.7/32"
     #   ];
     # };
-
-    netdevs."50-wg0" = {
-      netdevConfig = {
-        Kind = "wireguard";
-        Name = "wg";
-      };
-
-      wireguardConfig = {
-        ListenPort = 51820;
-
-        # ensure file is readable by `systemd-network` user
-        PrivateKeyFile = config.sops.secrets.wg-private-key.path;
-
-        # To automatically create routes for everything in AllowedIPs,
-        # add RouteTable=main
-        RouteTable = "main";
-
-        # FirewallMark marks all packets send and received by wg0
-        # with the number 42, which can be used to define policy rules on these packets.
-        FirewallMark = 42;
-      };
-
-      wireguardPeers = [
-        {
-          # todo set the peer public key ?
-          PublicKey = "HPrWcZUuJMsxc+qDrN08IC9GJoy/c1UofmvmTC/bm3U=";
-
-          # Each peer can handle traffic destined for a certain IP range. This range is called AllowedIP.
-          AllowedIPs = [
-            "10.100.0.0/24"
-          ];
-          # Endpoint = "192.168.1.26:51820";
-
-          # RouteTable can also be set in wireguardPeers
-          # RouteTable in wireguardConfig will then be ignored.
-          # RouteTable = 1000;
-        }
-      ];
-    };
   };
 
   services.nextcloud-add-user = {
@@ -160,6 +121,24 @@ in
       # PartOf = "restic-backups-immich-db-to-backblaze.timer";
       # todo pass failure
       # %n ?
+      OnSuccess = "send-mail-to-teto@%n-success.service";
+      OnFailure = "send-mail-to-teto@%n-failure.service";
+    };
+  };
+
+  # Sends a mail once a store path is available in a nix binary cache
+  # systemctl start --no-block wait-cache@<hash of the store path>
+  services."wait-cache@" = {
+    description = "Wait for %i to appear in a nix binary cache";
+    path = [ pkgs.curl ];
+    serviceConfig = {
+      # with oneshot, a manual stop counts as a failure rather than a success
+      Type = "oneshot";
+      User = "teto";
+      ExecStart = "${lib.getExe pkgs.wait-cache} %i";
+    };
+
+    unitConfig = {
       OnSuccess = "send-mail-to-teto@%n-success.service";
       OnFailure = "send-mail-to-teto@%n-failure.service";
     };
