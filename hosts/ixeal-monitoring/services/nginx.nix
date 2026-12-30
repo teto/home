@@ -40,5 +40,10 @@ in
     };
   };
 
+  services.nginx.virtualHosts.gatus = {
+    serverAliases = mkServerAliases "gatus";
+    locations."/".proxyPass = "http://127.0.0.1:${toString config.services.gatus.settings.web.port}";
+  };
+
   networking.firewall.allowedTCPPorts = [ 80 ];
 }

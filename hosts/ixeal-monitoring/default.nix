@@ -1,7 +1,7 @@
 # Monitoring server: same base as ixeal-p7, without the AI services
 # (llama.cpp, open-webui, docling, comfyui, sd-server, mariadb-mcp) nor the NVIDIA/docker setup.
-# It hosts the observability stack (OTLP collector, Prometheus, Loki, Tempo, Grafana)
-# and Uptime Kuma.
+# It hosts the observability stack (OTLP collector, Prometheus, Loki, Tempo, Grafana),
+# Uptime Kuma and Gatus.
 {
   pkgs,
   flakeSelf,
@@ -27,6 +27,7 @@
     ./services/openssh.nix
     ./services/nginx.nix
     ./services/uptime-kuma.nix
+    ./services/gatus.nix
     ./services/llama-cpp.nix
     ../wsl/services/openssh.nix
 
