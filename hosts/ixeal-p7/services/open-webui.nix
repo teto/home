@@ -26,14 +26,14 @@ in
     # opentelemetry-python-contrib 0.65b0 while nixpkgs still has 0.64b0: it crashes on startup when ENABLE_OTEL is set.
     # Only the tracing of httpx2 requests is lost.
     # TODO remove once nixpkgs has opentelemetry-instrumentation >= 0.65b0
-    # package = pkgs.open-webui.overridePythonAttrs (old: {
-    #   postPatch = (old.postPatch or "") + ''
-    #     sed -i \
-    #       -e '/^    HTTPX2ClientInstrumentor,$/d' \
-    #       -e '/^        HTTPX2ClientInstrumentor()/,/^        )$/d' \
-    #       backend/open_webui/utils/telemetry/instrumentors.py
-    #   '';
-    # });
+    package = pkgs.open-webui.overridePythonAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        sed -i \
+          -e '/^    HTTPX2ClientInstrumentor,$/d' \
+          -e '/^        HTTPX2ClientInstrumentor()/,/^        )$/d' \
+          backend/open_webui/utils/telemetry/instrumentors.py
+      '';
+    });
 
     openFirewall = true;
     host = "0.0.0.0";

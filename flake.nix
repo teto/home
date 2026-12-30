@@ -18,7 +18,8 @@
 
     # static site served by p7
     # https://github.com/doclang-project/viewer/pull/62
-    doclang-viewer.url = "github:doclang-project/viewer?ref=pull/62/head";
+    # doclang-viewer.url = "github:doclang-project/viewer?ref=pull/62/head";
+    doclang-viewer.url = "github:teto/viewer?ref=teto/support-collapsing-panels";
     doclang-viewer.flake = false;
 
     # numtide:nix-eval-jobs-2.36

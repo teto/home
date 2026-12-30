@@ -277,16 +277,16 @@
     "doclang-viewer": {
       "flake": false,
       "locked": {
-        "lastModified": 1798451602,
-        "narHash": "sha256-tW0kbq/GA8/Nc4jgNxE1lkH1DXnvgXYfaNKRUWZ742k=",
-        "owner": "doclang-project",
+        "lastModified": 1798623626,
+        "narHash": "sha256-WpPrCGuYsvw9F+/k6OAsWCxp+++sDK7jWFrxeoLVFNI=",
+        "owner": "teto",
         "repo": "viewer",
-        "rev": "dcd665b82d75c0ace29a7d35d4fc6823f66a8560",
+        "rev": "1927690ef3b884ba0ff03d45b2c1b7ecc951b75c",
         "type": "github"
       },
       "original": {
-        "owner": "doclang-project",
-        "ref": "pull/62/head",
+        "owner": "teto",
+        "ref": "teto/support-collapsing-panels",
         "repo": "viewer",
         "type": "github"
       }

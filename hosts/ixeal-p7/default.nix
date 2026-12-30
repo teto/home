@@ -34,6 +34,7 @@
     ./services/harmonia.nix
 
     ./services/docling-serve.nix
+    ./services/duckling.nix
 
     # upstream module vs ustensils' one
     ./services/comfyui-ustensils.nix
