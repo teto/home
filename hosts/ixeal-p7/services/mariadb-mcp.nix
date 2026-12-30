@@ -13,5 +13,8 @@
     openFirewall = true;
     port = 8084;
     checkUser = "open-webui";
+
+    # Added to the system prompt when the tool is enabled in the conversation
+    instructions = builtins.readFile ../mariadb-prompt.txt;
   };
 }

@@ -19,6 +19,20 @@
 let
   cfg = config.services.mariadb-mcp;
 
+  # mariadb-shell has no option to extend the instructions its MCP server sends to
+  # clients at initialize, so append ours to the built-in ones.
+  package =
+    if lib.trim cfg.instructions == "" then
+      cfg.package
+    else
+      cfg.package.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace lib/mariadb-shell/plugins/mcp_plugin/lib/server.py \
+            --replace-fail '            *rules,' '            *rules,
+                      open("${pkgs.writeText "mariadb-mcp-instructions" cfg.instructions}", encoding="utf-8").read(),'
+        '';
+      });
+
   environment = {
     HOME = cfg.stateDir;
     MARIADB_SHELL_USER_CONFIG_HOME = cfg.stateDir;
@@ -29,7 +43,7 @@ let
       ${lib.getExe' pkgs.coreutils "env"} ${
         lib.concatStringsSep " " (lib.mapAttrsToList (n: v: "${n}=${v}") environment)
       } \
-      ${lib.getExe cfg.package} -- mcp setup "$@"
+      ${lib.getExe package} -- mcp setup "$@"
   '';
 
   # Refuses to start the server when `checkUser` has no API key, i.e. when the
@@ -37,7 +51,7 @@ let
   # printed, so it does not end up in the journal.
   checkScript = pkgs.writeShellScript "mariadb-mcp-check" ''
     set -u
-    if ! key=$(${lib.getExe cfg.package} -- mcp setup --showApiKey ${lib.escapeShellArg cfg.checkUser} 2>&1); then
+    if ! key=$(${lib.getExe package} -- mcp setup --showApiKey ${lib.escapeShellArg cfg.checkUser} 2>&1); then
       echo "mariadb-mcp: no API key for user '${cfg.checkUser}', configure it with mariadb-mcp-setup" >&2
       exit 1
     fi
@@ -83,6 +97,17 @@ in
         "--publicUrl=http://mcp.p7.ixeal.local/mcp"
       ];
       description = "Extra arguments for `mariadb-shell -- mcp start-server`.";
+    };
+
+    instructions = lib.mkOption {
+      type = lib.types.lines;
+      default = "";
+      example = "Amounts are stored in cents.";
+      description = ''
+        Text appended to the instructions the MCP server sends to its clients.
+        Clients such as open-webui add them to the system prompt, only when the
+        server is enabled in the conversation. Ends up in the Nix store.
+      '';
     };
 
     checkUser = lib.mkOption {
@@ -143,7 +168,7 @@ in
         # Add --show --allUsers=true
         ExecStart = lib.escapeShellArgs (
           [
-            (lib.getExe cfg.package)
+            (lib.getExe package)
             "--"
             "mcp"
             "start-server"
